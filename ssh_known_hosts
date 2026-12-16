@@ -1,0 +1,2 @@
+# TUHH RZ SSH host CA, from https://www.tuhh.de/t3resources/rzt/txt/hpc/ssh_known_hosts
+@cert-authority *.hpc.tuhh.de,*.rz.tuhh.de ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC+/DznGlAH0aY52e48dtgYSsO4a1opLccBN7jvAoZYllGUgfIyqhifYdB0kMW6NxDSeezaH07TaSdgDRpNKUucl5WvHukErSkfjk9LBJyf7mhXnup+/A36RieZh+2IrcBwXJSMbSVI9iPPoj/DLI8K5rrCN2WJ3v+HQ/tn8n2EamYw/DKau9H7MRyBwRyu/48m/0p9vOdX+dBBisexnWAqT/ixsqI+uVP87s3KNqNCxNpI9SciYe+U7WbD4I9NMtNbLC3XaA3F40WUWRnv113ldfSoNtJcflkv0xIDC1xtijVpKLZSnJgvqm8kT7JQeW5ZNZf9e4yw5T3MjGTMWX53

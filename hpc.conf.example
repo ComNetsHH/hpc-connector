@@ -1,0 +1,97 @@
+# hpc-connector settings.
+#
+# Read in this order, later files win:
+#   1. this file                         shared defaults (versioned)
+#   2. hpc.local.conf next to it         personal values for every project (gitignored)
+#   3. <project>/hpc/project.conf        the project's adapters and layout (versioned in the project)
+#   4. <project>/hpc/hpc.local.conf      personal per-project overrides (gitignored in the project)
+#
+# A minimal hpc.local.conf:
+#
+#   HPC_USER=<your TUHH HPC user name, e.g. abc1234>
+#   HPC_MAIL=<your @tuhh.de address, or empty for no mail>
+#
+# Sourced by bash: no spaces around '=', quote values that contain spaces.
+
+# --- personal ---------------------------------------------------------------------------
+HPC_USER=                            # required, set it in hpc.local.conf
+HPC_MAIL=                            # SLURM only mails TUHH addresses; empty: no mail
+HPC_MAIL_TYPE=END,FAIL
+
+# --- cluster ----------------------------------------------------------------------------
+HPC_HOST=hpclogin.rz.tuhh.de
+# Parent of the per-project folders on the cluster. Empty: $WORK, so a project lives in
+# $WORK/<HPC_PROJECT>. $WORK may be purged after 8 weeks; $HOME and $PERM are read-only on
+# compute nodes, so do not point this at them.
+HPC_REMOTE_ROOT=
+HPC_PARTITION=                       # empty: the cluster's default partition
+HPC_TZ=Europe/Berlin                 # tags and times in one zone, whatever shell runs the client
+
+# --- default resources per batch job (override per submit with --cpus/--mem-per-cpu/--time) ---
+# The cluster places jobs by these requests only; node exclusion is not allowed (FACTS.md).
+HPC_CPUS=8
+HPC_MEM_PER_CPU=4000                 # MB
+HPC_TIME=04:00:00
+HPC_TIME_MIN=                        # e.g. 01:00:00 lets SLURM start the job earlier with less time
+HPC_ARRAY_THROTTLE=50                # at most this many array tasks at once; 0: no limit
+HPC_MEM_INTERVAL=30                  # seconds between memory samples of a job (out/mem.tsv); 0: off
+
+# --- warm session (`hpc/hpc.sh session start`): wall time and idle minutes before it ends itself ---
+HPC_SESSION_TIME=04:00:00
+HPC_SESSION_IDLE_MIN=30
+
+# `hpc/hpc.sh dashboard`: local port, and project roots shown besides the calling project
+# (space-separated paths, e.g. "/mnt/c/Users/<you>/Documents/cacc-sim /home/<you>/projects/ns-3").
+HPC_DASHBOARD_PORT=8765
+HPC_DASHBOARD_PROJECTS=
+
+# `hpc/hpc.sh list` without --hours/--all shows the runs of the last HPC_LIST_HOURS hours.
+HPC_LIST_HOURS=24
+
+# --- disk use on $WORK ------------------------------------------------------------------
+# A full fetch deletes the run's large files (HPC_LARGE_FILES, set by the project) on the cluster
+# once they are local. submit and session start delete the large files of runs older than
+# HPC_KEEP_LARGE_DAYS, and submit, session start and session run refuse to start above
+# HPC_QUOTA_MAX_PCT of the quota. `hpc/hpc.sh clean` does the cleanup on demand.
+HPC_KEEP_LARGE_DAYS=14
+HPC_QUOTA_MAX_PCT=90
+
+# --- fetch ------------------------------------------------------------------------------
+# Results come back in batches of about HPC_FETCH_BATCH_MB (a dropped connection costs one batch; a
+# repeated fetch skips files already verified), each checked by the sha256 of its tar stream on both
+# sides and retried up to HPC_FETCH_RETRIES times. .fetch_progress in the run's folder shows bytes,
+# rate and ETA. auto: each codec of HPC_FETCH_CODECS present on both sides compresses a sample on the
+# login node (HPC_FETCH_THREADS threads, niced); the cheapest is used if compressing, transferring
+# and decompressing beat the plain transfer at the link rate (the last fetch's measured rate, else
+# HPC_FETCH_RATE_MBIT). yes: always the cheapest codec; no: never. Fetches smaller than
+# HPC_FETCH_COMPRESS_MIN_MB are not compressed.
+HPC_FETCH_COMPRESS=auto
+HPC_FETCH_CODECS="xz zstd gzip"
+HPC_FETCH_THREADS=8
+HPC_FETCH_COMPRESS_MIN_MB=64
+HPC_FETCH_RATE_MBIT=25
+HPC_FETCH_BATCH_MB=2048
+HPC_FETCH_RETRIES=3
+# yes: after the fetch of a finished run (STATUS written, job left the queue), delete exactly the
+# verified files on the cluster (STATUS, SLURM logs, src/, connector/ stay). 'fetch --keep' skips that
+# once. no: keep them; only the large files go after a full fetch.
+HPC_FETCH_DELETE=yes
+
+# --- SSH connection sharing -------------------------------------------------------------
+# `hpc/hpc.sh login` opens the master once (password prompt); every later call reuses it until it
+# has been idle for HPC_CONTROL_PERSIST or the VPN drops. 12h matches the TUHH VPN session limit.
+# From Git Bash the client runs itself through WSL, because Git Bash's ssh cannot use a master.
+HPC_CONTROLMASTER=yes
+HPC_CONTROL_PERSIST=12h
+
+# --- project defaults (set in <project>/hpc/project.conf) ----------------------------------
+HPC_PROJECT=                         # folder name on the cluster; empty: the project folder's name
+HPC_ADAPTERS=                        # e.g. "matlab", "ns3", "python", "matlab python"
+HPC_SHIP_EXCLUDE=''                  # extended regex of paths never shipped, e.g. '^(results|tmp)/'
+HPC_SHIP_MAX_MB=500                  # submit stops if the files to ship exceed this (uncompressed); 0: off
+HPC_SHIP_SKELETON=''                 # directories whose (empty) folder tree is shipped, e.g. "plots"
+HPC_OUTPUT_DIRS='results'            # directories copied back from the run folder into out/
+HPC_LARGE_FILES=''                   # globs of large outputs, e.g. '*-logs*.mat'; see "disk use"
+HPC_PROVENANCE_FILE=.hpc_provenance.json   # written into the shipped tree (it has no .git)
+HPC_PROGRESS_PATTERN=''              # extended regex of the program's progress line, shown by 'status';
+                                     # empty: the last line of the log, e.g. 'Simulation progress: '

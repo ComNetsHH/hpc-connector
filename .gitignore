@@ -1,0 +1,11 @@
+# Personal settings
+hpc.local.conf
+
+# Python caches of the tests
+__pycache__/
+
+# Dashboard history (per machine)
+dashboard/data/
+
+# Job numbers, run tags and project records behind FACTS.md (see AGENTS.md)
+FACTS.local.md

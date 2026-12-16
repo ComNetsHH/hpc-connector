@@ -1,0 +1,29 @@
+# hpc-connector settings of this project (versioned). Copy to <project>/hpc/project.conf and edit.
+# Every setting and its default: hpc.conf.example and adapters/<name>/adapter.sh in the connector.
+# Personal values (HPC_USER, HPC_MAIL) never go here: they belong in the connector's hpc.local.conf.
+
+HPC_PROJECT=myproject                 # folder on the cluster: $WORK/myproject
+HPC_ADAPTERS="python"                 # matlab, ns3, python; several allowed, the first is the default
+HPC_SHIP_EXCLUDE='^(results|tmp|hpc_results|\.vscode|\.devcontainer)/'
+HPC_OUTPUT_DIRS='results'             # copied back into hpc_results/<tag>/out/
+HPC_LARGE_FILES=''                    # e.g. '*.h5': deleted on the cluster after a full fetch
+HPC_PROGRESS_PATTERN=''               # regex of the program's progress line for 'status'; empty: last line
+
+# Adapter settings, only for the adapters listed above. Examples:
+#
+# MATLAB_MODULE=matlab/2025b
+# MATLAB_CALL='main("{target}", Plots="{plot}")'
+# MATLAB_OPTIONS="plot"
+# MATLAB_DEFAULTS="plot="
+# MATLAB_SETUP="addPathVariables();"
+#
+# NS3_CONFIGURE_ARGS="--build-profile=default --enable-modules=wifi --disable-examples --disable-tests --disable-python"
+# NS3_POST_BUILD='build/utils/ns3-dev-test-runner-default --suite=my-suite'
+#
+# PY_MODULE=
+# PY_REQUIREMENTS=requirements.txt
+
+# Optional check of a target before anything is shipped; die "<reason>" rejects it.
+# project_check_target() {   # <adapter> <kind> <target>
+#     [[ $2 != name ]] || grep -q "^\[$3\]" "$PROJECT_ROOT/config.ini" || die "[$3] not found in config.ini"
+# }

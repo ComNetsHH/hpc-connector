@@ -1,0 +1,7140 @@
+{
+"state": {
+"connected": true,
+"user": "fict1234",
+"host": "hpc.example.invalid",
+"projects": [
+{
+"name": "cacc-sim",
+"root": "/home/user/cacc-sim"
+},
+{
+"name": "ns-3",
+"root": "/home/user/ns-3"
+}
+],
+"overview": {
+"time": 1796731200,
+"user": "fict1234",
+"runs": [
+{
+"jobid": "6834997",
+"kind": "batch",
+"project": "cacc-sim",
+"tag": "20261208-091203_MatlabProbe",
+"dir": "/work/fict1234/cacc-sim/jobs/20261208-091203_MatlabProbe",
+"state": "RUNNING",
+"elapsed_s": 3723,
+"limit_s": 14400,
+"cpus": 4,
+"req_mem_mb": 16000,
+"node": "g175",
+"reason": null,
+"progress": {
+"line": "t = 452.0 s of 1000 s  45.2% ",
+"pct": 45.2,
+"log_age_s": 12
+},
+"mem": {
+"current_bytes": 5798205849,
+"peak_bytes": 6549825126,
+"source": "cgroup",
+"series": [
+[
+1796727630,
+1257810949
+],
+[
+1796727660,
+1364895025
+],
+[
+1796727690,
+1637579317
+],
+[
+1796727720,
+1380050725
+],
+[
+1796727750,
+1445128971
+],
+[
+1796727780,
+1534271287
+],
+[
+1796727810,
+1312714783
+],
+[
+1796727840,
+1561439662
+],
+[
+1796727870,
+1675340656
+],
+[
+1796727900,
+1818310034
+],
+[
+1796727930,
+1405973919
+],
+[
+1796727960,
+1578696889
+],
+[
+1796727990,
+1479542933
+],
+[
+1796728020,
+1980635174
+],
+[
+1796728050,
+1943666765
+],
+[
+1796728080,
+1561800396
+],
+[
+1796728110,
+2205489258
+],
+[
+1796728140,
+2232153203
+],
+[
+1796728170,
+2069795890
+],
+[
+1796728200,
+2082979529
+],
+[
+1796728230,
+1825767844
+],
+[
+1796728260,
+1771863968
+],
+[
+1796728290,
+2140503625
+],
+[
+1796728320,
+1876358864
+],
+[
+1796728350,
+1998430868
+],
+[
+1796728380,
+2069657497
+],
+[
+1796728410,
+1971064228
+],
+[
+1796728440,
+2288467939
+],
+[
+1796728470,
+2311287219
+],
+[
+1796728500,
+2608103524
+],
+[
+1796728530,
+2437713913
+],
+[
+1796728560,
+2553672311
+],
+[
+1796728590,
+2501040691
+],
+[
+1796728620,
+2643740921
+],
+[
+1796728650,
+2549490363
+],
+[
+1796728680,
+2471959684
+],
+[
+1796728710,
+2973386483
+],
+[
+1796728740,
+3010017596
+],
+[
+1796728770,
+2947749657
+],
+[
+1796728800,
+2900344558
+],
+[
+1796728830,
+2685354252
+],
+[
+1796728860,
+2668096352
+],
+[
+1796728890,
+2744244560
+],
+[
+1796728920,
+2641169907
+],
+[
+1796728950,
+3127502744
+],
+[
+1796728980,
+2929677913
+],
+[
+1796729010,
+3255026418
+],
+[
+1796729040,
+2996525290
+],
+[
+1796729070,
+3402626719
+],
+[
+1796729100,
+3369184549
+],
+[
+1796729130,
+2861557227
+],
+[
+1796729160,
+3034212340
+],
+[
+1796729190,
+3523437919
+],
+[
+1796729220,
+3277683462
+],
+[
+1796729250,
+3644384674
+],
+[
+1796729280,
+3306728718
+],
+[
+1796729310,
+3135641370
+],
+[
+1796729340,
+3532006785
+],
+[
+1796729370,
+3665932118
+],
+[
+1796729400,
+3376078685
+],
+[
+1796729430,
+3296316079
+],
+[
+1796729460,
+3492337285
+],
+[
+1796729490,
+3937068770
+],
+[
+1796729520,
+3842228052
+],
+[
+1796729550,
+3467776498
+],
+[
+1796729580,
+3588391935
+],
+[
+1796729610,
+3532653067
+],
+[
+1796729640,
+3544037279
+],
+[
+1796729670,
+4056825218
+],
+[
+1796729700,
+3695713051
+],
+[
+1796729730,
+3979464711
+],
+[
+1796729760,
+3945289612
+],
+[
+1796729790,
+3817782599
+],
+[
+1796729820,
+4204351128
+],
+[
+1796729850,
+3855103541
+],
+[
+1796729880,
+4223335721
+],
+[
+1796729910,
+3921581880
+],
+[
+1796729940,
+4155488693
+],
+[
+1796729970,
+4059453387
+],
+[
+1796730000,
+4134026582
+],
+[
+1796730030,
+4623625543
+],
+[
+1796730060,
+4553599952
+],
+[
+1796730090,
+4269846823
+],
+[
+1796730120,
+4681869581
+],
+[
+1796730150,
+4285445369
+],
+[
+1796730180,
+4441602614
+],
+[
+1796730210,
+4775918011
+],
+[
+1796730240,
+4676886127
+],
+[
+1796730270,
+4365922307
+],
+[
+1796730300,
+4976532960
+],
+[
+1796730330,
+4514457959
+],
+[
+1796730360,
+4581367784
+],
+[
+1796730390,
+4950672047
+],
+[
+1796730420,
+4702695194
+],
+[
+1796730450,
+4719569820
+],
+[
+1796730480,
+4613847474
+],
+[
+1796730510,
+4662515133
+],
+[
+1796730540,
+5017778391
+],
+[
+1796730570,
+4836811008
+],
+[
+1796730600,
+5105522063
+],
+[
+1796730630,
+4995513176
+],
+[
+1796730660,
+5085918535
+],
+[
+1796730690,
+5449756015
+],
+[
+1796730720,
+5181372135
+],
+[
+1796730750,
+5277796454
+],
+[
+1796730780,
+5503783429
+],
+[
+1796730810,
+5101211148
+],
+[
+1796730840,
+5120622982
+],
+[
+1796730870,
+5644466361
+],
+[
+1796730900,
+5623980493
+],
+[
+1796730930,
+5295750597
+],
+[
+1796730960,
+5295187288
+],
+[
+1796730990,
+5687176446
+],
+[
+1796731020,
+5854553921
+],
+[
+1796731050,
+5413251462
+],
+[
+1796731080,
+5936616583
+],
+[
+1796731110,
+5930739413
+],
+[
+1796731140,
+5789113719
+],
+[
+1796731170,
+5709708281
+],
+[
+1796731200,
+5542981507
+]
+]
+}
+},
+{
+"jobid": "6834410",
+"kind": "session",
+"project": "cacc-sim",
+"tag": "sess-dev",
+"dir": "/work/fict1234/cacc-sim/sessions/sess-dev",
+"state": "RUNNING",
+"elapsed_s": 21400,
+"limit_s": 28800,
+"cpus": 4,
+"req_mem_mb": 32000,
+"node": "g178",
+"reason": null,
+"progress": {
+"line": "Preparing Simulink workspaces",
+"pct": null,
+"log_age_s": 1260
+},
+"mem": {
+"current_bytes": 10522669875,
+"peak_bytes": 12025908428,
+"source": "cgroup",
+"series": [
+[
+1796728830,
+8094613700
+],
+[
+1796728860,
+9111200085
+],
+[
+1796728890,
+8357981461
+],
+[
+1796728920,
+8882995125
+],
+[
+1796728950,
+8426855369
+],
+[
+1796728980,
+9059849001
+],
+[
+1796729010,
+8840304521
+],
+[
+1796729040,
+8539392509
+],
+[
+1796729070,
+8437153884
+],
+[
+1796729100,
+9046722208
+],
+[
+1796729130,
+8371561516
+],
+[
+1796729160,
+8567417419
+],
+[
+1796729190,
+8947258760
+],
+[
+1796729220,
+9286366123
+],
+[
+1796729250,
+9055176570
+],
+[
+1796729280,
+8720922015
+],
+[
+1796729310,
+9429511728
+],
+[
+1796729340,
+8687989394
+],
+[
+1796729370,
+8511230793
+],
+[
+1796729400,
+8806943527
+],
+[
+1796729430,
+9020936409
+],
+[
+1796729460,
+8631742435
+],
+[
+1796729490,
+8780544809
+],
+[
+1796729520,
+9011739038
+],
+[
+1796729550,
+9254586005
+],
+[
+1796729580,
+8805970130
+],
+[
+1796729610,
+9078004174
+],
+[
+1796729640,
+9670258564
+],
+[
+1796729670,
+9790880575
+],
+[
+1796729700,
+9467924197
+],
+[
+1796729730,
+9529207319
+],
+[
+1796729760,
+9439016750
+],
+[
+1796729790,
+8986640439
+],
+[
+1796729820,
+8898076237
+],
+[
+1796729850,
+8904087549
+],
+[
+1796729880,
+9886671984
+],
+[
+1796729910,
+9686464635
+],
+[
+1796729940,
+9992036316
+],
+[
+1796729970,
+9005560685
+],
+[
+1796730000,
+9690296748
+],
+[
+1796730030,
+9549460487
+],
+[
+1796730060,
+9840495061
+],
+[
+1796730090,
+9423014919
+],
+[
+1796730120,
+10178110914
+],
+[
+1796730150,
+9210336761
+],
+[
+1796730180,
+9740354268
+],
+[
+1796730210,
+9969807469
+],
+[
+1796730240,
+10169496815
+],
+[
+1796730270,
+10018826209
+],
+[
+1796730300,
+10007430904
+],
+[
+1796730330,
+10128077466
+],
+[
+1796730360,
+10283255401
+],
+[
+1796730390,
+9703022851
+],
+[
+1796730420,
+10085378737
+],
+[
+1796730450,
+10341439098
+],
+[
+1796730480,
+10333976732
+],
+[
+1796730510,
+9871018656
+],
+[
+1796730540,
+10296396156
+],
+[
+1796730570,
+10399180611
+],
+[
+1796730600,
+10111546259
+],
+[
+1796730630,
+10192010172
+],
+[
+1796730660,
+9955956397
+],
+[
+1796730690,
+10195540598
+],
+[
+1796730720,
+10248124762
+],
+[
+1796730750,
+9704940182
+],
+[
+1796730780,
+10329844065
+],
+[
+1796730810,
+10734325494
+],
+[
+1796730840,
+10636888203
+],
+[
+1796730870,
+10498590318
+],
+[
+1796730900,
+10158229262
+],
+[
+1796730930,
+10554855136
+],
+[
+1796730960,
+10413872338
+],
+[
+1796730990,
+10287551365
+],
+[
+1796731020,
+10739201906
+],
+[
+1796731050,
+9953434421
+],
+[
+1796731080,
+10693470992
+],
+[
+1796731110,
+9944390538
+],
+[
+1796731140,
+10582494092
+],
+[
+1796731170,
+10477757407
+],
+[
+1796731200,
+10232997570
+]
+]
+},
+"session_run": "20261208-101500_SweepA"
+},
+{
+"jobid": "6835100",
+"kind": "array",
+"project": "ns-3",
+"tag": "20261208-080000_v2v-dcf-scenario",
+"dir": "/work/fict1234/ns-3/jobs/20261208-080000_v2v-dcf-scenario",
+"state": "RUNNING",
+"elapsed_s": 14100,
+"limit_s": 43200,
+"cpus": 1,
+"req_mem_mb": 4000,
+"node": null,
+"reason": null,
+"progress": {
+"line": "Simulation time: 45.0 / 60.0 s",
+"pct": 45.0,
+"log_age_s": 40
+},
+"mem": {
+"current_bytes": 21045339750,
+"task_current_max_bytes": 440234147,
+"peak_bytes": 665719930,
+"tasks_sampled": 50,
+"source": "cgroup",
+"series": [
+[
+1796726730,
+223266774
+],
+[
+1796726760,
+216143605
+],
+[
+1796726790,
+222692897
+],
+[
+1796726820,
+237347150
+],
+[
+1796726850,
+210314662
+],
+[
+1796726880,
+201325806
+],
+[
+1796726910,
+215282746
+],
+[
+1796726940,
+232992581
+],
+[
+1796726970,
+214080652
+],
+[
+1796727000,
+214178046
+],
+[
+1796727030,
+247307248
+],
+[
+1796727060,
+238266484
+],
+[
+1796727090,
+230414312
+],
+[
+1796727120,
+251246164
+],
+[
+1796727150,
+228502963
+],
+[
+1796727180,
+244573586
+],
+[
+1796727210,
+226012525
+],
+[
+1796727240,
+237506905
+],
+[
+1796727270,
+255130359
+],
+[
+1796727300,
+261292250
+],
+[
+1796727330,
+261347338
+],
+[
+1796727360,
+241564060
+],
+[
+1796727390,
+251610994
+],
+[
+1796727420,
+241673065
+],
+[
+1796727450,
+235442114
+],
+[
+1796727480,
+252429810
+],
+[
+1796727510,
+268573023
+],
+[
+1796727540,
+270585627
+],
+[
+1796727570,
+266193265
+],
+[
+1796727600,
+277962218
+],
+[
+1796727630,
+250561647
+],
+[
+1796727660,
+247450709
+],
+[
+1796727690,
+261055251
+],
+[
+1796727720,
+255031485
+],
+[
+1796727750,
+253921342
+],
+[
+1796727780,
+264020499
+],
+[
+1796727810,
+274628366
+],
+[
+1796727840,
+270478427
+],
+[
+1796727870,
+264325078
+],
+[
+1796727900,
+288333158
+],
+[
+1796727930,
+295984771
+],
+[
+1796727960,
+274753705
+],
+[
+1796727990,
+260040727
+],
+[
+1796728020,
+259698910
+],
+[
+1796728050,
+297347656
+],
+[
+1796728080,
+263155174
+],
+[
+1796728110,
+293322055
+],
+[
+1796728140,
+288906224
+],
+[
+1796728170,
+279185996
+],
+[
+1796728200,
+301421817
+],
+[
+1796728230,
+269760839
+],
+[
+1796728260,
+276289277
+],
+[
+1796728290,
+291501456
+],
+[
+1796728320,
+274541876
+],
+[
+1796728350,
+310627196
+],
+[
+1796728380,
+286703174
+],
+[
+1796728410,
+284070377
+],
+[
+1796728440,
+281549358
+],
+[
+1796728470,
+308069606
+],
+[
+1796728500,
+301736048
+],
+[
+1796728530,
+311129930
+],
+[
+1796728560,
+313720384
+],
+[
+1796728590,
+321776745
+],
+[
+1796728620,
+329778726
+],
+[
+1796728650,
+319525221
+],
+[
+1796728680,
+300201458
+],
+[
+1796728710,
+313560343
+],
+[
+1796728740,
+302340973
+],
+[
+1796728770,
+296642216
+],
+[
+1796728800,
+317973933
+],
+[
+1796728830,
+329879855
+],
+[
+1796728860,
+308412009
+],
+[
+1796728890,
+313930656
+],
+[
+1796728920,
+318595828
+],
+[
+1796728950,
+335209060
+],
+[
+1796728980,
+329125078
+],
+[
+1796729010,
+334676737
+],
+[
+1796729040,
+342278575
+],
+[
+1796729070,
+328214458
+],
+[
+1796729100,
+346839623
+],
+[
+1796729130,
+353262302
+],
+[
+1796729160,
+319598674
+],
+[
+1796729190,
+357421404
+],
+[
+1796729220,
+349905566
+],
+[
+1796729250,
+325972618
+],
+[
+1796729280,
+341385587
+],
+[
+1796729310,
+350286774
+],
+[
+1796729340,
+364015726
+],
+[
+1796729370,
+342629895
+],
+[
+1796729400,
+352390044
+],
+[
+1796729430,
+367239536
+],
+[
+1796729460,
+365207214
+],
+[
+1796729490,
+373055221
+],
+[
+1796729520,
+353929072
+],
+[
+1796729550,
+363500395
+],
+[
+1796729580,
+345839777
+],
+[
+1796729610,
+369559859
+],
+[
+1796729640,
+375213959
+],
+[
+1796729670,
+369136824
+],
+[
+1796729700,
+373916287
+],
+[
+1796729730,
+353767286
+],
+[
+1796729760,
+384773603
+],
+[
+1796729790,
+389744783
+],
+[
+1796729820,
+391123479
+],
+[
+1796729850,
+373721688
+],
+[
+1796729880,
+386136954
+],
+[
+1796729910,
+367447081
+],
+[
+1796729940,
+394283321
+],
+[
+1796729970,
+393468507
+],
+[
+1796730000,
+373194478
+],
+[
+1796730030,
+363294598
+],
+[
+1796730060,
+380189432
+],
+[
+1796730090,
+386401485
+],
+[
+1796730120,
+397274902
+],
+[
+1796730150,
+386728562
+],
+[
+1796730180,
+368526395
+],
+[
+1796730210,
+403571812
+],
+[
+1796730240,
+373084055
+],
+[
+1796730270,
+406199881
+],
+[
+1796730300,
+380785329
+],
+[
+1796730330,
+389261142
+],
+[
+1796730360,
+410226445
+],
+[
+1796730390,
+383933909
+],
+[
+1796730420,
+385798365
+],
+[
+1796730450,
+403110702
+],
+[
+1796730480,
+413516393
+],
+[
+1796730510,
+420029494
+],
+[
+1796730540,
+415074390
+],
+[
+1796730570,
+427598977
+],
+[
+1796730600,
+409648968
+],
+[
+1796730630,
+430771960
+],
+[
+1796730660,
+395214099
+],
+[
+1796730690,
+402542411
+],
+[
+1796730720,
+417166093
+],
+[
+1796730750,
+408522093
+],
+[
+1796730780,
+428876304
+],
+[
+1796730810,
+426525361
+],
+[
+1796730840,
+423052729
+],
+[
+1796730870,
+438346059
+],
+[
+1796730900,
+427676612
+],
+[
+1796730930,
+418526673
+],
+[
+1796730960,
+423025836
+],
+[
+1796730990,
+444469684
+],
+[
+1796731020,
+448356602
+],
+[
+1796731050,
+420136495
+],
+[
+1796731080,
+449246348
+],
+[
+1796731110,
+455813526
+],
+[
+1796731140,
+438247989
+],
+[
+1796731170,
+441855677
+],
+[
+1796731200,
+427390787
+]
+]
+},
+"tasks": {
+"total": 100,
+"done": 40,
+"failed": 1,
+"running": 50,
+"pending": 9,
+"mean_s": 600,
+"eta_epoch": 1796736600,
+"least_pct": 43.0,
+"most_pct": 97.0,
+"overall_pct": 62.3
+}
+},
+{
+"jobid": "6835300",
+"kind": "batch",
+"project": "ns-3",
+"tag": "20261208-114500_wifi-coexistence",
+"dir": "/work/fict1234/ns-3/jobs/20261208-114500_wifi-coexistence",
+"state": "PENDING",
+"elapsed_s": 0,
+"limit_s": 7200,
+"cpus": 8,
+"req_mem_mb": 16000,
+"node": null,
+"reason": "Priority",
+"progress": null,
+"mem": null
+},
+{
+"jobid": "6835400",
+"kind": "array",
+"project": "ns-3",
+"tag": "20261208-115500_sweep-short",
+"dir": "/work/fict1234/ns-3/jobs/20261208-115500_sweep-short",
+"state": "RUNNING",
+"elapsed_s": 240,
+"limit_s": 7200,
+"cpus": 1,
+"req_mem_mb": 4000,
+"node": null,
+"reason": null,
+"progress": {
+"line": "Simulation time: 3.0 / 60.0 s",
+"pct": 5.0,
+"log_age_s": 20
+},
+"mem": {
+"current_bytes": 1181116006,
+"task_current_max_bytes": 397284474,
+"peak_bytes": 429496729,
+"tasks_sampled": 3,
+"source": "cgroup",
+"series": [
+[
+1796730990,
+215519390
+],
+[
+1796731020,
+240893115
+],
+[
+1796731050,
+269161287
+],
+[
+1796731080,
+282836753
+],
+[
+1796731110,
+329135106
+],
+[
+1796731140,
+345475279
+],
+[
+1796731170,
+369072943
+],
+[
+1796731200,
+403749873
+]
+]
+},
+"tasks": {
+"total": 3,
+"done": 0,
+"failed": 0,
+"running": 3,
+"pending": 0,
+"mean_s": null,
+"eta_epoch": null,
+"least_pct": 4.0,
+"most_pct": 6.0,
+"overall_pct": 5.0
+}
+}
+],
+"nodes": [
+{
+"name": "g160",
+"state": "idle",
+"cpus_alloc": 0,
+"cpus_idle": 28,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 101941,
+"partitions": "smp",
+"features": "rack17,r17u11,OS8"
+},
+{
+"name": "g161",
+"state": "mixed",
+"cpus_alloc": 7,
+"cpus_idle": 21,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 60130,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g162",
+"state": "allocated",
+"cpus_alloc": 28,
+"cpus_idle": 0,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 4899,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g163",
+"state": "drained",
+"cpus_alloc": 0,
+"cpus_idle": 0,
+"cpus_other": 28,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 115200,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g164",
+"state": "allocated",
+"cpus_alloc": 28,
+"cpus_idle": 0,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 4529,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g165",
+"state": "allocated",
+"cpus_alloc": 28,
+"cpus_idle": 0,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 5102,
+"partitions": "smp",
+"features": "rack17,r17u11,OS8"
+},
+{
+"name": "g166",
+"state": "mixed",
+"cpus_alloc": 24,
+"cpus_idle": 4,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 14143,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g167",
+"state": "allocated",
+"cpus_alloc": 28,
+"cpus_idle": 0,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 5183,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g168",
+"state": "idle",
+"cpus_alloc": 0,
+"cpus_idle": 28,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 86602,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g169",
+"state": "idle",
+"cpus_alloc": 0,
+"cpus_idle": 28,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 124173,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g170",
+"state": "mixed",
+"cpus_alloc": 7,
+"cpus_idle": 21,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 84560,
+"partitions": "smp",
+"features": "rack17,r17u11,OS8"
+},
+{
+"name": "g171",
+"state": "drained",
+"cpus_alloc": 0,
+"cpus_idle": 0,
+"cpus_other": 28,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 115200,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g172",
+"state": "draining",
+"cpus_alloc": 4,
+"cpus_idle": 0,
+"cpus_other": 24,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 115200,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g173",
+"state": "idle",
+"cpus_alloc": 0,
+"cpus_idle": 28,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 86738,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g174",
+"state": "mixed",
+"cpus_alloc": 14,
+"cpus_idle": 14,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 38702,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g175",
+"state": "mixed",
+"cpus_alloc": 14,
+"cpus_idle": 14,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 46645,
+"partitions": "smp",
+"features": "rack17,r17u11,OS8"
+},
+{
+"name": "g176",
+"state": "mixed",
+"cpus_alloc": 24,
+"cpus_idle": 4,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 12759,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g177",
+"state": "allocated",
+"cpus_alloc": 28,
+"cpus_idle": 0,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 4108,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g178",
+"state": "idle",
+"cpus_alloc": 0,
+"cpus_idle": 28,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 120418,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g179",
+"state": "mixed",
+"cpus_alloc": 14,
+"cpus_idle": 14,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 56773,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g180",
+"state": "down",
+"cpus_alloc": 0,
+"cpus_idle": 0,
+"cpus_other": 28,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": null,
+"partitions": "smp",
+"features": "rack17,r17u11,OS8"
+},
+{
+"name": "g181",
+"state": "allocated",
+"cpus_alloc": 28,
+"cpus_idle": 0,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 3899,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g182",
+"state": "allocated",
+"cpus_alloc": 28,
+"cpus_idle": 0,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 5952,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g183",
+"state": "mixed",
+"cpus_alloc": 7,
+"cpus_idle": 21,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 78266,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g184",
+"state": "mixed",
+"cpus_alloc": 14,
+"cpus_idle": 14,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 51958,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g185",
+"state": "mixed-",
+"cpus_alloc": 7,
+"cpus_idle": 21,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 66534,
+"partitions": "smp",
+"features": "rack17,r17u11,OS8"
+},
+{
+"name": "g186",
+"state": "mixed",
+"cpus_alloc": 24,
+"cpus_idle": 4,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 17573,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g187",
+"state": "mixed",
+"cpus_alloc": 24,
+"cpus_idle": 4,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 15382,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g188",
+"state": "mixed",
+"cpus_alloc": 14,
+"cpus_idle": 14,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 43984,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g189",
+"state": "drained",
+"cpus_alloc": 0,
+"cpus_idle": 0,
+"cpus_other": 28,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 115200,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "g190",
+"state": "mixed",
+"cpus_alloc": 14,
+"cpus_idle": 14,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 61121,
+"partitions": "smp",
+"features": "rack17,r17u11,OS8"
+},
+{
+"name": "g191",
+"state": "mixed",
+"cpus_alloc": 7,
+"cpus_idle": 21,
+"cpus_other": 0,
+"cpus_total": 28,
+"mem_mb": 128000,
+"free_mem_mb": 91736,
+"partitions": "smp",
+"features": "rack28,r28u01,OS9"
+},
+{
+"name": "n10",
+"state": "mixed",
+"cpus_alloc": 16,
+"cpus_idle": 48,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 342002,
+"partitions": "gpu",
+"features": "rack26,r26u07,OS9,gpu_h100"
+},
+{
+"name": "n11",
+"state": "mixed",
+"cpus_alloc": 32,
+"cpus_idle": 32,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 193320,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n12",
+"state": "allocated",
+"cpus_alloc": 64,
+"cpus_idle": 0,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 23881,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n13",
+"state": "allocated",
+"cpus_alloc": 64,
+"cpus_idle": 0,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 20923,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n14",
+"state": "mixed",
+"cpus_alloc": 16,
+"cpus_idle": 48,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 261219,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n15",
+"state": "idle",
+"cpus_alloc": 0,
+"cpus_idle": 64,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 326872,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n16",
+"state": "mixed",
+"cpus_alloc": 60,
+"cpus_idle": 4,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 30865,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n17",
+"state": "mixed",
+"cpus_alloc": 60,
+"cpus_idle": 4,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 20677,
+"partitions": "gpu",
+"features": "rack26,r26u07,OS9,gpu_h100"
+},
+{
+"name": "n18",
+"state": "mixed",
+"cpus_alloc": 60,
+"cpus_idle": 4,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 25635,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n19",
+"state": "drained",
+"cpus_alloc": 0,
+"cpus_idle": 0,
+"cpus_other": 64,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 460800,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n20",
+"state": "mixed",
+"cpus_alloc": 32,
+"cpus_idle": 32,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 235811,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n21",
+"state": "allocated",
+"cpus_alloc": 64,
+"cpus_idle": 0,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 16447,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n22",
+"state": "idle",
+"cpus_alloc": 0,
+"cpus_idle": 64,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 463257,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n23",
+"state": "allocated",
+"cpus_alloc": 64,
+"cpus_idle": 0,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 16860,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n24",
+"state": "mixed",
+"cpus_alloc": 16,
+"cpus_idle": 48,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 248055,
+"partitions": "gpu",
+"features": "rack26,r26u07,OS9,gpu_h100"
+},
+{
+"name": "n25",
+"state": "down",
+"cpus_alloc": 0,
+"cpus_idle": 0,
+"cpus_other": 64,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": null,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n26",
+"state": "mixed",
+"cpus_alloc": 16,
+"cpus_idle": 48,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 359456,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n27",
+"state": "mixed",
+"cpus_alloc": 32,
+"cpus_idle": 32,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 248513,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n28",
+"state": "idle",
+"cpus_alloc": 0,
+"cpus_idle": 64,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 425938,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n29",
+"state": "mixed",
+"cpus_alloc": 16,
+"cpus_idle": 48,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 376549,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n30",
+"state": "allocated",
+"cpus_alloc": 64,
+"cpus_idle": 0,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 16154,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n31",
+"state": "idle",
+"cpus_alloc": 0,
+"cpus_idle": 64,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 374134,
+"partitions": "gpu",
+"features": "rack26,r26u07,OS9,gpu_h100"
+},
+{
+"name": "n32",
+"state": "allocated",
+"cpus_alloc": 64,
+"cpus_idle": 0,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 19726,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n33",
+"state": "mixed",
+"cpus_alloc": 60,
+"cpus_idle": 4,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 24705,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n34",
+"state": "mixed",
+"cpus_alloc": 60,
+"cpus_idle": 4,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 19369,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n35",
+"state": "idle",
+"cpus_alloc": 0,
+"cpus_idle": 64,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 480105,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n36",
+"state": "mixed",
+"cpus_alloc": 16,
+"cpus_idle": 48,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 293062,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+},
+{
+"name": "n37",
+"state": "mixed",
+"cpus_alloc": 60,
+"cpus_idle": 4,
+"cpus_other": 0,
+"cpus_total": 64,
+"mem_mb": 512000,
+"free_mem_mb": 28663,
+"partitions": "std",
+"features": "rack25,r25u01,OS9"
+}
+],
+"queue": {
+"running_jobs": 293,
+"pending_jobs": 200
+},
+"quota": {
+"used_kb": 432013312,
+"limit_kb": 5242880000,
+"path": "/work/fict1234"
+}
+},
+"overview_age_s": 4,
+"error": null,
+"fetches": [
+{
+"project": "cacc-sim",
+"tag": "20261207-150000_SweepB",
+"total": 6757023744,
+"expected_wire": 622770257,
+"wire": 386547056,
+"compressed": true,
+"codec": "xz",
+"ratio": 0.09,
+"batch": "4/12",
+"rate_bps": 3300000,
+"eta_s": 70,
+"state": "running",
+"verified": null,
+"cleaned": null,
+"active": true,
+"started": 1796730800,
+"updated": 1796731198
+},
+{
+"project": "cacc-sim",
+"tag": "20261206-101010_MatlabProbe",
+"total": 36700160,
+"expected_wire": 36700160,
+"wire": 36700160,
+"compressed": false,
+"codec": "no",
+"ratio": null,
+"batch": "1/1",
+"rate_bps": 3100000,
+"eta_s": 0,
+"state": "verifying",
+"verified": null,
+"cleaned": null,
+"active": true,
+"started": 1796731170,
+"updated": 1796731199
+},
+{
+"project": "ns-3",
+"tag": "20261206-200000_v2v-dcf-scenario",
+"total": 503316480,
+"expected_wire": 42991616,
+"wire": 42991616,
+"compressed": true,
+"codec": "zstd",
+"ratio": 0.085,
+"batch": "12/12",
+"rate_bps": 0,
+"eta_s": 0,
+"state": "done",
+"verified": "yes",
+"cleaned": "yes",
+"active": false,
+"started": 1796641200,
+"updated": 1796641370
+},
+{
+"project": "ns-3",
+"tag": "20261204-120000_wifi-coexistence",
+"total": 12582912,
+"expected_wire": 4299161,
+"wire": 4299161,
+"compressed": true,
+"codec": "gzip",
+"ratio": 0.34,
+"batch": "1/1",
+"rate_bps": 2500000,
+"eta_s": 0,
+"state": "verify_failed",
+"verified": "no",
+"cleaned": "no",
+"active": false,
+"started": 1796391200,
+"updated": 1796391210
+}
+],
+"local_runs": [
+{
+"project": "ns-3",
+"tag": "20261208-080000_v2v-dcf-scenario",
+"kind": "array",
+"status": null,
+"target": "v2v-dcf-scenario",
+"adapter": "ns3",
+"submitted": 1796717000,
+"bytes": null,
+"fetched": false,
+"finished": null,
+"fetched_at": null
+},
+{
+"project": "cacc-sim",
+"tag": "20261207-150000_SweepB",
+"kind": "array",
+"status": "COMPLETED 0",
+"target": "SweepB",
+"adapter": "matlab",
+"submitted": 1796691600,
+"bytes": 1258291200,
+"fetched": false,
+"finished": 1796706000,
+"fetched_at": null
+},
+{
+"project": "cacc-sim",
+"tag": "20261207-160000_SweepA",
+"kind": "batch",
+"status": "COMPLETED 0",
+"target": "SweepA",
+"adapter": "matlab",
+"submitted": 1796659200,
+"bytes": 1258291200,
+"fetched": true,
+"finished": 1796673600,
+"fetched_at": 1796675460
+},
+{
+"project": "ns-3",
+"tag": "20261207-070000_v2v-dcf-scenario",
+"kind": "array",
+"status": "COMPLETED 0",
+"target": "v2v-dcf-scenario",
+"adapter": "ns3",
+"submitted": 1796626800,
+"bytes": 503316480,
+"fetched": true,
+"finished": 1796641200,
+"fetched_at": 1796643240
+},
+{
+"project": "cacc-sim",
+"tag": "20261206-220000_SweepA",
+"kind": "batch",
+"status": "COMPLETED 0",
+"target": "SweepA",
+"adapter": "matlab",
+"submitted": 1796594400,
+"bytes": 36700160,
+"fetched": false,
+"finished": 1796608800,
+"fetched_at": null
+},
+{
+"project": "cacc-sim",
+"tag": "20261206-130000_SweepB",
+"kind": "batch",
+"status": "COMPLETED 0",
+"target": "SweepB",
+"adapter": "matlab",
+"submitted": 1796562000,
+"bytes": 503316480,
+"fetched": true,
+"finished": 1796576400,
+"fetched_at": 1796578260
+},
+{
+"project": "ns-3",
+"tag": "20261206-040000_wifi-coexistence",
+"kind": "batch",
+"status": "COMPLETED 0",
+"target": "wifi-coexistence",
+"adapter": "ns3",
+"submitted": 1796529600,
+"bytes": 36700160,
+"fetched": true,
+"finished": 1796544000,
+"fetched_at": 1796546040
+},
+{
+"project": "cacc-sim",
+"tag": "20261205-190000_platoon_model",
+"kind": "batch",
+"status": "COMPLETED 0",
+"target": "releases/platoon-study/matlab/platoon_model.m",
+"adapter": "matlab",
+"submitted": 1796497200,
+"bytes": 503316480,
+"fetched": true,
+"finished": 1796518800,
+"fetched_at": 1796520660
+},
+{
+"project": "cacc-sim",
+"tag": "20261205-100000_SweepA",
+"kind": "batch",
+"status": "COMPLETED 0",
+"target": "SweepA",
+"adapter": "matlab",
+"submitted": 1796464800,
+"bytes": 12582912,
+"fetched": false,
+"finished": 1796479200,
+"fetched_at": null
+},
+{
+"project": "ns-3",
+"tag": "20261205-010000_wifi-coexistence",
+"kind": "array",
+"status": "COMPLETED 0",
+"target": "wifi-coexistence",
+"adapter": "ns3",
+"submitted": 1796432400,
+"bytes": 12582912,
+"fetched": true,
+"finished": 1796446800,
+"fetched_at": 1796448840
+},
+{
+"project": "cacc-sim",
+"tag": "20261204-160000_platoon_model",
+"kind": "batch",
+"status": "FAILED 4",
+"target": "releases/platoon-study/matlab/platoon_model.m",
+"adapter": "matlab",
+"submitted": 1796400000,
+"bytes": null,
+"fetched": true,
+"finished": 1796421600,
+"fetched_at": 1796423460
+},
+{
+"project": "cacc-sim",
+"tag": "20261204-070000_SweepA",
+"kind": "batch",
+"status": "COMPLETED 0",
+"target": "SweepA",
+"adapter": "matlab",
+"submitted": 1796367600,
+"bytes": 1258291200,
+"fetched": true,
+"finished": 1796382000,
+"fetched_at": 1796383860
+},
+{
+"project": "ns-3",
+"tag": "20261203-220000_v2v-dcf-scenario",
+"kind": "array",
+"status": "COMPLETED 0",
+"target": "v2v-dcf-scenario",
+"adapter": "ns3",
+"submitted": 1796335200,
+"bytes": 1258291200,
+"fetched": false,
+"finished": 1796349600,
+"fetched_at": null
+},
+{
+"project": "cacc-sim",
+"tag": "20261203-130000_SweepB",
+"kind": "array",
+"status": "COMPLETED 0",
+"target": "SweepB",
+"adapter": "matlab",
+"submitted": 1796302800,
+"bytes": 12582912,
+"fetched": true,
+"finished": 1796317200,
+"fetched_at": 1796319060
+},
+{
+"project": "cacc-sim",
+"tag": "20261203-040000_SweepB",
+"kind": "array",
+"status": "COMPLETED 0",
+"target": "SweepB",
+"adapter": "matlab",
+"submitted": 1796270400,
+"bytes": 12582912,
+"fetched": true,
+"finished": 1796284800,
+"fetched_at": 1796286660
+},
+{
+"project": "ns-3",
+"tag": "20261202-190000_v2v-dcf-scenario",
+"kind": "array",
+"status": "COMPLETED 0",
+"target": "v2v-dcf-scenario",
+"adapter": "ns3",
+"submitted": 1796238000,
+"bytes": 503316480,
+"fetched": true,
+"finished": 1796252400,
+"fetched_at": 1796254440
+},
+{
+"project": "cacc-sim",
+"tag": "20261202-100000_SweepB",
+"kind": "batch",
+"status": "COMPLETED 0",
+"target": "SweepB",
+"adapter": "matlab",
+"submitted": 1796205600,
+"bytes": 12582912,
+"fetched": false,
+"finished": 1796220000,
+"fetched_at": null
+},
+{
+"project": "cacc-sim",
+"tag": "20261202-010000_platoon_model",
+"kind": "array",
+"status": "COMPLETED 0",
+"target": "releases/platoon-study/matlab/platoon_model.m",
+"adapter": "matlab",
+"submitted": 1796173200,
+"bytes": 12582912,
+"fetched": true,
+"finished": 1796194800,
+"fetched_at": 1796196660
+},
+{
+"project": "ns-3",
+"tag": "20261201-160000_v2v-dcf-scenario",
+"kind": "batch",
+"status": "COMPLETED 0",
+"target": "v2v-dcf-scenario",
+"adapter": "ns3",
+"submitted": 1796140800,
+"bytes": 503316480,
+"fetched": true,
+"finished": 1796155200,
+"fetched_at": 1796157240
+},
+{
+"project": "cacc-sim",
+"tag": "20261201-070000_SweepA",
+"kind": "array",
+"status": "COMPLETED 0",
+"target": "SweepA",
+"adapter": "matlab",
+"submitted": 1796108400,
+"bytes": 1258291200,
+"fetched": true,
+"finished": 1796122800,
+"fetched_at": 1796124660
+},
+{
+"project": "cacc-sim",
+"tag": "20261130-220000_MatlabProbe",
+"kind": "array",
+"status": "COMPLETED 0",
+"target": "MatlabProbe",
+"adapter": "matlab",
+"submitted": 1796076000,
+"bytes": 12582912,
+"fetched": false,
+"finished": 1796090400,
+"fetched_at": null
+},
+{
+"project": "ns-3",
+"tag": "20261130-130000_v2v-dcf-scenario",
+"kind": "batch",
+"status": "COMPLETED 0",
+"target": "v2v-dcf-scenario",
+"adapter": "ns3",
+"submitted": 1796043600,
+"bytes": 1258291200,
+"fetched": true,
+"finished": 1796058000,
+"fetched_at": 1796060040
+},
+{
+"project": "cacc-sim",
+"tag": "20261130-040000_SweepB",
+"kind": "batch",
+"status": "COMPLETED 0",
+"target": "SweepB",
+"adapter": "matlab",
+"submitted": 1796011200,
+"bytes": 1258291200,
+"fetched": true,
+"finished": 1796025600,
+"fetched_at": 1796027460
+},
+{
+"project": "cacc-sim",
+"tag": "20261129-190000_MatlabProbe",
+"kind": "batch",
+"status": "COMPLETED 0",
+"target": "MatlabProbe",
+"adapter": "matlab",
+"submitted": 1795978800,
+"bytes": 1258291200,
+"fetched": true,
+"finished": 1795993200,
+"fetched_at": 1795995360
+},
+{
+"project": "ns-3",
+"tag": "20261129-100000_wifi-coexistence",
+"kind": "array",
+"status": "COMPLETED 0",
+"target": "wifi-coexistence",
+"adapter": "ns3",
+"submitted": 1795946400,
+"bytes": 503316480,
+"fetched": false,
+"finished": 1795960800,
+"fetched_at": null
+},
+{
+"project": "cacc-sim",
+"tag": "20261129-010000_SweepA",
+"kind": "array",
+"status": "COMPLETED 0",
+"target": "SweepA",
+"adapter": "matlab",
+"submitted": 1795914000,
+"bytes": 1258291200,
+"fetched": true,
+"finished": 1795928400,
+"fetched_at": 1795930260
+}
+]
+},
+"history": {
+"time": 1796731200,
+"jobs": [
+{
+"jobid": "6844403",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1791571669,
+"start": 1791573719,
+"end": 1791577732,
+"elapsed_s": 4013,
+"alloc_cpus": 1,
+"total_cpu_s": 1570,
+"max_rss_bytes": 2311846553,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_175",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6818604",
+"name": "SweepA",
+"state": "FAILED",
+"submit": 1791576760,
+"start": 1791578585,
+"end": 1791579626,
+"elapsed_s": 1041,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_89",
+"exit_code": "1:0"
+},
+{
+"jobid": "6837220",
+"name": "v2v-dcf-scenario",
+"state": "FAILED",
+"submit": 1791585681,
+"start": 1791586538,
+"end": 1791588090,
+"elapsed_s": 1552,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_149",
+"exit_code": "1:0"
+},
+{
+"jobid": "6843676",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1791590236,
+"start": 1791590515,
+"end": 1791590863,
+"elapsed_s": 348,
+"alloc_cpus": 1,
+"total_cpu_s": 168,
+"max_rss_bytes": 3549297614,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_170",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6852282",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1791600872,
+"start": 1791602665,
+"end": 1791609933,
+"elapsed_s": 7268,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6842375",
+"name": "SweepB",
+"state": "COMPLETED",
+"submit": 1791624776,
+"start": 1791627337,
+"end": 1791639657,
+"elapsed_s": 12320,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 32000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepB_166",
+"exit_code": "0:0"
+},
+{
+"jobid": "6825422",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1791669144,
+"start": 1791672389,
+"end": 1791676452,
+"elapsed_s": 4063,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6790630",
+"name": "wifi-coexistence",
+"state": "FAILED",
+"submit": 1791686181,
+"start": 1791687189,
+"end": 1791690058,
+"elapsed_s": 2869,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_2",
+"exit_code": "1:0"
+},
+{
+"jobid": "6839764",
+"name": "MatlabProbe",
+"state": "COMPLETED",
+"submit": 1791692690,
+"start": 1791694078,
+"end": 1791700283,
+"elapsed_s": 6205,
+"alloc_cpus": 4,
+"total_cpu_s": 16179,
+"max_rss_bytes": 3605991088,
+"req_mem_mb": 16000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "MatlabProbe_157",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6815089",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1791734125,
+"start": 1791737511,
+"end": 1791738080,
+"elapsed_s": 569,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6856849",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1791752625,
+"start": 1791753223,
+"end": 1791756091,
+"elapsed_s": 2868,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6796180",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1791765852,
+"start": 1791768484,
+"end": 1791773250,
+"elapsed_s": 4766,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6798441",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1791777727,
+"start": 1791780139,
+"end": 1791780465,
+"elapsed_s": 326,
+"alloc_cpus": 2,
+"total_cpu_s": 397,
+"max_rss_bytes": 1121341055,
+"req_mem_mb": 2000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_26",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6812373",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1791779545,
+"start": 1791783111,
+"end": 1791784085,
+"elapsed_s": 974,
+"alloc_cpus": 2,
+"total_cpu_s": 972,
+"max_rss_bytes": 621113712,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_69",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6842655",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1791840240,
+"start": 1791842867,
+"end": 1791843483,
+"elapsed_s": 616,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6797535",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1791847641,
+"start": 1791849905,
+"end": 1791851317,
+"elapsed_s": 1412,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6809664",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1791880947,
+"start": 1791881097,
+"end": 1791882092,
+"elapsed_s": 995,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_59",
+"exit_code": "0:0"
+},
+{
+"jobid": "6842098",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1791896823,
+"start": 1791899471,
+"end": 1791904988,
+"elapsed_s": 5517,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6843131",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1791924751,
+"start": 1791924870,
+"end": 1791933884,
+"elapsed_s": 9014,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6847645",
+"name": "wifi-coexistence",
+"state": "FAILED",
+"submit": 1791948843,
+"start": 1791952102,
+"end": 1791961549,
+"elapsed_s": 9447,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_184",
+"exit_code": "1:0"
+},
+{
+"jobid": "6862112",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1791954883,
+"start": 1791956132,
+"end": 1791961136,
+"elapsed_s": 5004,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_234",
+"exit_code": "0:0"
+},
+{
+"jobid": "6807464",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1791980170,
+"start": 1791982575,
+"end": 1791982943,
+"elapsed_s": 368,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6861023",
+"name": "bash",
+"state": "FAILED",
+"submit": 1792006975,
+"start": 1792007716,
+"end": 1792009880,
+"elapsed_s": 2164,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6841338",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1792050516,
+"start": 1792052590,
+"end": 1792054941,
+"elapsed_s": 2351,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_162",
+"exit_code": "0:0"
+},
+{
+"jobid": "6790364",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1792077900,
+"start": 1792080975,
+"end": 1792081239,
+"elapsed_s": 264,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_1",
+"exit_code": "0:0"
+},
+{
+"jobid": "6814919",
+"name": "v2v-dcf-scenario",
+"state": "FAILED",
+"submit": 1792147262,
+"start": 1792150102,
+"end": 1792151266,
+"elapsed_s": 1164,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_77",
+"exit_code": "1:0"
+},
+{
+"jobid": "6859081",
+"name": "jupyter",
+"state": "TIMEOUT",
+"submit": 1792148049,
+"start": 1792150328,
+"end": 1792164728,
+"elapsed_s": 14400,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6801973",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1792153310,
+"start": 1792155172,
+"end": 1792156255,
+"elapsed_s": 1083,
+"alloc_cpus": 1,
+"total_cpu_s": 974,
+"max_rss_bytes": 1460826649,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_36",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6793356",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1792159901,
+"start": 1792160807,
+"end": 1792173118,
+"elapsed_s": 12311,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6794508",
+"name": "MatlabProbe",
+"state": "COMPLETED",
+"submit": 1792164109,
+"start": 1792165271,
+"end": 1792166005,
+"elapsed_s": 734,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 16000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "MatlabProbe_14",
+"exit_code": "0:0"
+},
+{
+"jobid": "6791729",
+"name": "SweepB",
+"state": "COMPLETED",
+"submit": 1792175100,
+"start": 1792175271,
+"end": 1792175442,
+"elapsed_s": 171,
+"alloc_cpus": 1,
+"total_cpu_s": 135,
+"max_rss_bytes": 1353211251,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepB_6",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6833694",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1792209601,
+"start": 1792209862,
+"end": 1792210158,
+"elapsed_s": 296,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6851697",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1792262145,
+"start": 1792264271,
+"end": 1792264520,
+"elapsed_s": 249,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_198",
+"exit_code": "0:0"
+},
+{
+"jobid": "6831688",
+"name": "MatlabProbe",
+"state": "COMPLETED",
+"submit": 1792266363,
+"start": 1792269394,
+"end": 1792269532,
+"elapsed_s": 138,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 8000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "MatlabProbe_134",
+"exit_code": "0:0"
+},
+{
+"jobid": "6810473",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1792272568,
+"start": 1792276031,
+"end": 1792278474,
+"elapsed_s": 2443,
+"alloc_cpus": 1,
+"total_cpu_s": 2020,
+"max_rss_bytes": 3081229013,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_61",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6860410",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1792299366,
+"start": 1792299706,
+"end": 1792300006,
+"elapsed_s": 300,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6857637",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1792328710,
+"start": 1792329533,
+"end": 1792336068,
+"elapsed_s": 6535,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_216",
+"exit_code": "0:0"
+},
+{
+"jobid": "6812008",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1792403926,
+"start": 1792406127,
+"end": 1792407699,
+"elapsed_s": 1572,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6793057",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1792461433,
+"start": 1792461481,
+"end": 1792462404,
+"elapsed_s": 923,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_10",
+"exit_code": "0:0"
+},
+{
+"jobid": "6863958",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1792489302,
+"start": 1792492365,
+"end": 1792493501,
+"elapsed_s": 1136,
+"alloc_cpus": 1,
+"total_cpu_s": 735,
+"max_rss_bytes": 493129744,
+"req_mem_mb": 2000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_239",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6841679",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1792506865,
+"start": 1792508117,
+"end": 1792508482,
+"elapsed_s": 365,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6826261",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1792533026,
+"start": 1792535099,
+"end": 1792536242,
+"elapsed_s": 1143,
+"alloc_cpus": 1,
+"total_cpu_s": 365,
+"max_rss_bytes": 455357380,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_116",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6852847",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1792557142,
+"start": 1792560543,
+"end": 1792562226,
+"elapsed_s": 1683,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6814092",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1792563305,
+"start": 1792566114,
+"end": 1792567545,
+"elapsed_s": 1431,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6819256",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1792567186,
+"start": 1792570586,
+"end": 1792573114,
+"elapsed_s": 2528,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6816222",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1792576722,
+"start": 1792577244,
+"end": 1792580560,
+"elapsed_s": 3316,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_82",
+"exit_code": "0:0"
+},
+{
+"jobid": "6798065",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1792599851,
+"start": 1792602782,
+"end": 1792611240,
+"elapsed_s": 8458,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6834855",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1792606692,
+"start": 1792609510,
+"end": 1792609857,
+"elapsed_s": 347,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6849821",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1792619322,
+"start": 1792621042,
+"end": 1792632016,
+"elapsed_s": 10974,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_192",
+"exit_code": "0:0"
+},
+{
+"jobid": "6827382",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1792626152,
+"start": 1792627737,
+"end": 1792636502,
+"elapsed_s": 8765,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_119",
+"exit_code": "0:0"
+},
+{
+"jobid": "6801278",
+"name": "SweepB",
+"state": "COMPLETED",
+"submit": 1792642422,
+"start": 1792645811,
+"end": 1792653107,
+"elapsed_s": 7296,
+"alloc_cpus": 1,
+"total_cpu_s": 2265,
+"max_rss_bytes": 8394186251,
+"req_mem_mb": 16000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepB_34",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6791519",
+"name": "SweepB",
+"state": "COMPLETED",
+"submit": 1792664412,
+"start": 1792666981,
+"end": 1792668009,
+"elapsed_s": 1028,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 8000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepB_5",
+"exit_code": "0:0"
+},
+{
+"jobid": "6800508",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1792732301,
+"start": 1792733710,
+"end": 1792736871,
+"elapsed_s": 3161,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6811404",
+"name": "jupyter",
+"state": "FAILED",
+"submit": 1792760864,
+"start": 1792763837,
+"end": 1792764226,
+"elapsed_s": 389,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6860655",
+"name": "v2v-dcf-scenario",
+"state": "FAILED",
+"submit": 1792771626,
+"start": 1792773456,
+"end": 1792774658,
+"elapsed_s": 1202,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_226",
+"exit_code": "1:0"
+},
+{
+"jobid": "6810961",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1792792400,
+"start": 1792794345,
+"end": 1792799000,
+"elapsed_s": 4655,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_62",
+"exit_code": "0:0"
+},
+{
+"jobid": "6795186",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1792863919,
+"start": 1792866587,
+"end": 1792867497,
+"elapsed_s": 910,
+"alloc_cpus": 4,
+"total_cpu_s": 3477,
+"max_rss_bytes": 1552944695,
+"req_mem_mb": 4000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_16",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6809220",
+"name": "bash",
+"state": "FAILED",
+"submit": 1792870071,
+"start": 1792872217,
+"end": 1792872379,
+"elapsed_s": 162,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6851648",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1792870378,
+"start": 1792872250,
+"end": 1792875134,
+"elapsed_s": 2884,
+"alloc_cpus": 1,
+"total_cpu_s": 1332,
+"max_rss_bytes": 1106206887,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_197",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6796441",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1792887535,
+"start": 1792890146,
+"end": 1792895757,
+"elapsed_s": 5611,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6839443",
+"name": "MatlabProbe",
+"state": "COMPLETED",
+"submit": 1792912633,
+"start": 1792913509,
+"end": 1792913664,
+"elapsed_s": 155,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 32000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "MatlabProbe_156",
+"exit_code": "0:0"
+},
+{
+"jobid": "6845697",
+"name": "bash",
+"state": "FAILED",
+"submit": 1792919808,
+"start": 1792922380,
+"end": 1792930491,
+"elapsed_s": 8111,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6796766",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1792941725,
+"start": 1792942978,
+"end": 1792944068,
+"elapsed_s": 1090,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_20",
+"exit_code": "0:0"
+},
+{
+"jobid": "6845941",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1792976772,
+"start": 1792979231,
+"end": 1792981076,
+"elapsed_s": 1845,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6815937",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1793018492,
+"start": 1793019533,
+"end": 1793031327,
+"elapsed_s": 11794,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_81",
+"exit_code": "0:0"
+},
+{
+"jobid": "6853253",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1793023513,
+"start": 1793024281,
+"end": 1793027718,
+"elapsed_s": 3437,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_203",
+"exit_code": "0:0"
+},
+{
+"jobid": "6862483",
+"name": "MatlabProbe",
+"state": "COMPLETED",
+"submit": 1793103778,
+"start": 1793104613,
+"end": 1793108594,
+"elapsed_s": 3981,
+"alloc_cpus": 4,
+"total_cpu_s": 12858,
+"max_rss_bytes": 18647413560,
+"req_mem_mb": 32000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "MatlabProbe_235",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6805896",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1793122078,
+"start": 1793125278,
+"end": 1793126642,
+"elapsed_s": 1364,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6823028",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1793127757,
+"start": 1793128507,
+"end": 1793129401,
+"elapsed_s": 894,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6834243",
+"name": "MatlabProbe",
+"state": "COMPLETED",
+"submit": 1793129019,
+"start": 1793131537,
+"end": 1793132598,
+"elapsed_s": 1061,
+"alloc_cpus": 8,
+"total_cpu_s": 1893,
+"max_rss_bytes": 5492779374,
+"req_mem_mb": 8000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "MatlabProbe_140",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6842785",
+"name": "MatlabProbe",
+"state": "COMPLETED",
+"submit": 1793129856,
+"start": 1793131978,
+"end": 1793133358,
+"elapsed_s": 1380,
+"alloc_cpus": 8,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "MatlabProbe_168",
+"exit_code": "0:0"
+},
+{
+"jobid": "6850957",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1793140564,
+"start": 1793142623,
+"end": 1793146643,
+"elapsed_s": 4020,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6816506",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1793165395,
+"start": 1793167122,
+"end": 1793178711,
+"elapsed_s": 11589,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6841056",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1793175609,
+"start": 1793178333,
+"end": 1793180381,
+"elapsed_s": 2048,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6859909",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1793194138,
+"start": 1793197395,
+"end": 1793197621,
+"elapsed_s": 226,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 16000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_224",
+"exit_code": "0:0"
+},
+{
+"jobid": "6829503",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1793219278,
+"start": 1793222569,
+"end": 1793224800,
+"elapsed_s": 2231,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_126",
+"exit_code": "0:0"
+},
+{
+"jobid": "6794033",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1793220213,
+"start": 1793222618,
+"end": 1793223552,
+"elapsed_s": 934,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_13",
+"exit_code": "0:0"
+},
+{
+"jobid": "6836079",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1793231109,
+"start": 1793232982,
+"end": 1793234694,
+"elapsed_s": 1712,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_145",
+"exit_code": "0:0"
+},
+{
+"jobid": "6861571",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1793233722,
+"start": 1793237290,
+"end": 1793238595,
+"elapsed_s": 1305,
+"alloc_cpus": 1,
+"total_cpu_s": 1122,
+"max_rss_bytes": 916222831,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_231",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6829849",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1793233883,
+"start": 1793235918,
+"end": 1793239480,
+"elapsed_s": 3562,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6848721",
+"name": "SweepB",
+"state": "COMPLETED",
+"submit": 1793279524,
+"start": 1793280726,
+"end": 1793281558,
+"elapsed_s": 832,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 16000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepB_188",
+"exit_code": "0:0"
+},
+{
+"jobid": "6790300",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1793289682,
+"start": 1793292754,
+"end": 1793292848,
+"elapsed_s": 94,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6825924",
+"name": "SweepB",
+"state": "COMPLETED",
+"submit": 1793290885,
+"start": 1793293888,
+"end": 1793294107,
+"elapsed_s": 219,
+"alloc_cpus": 8,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 16000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepB_113",
+"exit_code": "0:0"
+},
+{
+"jobid": "6807802",
+"name": "wifi-coexistence",
+"state": "FAILED",
+"submit": 1793317289,
+"start": 1793320506,
+"end": 1793324764,
+"elapsed_s": 4258,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_53",
+"exit_code": "1:0"
+},
+{
+"jobid": "6841549",
+"name": "wifi-coexistence",
+"state": "FAILED",
+"submit": 1793377647,
+"start": 1793380481,
+"end": 1793382782,
+"elapsed_s": 2301,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_163",
+"exit_code": "1:0"
+},
+{
+"jobid": "6815341",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1793379493,
+"start": 1793380986,
+"end": 1793386719,
+"elapsed_s": 5733,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_79",
+"exit_code": "0:0"
+},
+{
+"jobid": "6841129",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1793405167,
+"start": 1793405288,
+"end": 1793410635,
+"elapsed_s": 5347,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_161",
+"exit_code": "0:0"
+},
+{
+"jobid": "6805544",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1793451281,
+"start": 1793452075,
+"end": 1793456948,
+"elapsed_s": 4873,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_47",
+"exit_code": "0:0"
+},
+{
+"jobid": "6822805",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1793467775,
+"start": 1793471375,
+"end": 1793478347,
+"elapsed_s": 6972,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_103",
+"exit_code": "0:0"
+},
+{
+"jobid": "6799541",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1793475223,
+"start": 1793477443,
+"end": 1793479341,
+"elapsed_s": 1898,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6814043",
+"name": "bash",
+"state": "FAILED",
+"submit": 1793511264,
+"start": 1793512957,
+"end": 1793513129,
+"elapsed_s": 172,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6844191",
+"name": "MatlabProbe",
+"state": "FAILED",
+"submit": 1793540268,
+"start": 1793541030,
+"end": 1793551645,
+"elapsed_s": 10615,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 16000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "MatlabProbe_173",
+"exit_code": "1:0"
+},
+{
+"jobid": "6800928",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1793551244,
+"start": 1793552555,
+"end": 1793567981,
+"elapsed_s": 15426,
+"alloc_cpus": 1,
+"total_cpu_s": 8394,
+"max_rss_bytes": 1448806816,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_33",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6828195",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1793571441,
+"start": 1793573865,
+"end": 1793574735,
+"elapsed_s": 870,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6808428",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1793576077,
+"start": 1793578579,
+"end": 1793581472,
+"elapsed_s": 2893,
+"alloc_cpus": 8,
+"total_cpu_s": 16179,
+"max_rss_bytes": 1017422214,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_55",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6839023",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1793602996,
+"start": 1793606471,
+"end": 1793607691,
+"elapsed_s": 1220,
+"alloc_cpus": 4,
+"total_cpu_s": 3044,
+"max_rss_bytes": 2380406660,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_155",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6802812",
+"name": "jupyter",
+"state": "FAILED",
+"submit": 1793618589,
+"start": 1793620523,
+"end": 1793624831,
+"elapsed_s": 4308,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6803661",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1793631910,
+"start": 1793634999,
+"end": 1793643473,
+"elapsed_s": 8474,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_42",
+"exit_code": "0:0"
+},
+{
+"jobid": "6821343",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1793653439,
+"start": 1793655884,
+"end": 1793656697,
+"elapsed_s": 813,
+"alloc_cpus": 1,
+"total_cpu_s": 512,
+"max_rss_bytes": 1992936949,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_98",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6850493",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1793660376,
+"start": 1793661486,
+"end": 1793661624,
+"elapsed_s": 138,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_194",
+"exit_code": "0:0"
+},
+{
+"jobid": "6828463",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1793673642,
+"start": 1793676960,
+"end": 1793690880,
+"elapsed_s": 13920,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6840327",
+"name": "jupyter",
+"state": "FAILED",
+"submit": 1793686999,
+"start": 1793688059,
+"end": 1793689979,
+"elapsed_s": 1920,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6846897",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1793707226,
+"start": 1793710599,
+"end": 1793718894,
+"elapsed_s": 8295,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_182",
+"exit_code": "0:0"
+},
+{
+"jobid": "6813108",
+"name": "bash",
+"state": "FAILED",
+"submit": 1793709004,
+"start": 1793711886,
+"end": 1793726460,
+"elapsed_s": 14574,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6829035",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1793723546,
+"start": 1793723578,
+"end": 1793725865,
+"elapsed_s": 2287,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_125",
+"exit_code": "0:0"
+},
+{
+"jobid": "6863854",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1793733279,
+"start": 1793734495,
+"end": 1793737899,
+"elapsed_s": 3404,
+"alloc_cpus": 1,
+"total_cpu_s": 1778,
+"max_rss_bytes": 8791876487,
+"req_mem_mb": 16000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_238",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6801489",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1793788089,
+"start": 1793788208,
+"end": 1793788338,
+"elapsed_s": 130,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6804219",
+"name": "MatlabProbe",
+"state": "COMPLETED",
+"submit": 1793791021,
+"start": 1793791324,
+"end": 1793799188,
+"elapsed_s": 7864,
+"alloc_cpus": 1,
+"total_cpu_s": 1719,
+"max_rss_bytes": 22902379259,
+"req_mem_mb": 32000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "MatlabProbe_44",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6850057",
+"name": "wifi-coexistence",
+"state": "FAILED",
+"submit": 1793819352,
+"start": 1793820819,
+"end": 1793821365,
+"elapsed_s": 546,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_193",
+"exit_code": "1:0"
+},
+{
+"jobid": "6792741",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1793885238,
+"start": 1793888304,
+"end": 1793891737,
+"elapsed_s": 3433,
+"alloc_cpus": 1,
+"total_cpu_s": 2197,
+"max_rss_bytes": 698004085,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_9",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6808263",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1793889335,
+"start": 1793890394,
+"end": 1793891814,
+"elapsed_s": 1420,
+"alloc_cpus": 1,
+"total_cpu_s": 1075,
+"max_rss_bytes": 2422053624,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_54",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6795695",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1793943632,
+"start": 1793946594,
+"end": 1793957611,
+"elapsed_s": 11017,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6826933",
+"name": "MatlabProbe",
+"state": "COMPLETED",
+"submit": 1793946798,
+"start": 1793949499,
+"end": 1793951651,
+"elapsed_s": 2152,
+"alloc_cpus": 8,
+"total_cpu_s": 13371,
+"max_rss_bytes": 2847749863,
+"req_mem_mb": 8000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "MatlabProbe_118",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6821688",
+"name": "wifi-coexistence",
+"state": "TIMEOUT",
+"submit": 1793948916,
+"start": 1793952471,
+"end": 1793966871,
+"elapsed_s": 14400,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_100",
+"exit_code": "1:0"
+},
+{
+"jobid": "6848128",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1793982562,
+"start": 1793984372,
+"end": 1793985546,
+"elapsed_s": 1174,
+"alloc_cpus": 1,
+"total_cpu_s": 866,
+"max_rss_bytes": 2741146579,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_185",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6802293",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1793992741,
+"start": 1793993235,
+"end": 1793993807,
+"elapsed_s": 572,
+"alloc_cpus": 4,
+"total_cpu_s": 1745,
+"max_rss_bytes": 1525010100,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_39",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6803778",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1794001232,
+"start": 1794002221,
+"end": 1794010567,
+"elapsed_s": 8346,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_43",
+"exit_code": "0:0"
+},
+{
+"jobid": "6825655",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1794044549,
+"start": 1794046952,
+"end": 1794049363,
+"elapsed_s": 2411,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_112",
+"exit_code": "0:0"
+},
+{
+"jobid": "6798347",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1794054494,
+"start": 1794054720,
+"end": 1794062426,
+"elapsed_s": 7706,
+"alloc_cpus": 1,
+"total_cpu_s": 5847,
+"max_rss_bytes": 662567032,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_25",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6826145",
+"name": "SweepB",
+"state": "COMPLETED",
+"submit": 1794086759,
+"start": 1794088032,
+"end": 1794089971,
+"elapsed_s": 1939,
+"alloc_cpus": 4,
+"total_cpu_s": 4283,
+"max_rss_bytes": 9197670917,
+"req_mem_mb": 32000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepB_115",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6837283",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1794142364,
+"start": 1794143932,
+"end": 1794148304,
+"elapsed_s": 4372,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6849747",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1794173599,
+"start": 1794176348,
+"end": 1794188893,
+"elapsed_s": 12545,
+"alloc_cpus": 1,
+"total_cpu_s": 9962,
+"max_rss_bytes": 1205449279,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_191",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6832749",
+"name": "interactive",
+"state": "FAILED",
+"submit": 1794235377,
+"start": 1794238197,
+"end": 1794240049,
+"elapsed_s": 1852,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6830351",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1794238169,
+"start": 1794239802,
+"end": 1794240101,
+"elapsed_s": 299,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6858691",
+"name": "MatlabProbe",
+"state": "COMPLETED",
+"submit": 1794261191,
+"start": 1794261614,
+"end": 1794264937,
+"elapsed_s": 3323,
+"alloc_cpus": 1,
+"total_cpu_s": 2894,
+"max_rss_bytes": 11081049082,
+"req_mem_mb": 16000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "MatlabProbe_221",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6857928",
+"name": "interactive",
+"state": "FAILED",
+"submit": 1794297046,
+"start": 1794299132,
+"end": 1794299351,
+"elapsed_s": 219,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6859525",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1794300651,
+"start": 1794300705,
+"end": 1794304852,
+"elapsed_s": 4147,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6791193",
+"name": "SweepB",
+"state": "COMPLETED",
+"submit": 1794367260,
+"start": 1794368343,
+"end": 1794370283,
+"elapsed_s": 1940,
+"alloc_cpus": 8,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 8000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepB_4",
+"exit_code": "0:0"
+},
+{
+"jobid": "6845221",
+"name": "SweepB",
+"state": "COMPLETED",
+"submit": 1794404406,
+"start": 1794405914,
+"end": 1794406591,
+"elapsed_s": 677,
+"alloc_cpus": 8,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepB_178",
+"exit_code": "0:0"
+},
+{
+"jobid": "6792434",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1794409960,
+"start": 1794413337,
+"end": 1794415944,
+"elapsed_s": 2607,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6793651",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1794458218,
+"start": 1794461517,
+"end": 1794463740,
+"elapsed_s": 2223,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6821043",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1794467612,
+"start": 1794469535,
+"end": 1794472420,
+"elapsed_s": 2885,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6844263",
+"name": "jupyter",
+"state": "FAILED",
+"submit": 1794486835,
+"start": 1794487281,
+"end": 1794488410,
+"elapsed_s": 1129,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6860967",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1794526653,
+"start": 1794526970,
+"end": 1794529397,
+"elapsed_s": 2427,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 32000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_228",
+"exit_code": "0:0"
+},
+{
+"jobid": "6836864",
+"name": "v2v-dcf-scenario",
+"state": "FAILED",
+"submit": 1794580612,
+"start": 1794581187,
+"end": 1794589064,
+"elapsed_s": 7877,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_148",
+"exit_code": "1:0"
+},
+{
+"jobid": "6835536",
+"name": "SweepA",
+"state": "FAILED",
+"submit": 1794615511,
+"start": 1794616895,
+"end": 1794618140,
+"elapsed_s": 1245,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 8000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_144",
+"exit_code": "1:0"
+},
+{
+"jobid": "6798769",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1794626720,
+"start": 1794629008,
+"end": 1794632489,
+"elapsed_s": 3481,
+"alloc_cpus": 2,
+"total_cpu_s": 3899,
+"max_rss_bytes": 871133983,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_27",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6804772",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1794669228,
+"start": 1794670698,
+"end": 1794670879,
+"elapsed_s": 181,
+"alloc_cpus": 1,
+"total_cpu_s": 145,
+"max_rss_bytes": 900019648,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_45",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6829634",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1794669665,
+"start": 1794672505,
+"end": 1794672862,
+"elapsed_s": 357,
+"alloc_cpus": 1,
+"total_cpu_s": 184,
+"max_rss_bytes": 669461180,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_127",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6816953",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1794698084,
+"start": 1794700624,
+"end": 1794701776,
+"elapsed_s": 1152,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6819597",
+"name": "MatlabProbe",
+"state": "COMPLETED",
+"submit": 1794715093,
+"start": 1794716615,
+"end": 1794718283,
+"elapsed_s": 1668,
+"alloc_cpus": 4,
+"total_cpu_s": 4426,
+"max_rss_bytes": 10446451832,
+"req_mem_mb": 16000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "MatlabProbe_92",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6824803",
+"name": "v2v-dcf-scenario",
+"state": "FAILED",
+"submit": 1794716674,
+"start": 1794717824,
+"end": 1794718160,
+"elapsed_s": 336,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_109",
+"exit_code": "1:0"
+},
+{
+"jobid": "6830883",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1794723769,
+"start": 1794724260,
+"end": 1794725207,
+"elapsed_s": 947,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6823796",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1794786495,
+"start": 1794789014,
+"end": 1794790376,
+"elapsed_s": 1362,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_106",
+"exit_code": "0:0"
+},
+{
+"jobid": "6827971",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1794792658,
+"start": 1794795098,
+"end": 1794795394,
+"elapsed_s": 296,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_121",
+"exit_code": "0:0"
+},
+{
+"jobid": "6858655",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1794814527,
+"start": 1794814683,
+"end": 1794818198,
+"elapsed_s": 3515,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_220",
+"exit_code": "0:0"
+},
+{
+"jobid": "6838093",
+"name": "bash",
+"state": "FAILED",
+"submit": 1794824116,
+"start": 1794827103,
+"end": 1794827906,
+"elapsed_s": 803,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6811254",
+"name": "SweepB",
+"state": "COMPLETED",
+"submit": 1794847603,
+"start": 1794848737,
+"end": 1794852207,
+"elapsed_s": 3470,
+"alloc_cpus": 1,
+"total_cpu_s": 1109,
+"max_rss_bytes": 13048584411,
+"req_mem_mb": 32000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepB_63",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6796964",
+"name": "MatlabProbe",
+"state": "COMPLETED",
+"submit": 1794865717,
+"start": 1794868136,
+"end": 1794875460,
+"elapsed_s": 7324,
+"alloc_cpus": 4,
+"total_cpu_s": 9801,
+"max_rss_bytes": 2725035420,
+"req_mem_mb": 8000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "MatlabProbe_21",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6861925",
+"name": "bash",
+"state": "FAILED",
+"submit": 1794901017,
+"start": 1794902468,
+"end": 1794914182,
+"elapsed_s": 11714,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6826045",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1794908269,
+"start": 1794910473,
+"end": 1794910653,
+"elapsed_s": 180,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6846377",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1794942539,
+"start": 1794944296,
+"end": 1794944570,
+"elapsed_s": 274,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_181",
+"exit_code": "0:0"
+},
+{
+"jobid": "6837619",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1794955877,
+"start": 1794956445,
+"end": 1794963878,
+"elapsed_s": 7433,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6809990",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1794981091,
+"start": 1794983603,
+"end": 1794983741,
+"elapsed_s": 138,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6844937",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1794988188,
+"start": 1794988288,
+"end": 1794997993,
+"elapsed_s": 9705,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6824536",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1795000533,
+"start": 1795002936,
+"end": 1795017990,
+"elapsed_s": 15054,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6854615",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1795017465,
+"start": 1795018082,
+"end": 1795018802,
+"elapsed_s": 720,
+"alloc_cpus": 1,
+"total_cpu_s": 187,
+"max_rss_bytes": 1425424525,
+"req_mem_mb": 2000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_206",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6836809",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1795019745,
+"start": 1795022730,
+"end": 1795026743,
+"elapsed_s": 4013,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_147",
+"exit_code": "0:0"
+},
+{
+"jobid": "6857072",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1795054736,
+"start": 1795057231,
+"end": 1795057742,
+"elapsed_s": 511,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6827952",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1795055411,
+"start": 1795058774,
+"end": 1795063564,
+"elapsed_s": 4790,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_120",
+"exit_code": "0:0"
+},
+{
+"jobid": "6838417",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1795062769,
+"start": 1795065164,
+"end": 1795066652,
+"elapsed_s": 1488,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6861217",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1795067514,
+"start": 1795070489,
+"end": 1795070823,
+"elapsed_s": 334,
+"alloc_cpus": 8,
+"total_cpu_s": 2357,
+"max_rss_bytes": 8616631931,
+"req_mem_mb": 16000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_230",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6799888",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1795122657,
+"start": 1795123788,
+"end": 1795135071,
+"elapsed_s": 11283,
+"alloc_cpus": 4,
+"total_cpu_s": 13653,
+"max_rss_bytes": 2505578552,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_30",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6802137",
+"name": "interactive",
+"state": "FAILED",
+"submit": 1795133354,
+"start": 1795136113,
+"end": 1795142534,
+"elapsed_s": 6421,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6795077",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1795144619,
+"start": 1795146863,
+"end": 1795147550,
+"elapsed_s": 687,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6813985",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1795186902,
+"start": 1795190250,
+"end": 1795199480,
+"elapsed_s": 9230,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_73",
+"exit_code": "0:0"
+},
+{
+"jobid": "6804989",
+"name": "bash",
+"state": "FAILED",
+"submit": 1795197071,
+"start": 1795199917,
+"end": 1795200471,
+"elapsed_s": 554,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6856016",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1795226345,
+"start": 1795227526,
+"end": 1795228141,
+"elapsed_s": 615,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6801986",
+"name": "MatlabProbe",
+"state": "COMPLETED",
+"submit": 1795232133,
+"start": 1795233632,
+"end": 1795238406,
+"elapsed_s": 4774,
+"alloc_cpus": 4,
+"total_cpu_s": 18520,
+"max_rss_bytes": 1023637744,
+"req_mem_mb": 4000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "MatlabProbe_37",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6816714",
+"name": "MatlabProbe",
+"state": "COMPLETED",
+"submit": 1795245279,
+"start": 1795248284,
+"end": 1795250552,
+"elapsed_s": 2268,
+"alloc_cpus": 1,
+"total_cpu_s": 1869,
+"max_rss_bytes": 11655485287,
+"req_mem_mb": 32000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "MatlabProbe_84",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6856296",
+"name": "bash",
+"state": "FAILED",
+"submit": 1795253233,
+"start": 1795254442,
+"end": 1795254741,
+"elapsed_s": 299,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6806422",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1795292965,
+"start": 1795295596,
+"end": 1795300214,
+"elapsed_s": 4618,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6817834",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1795307575,
+"start": 1795308517,
+"end": 1795310320,
+"elapsed_s": 1803,
+"alloc_cpus": 1,
+"total_cpu_s": 795,
+"max_rss_bytes": 3414654869,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_87",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6858369",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1795337802,
+"start": 1795340113,
+"end": 1795340664,
+"elapsed_s": 551,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6852508",
+"name": "SweepB",
+"state": "COMPLETED",
+"submit": 1795368469,
+"start": 1795371814,
+"end": 1795372135,
+"elapsed_s": 321,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 8000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepB_201",
+"exit_code": "0:0"
+},
+{
+"jobid": "6814335",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1795389734,
+"start": 1795390645,
+"end": 1795392811,
+"elapsed_s": 2166,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6830407",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1795395414,
+"start": 1795395686,
+"end": 1795397641,
+"elapsed_s": 1955,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6811747",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1795399458,
+"start": 1795401595,
+"end": 1795402844,
+"elapsed_s": 1249,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6806982",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1795427282,
+"start": 1795430581,
+"end": 1795431107,
+"elapsed_s": 526,
+"alloc_cpus": 1,
+"total_cpu_s": 181,
+"max_rss_bytes": 1129282337,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_51",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6836278",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1795492817,
+"start": 1795495507,
+"end": 1795501430,
+"elapsed_s": 5923,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6840658",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1795509047,
+"start": 1795511447,
+"end": 1795512348,
+"elapsed_s": 901,
+"alloc_cpus": 4,
+"total_cpu_s": 2118,
+"max_rss_bytes": 1148118226,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_159",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6792302",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1795510929,
+"start": 1795512467,
+"end": 1795514821,
+"elapsed_s": 2354,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6821466",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1795514212,
+"start": 1795517663,
+"end": 1795517992,
+"elapsed_s": 329,
+"alloc_cpus": 4,
+"total_cpu_s": 614,
+"max_rss_bytes": 2191436471,
+"req_mem_mb": 16000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_99",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6855176",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1795535688,
+"start": 1795536435,
+"end": 1795537918,
+"elapsed_s": 1483,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6797595",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1795600714,
+"start": 1795601274,
+"end": 1795609155,
+"elapsed_s": 7881,
+"alloc_cpus": 8,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_23",
+"exit_code": "0:0"
+},
+{
+"jobid": "6820569",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1795627293,
+"start": 1795629827,
+"end": 1795633989,
+"elapsed_s": 4162,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6819791",
+"name": "SweepB",
+"state": "COMPLETED",
+"submit": 1795632213,
+"start": 1795635267,
+"end": 1795639619,
+"elapsed_s": 4352,
+"alloc_cpus": 4,
+"total_cpu_s": 5957,
+"max_rss_bytes": 6681348135,
+"req_mem_mb": 16000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepB_93",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6811789",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1795646793,
+"start": 1795648485,
+"end": 1795651523,
+"elapsed_s": 3038,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_66",
+"exit_code": "0:0"
+},
+{
+"jobid": "6848683",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1795656629,
+"start": 1795656743,
+"end": 1795657024,
+"elapsed_s": 281,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6830190",
+"name": "SweepB",
+"state": "COMPLETED",
+"submit": 1795679940,
+"start": 1795681368,
+"end": 1795689164,
+"elapsed_s": 7796,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 32000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepB_129",
+"exit_code": "0:0"
+},
+{
+"jobid": "6823352",
+"name": "wifi-coexistence",
+"state": "FAILED",
+"submit": 1795710853,
+"start": 1795711145,
+"end": 1795723357,
+"elapsed_s": 12212,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_105",
+"exit_code": "1:0"
+},
+{
+"jobid": "6800082",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1795726345,
+"start": 1795726504,
+"end": 1795733732,
+"elapsed_s": 7228,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6854758",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1795745370,
+"start": 1795747296,
+"end": 1795750606,
+"elapsed_s": 3310,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6853520",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1795761011,
+"start": 1795761992,
+"end": 1795764216,
+"elapsed_s": 2224,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6806181",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1795789276,
+"start": 1795790250,
+"end": 1795791460,
+"elapsed_s": 1210,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6861659",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1795815124,
+"start": 1795817618,
+"end": 1795817968,
+"elapsed_s": 350,
+"alloc_cpus": 4,
+"total_cpu_s": 1274,
+"max_rss_bytes": 29646942074,
+"req_mem_mb": 32000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_232",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6849503",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1795817220,
+"start": 1795817976,
+"end": 1795820334,
+"elapsed_s": 2358,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_190",
+"exit_code": "0:0"
+},
+{
+"jobid": "6817415",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1795820004,
+"start": 1795820452,
+"end": 1795823089,
+"elapsed_s": 2637,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6855051",
+"name": "MatlabProbe",
+"state": "COMPLETED",
+"submit": 1795886134,
+"start": 1795886297,
+"end": 1795887356,
+"elapsed_s": 1059,
+"alloc_cpus": 1,
+"total_cpu_s": 1028,
+"max_rss_bytes": 1567625865,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "MatlabProbe_208",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6831474",
+"name": "wifi-coexistence",
+"state": "TIMEOUT",
+"submit": 1795900286,
+"start": 1795902303,
+"end": 1795916703,
+"elapsed_s": 14400,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_133",
+"exit_code": "1:0"
+},
+{
+"jobid": "6812609",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1795905412,
+"start": 1795907070,
+"end": 1795910915,
+"elapsed_s": 3845,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_70",
+"exit_code": "0:0"
+},
+{
+"jobid": "6847464",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1795913045,
+"start": 1795913158,
+"end": 1795917656,
+"elapsed_s": 4498,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_183",
+"exit_code": "0:0"
+},
+{
+"jobid": "6826656",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1795915983,
+"start": 1795918168,
+"end": 1795919644,
+"elapsed_s": 1476,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6832500",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1795938666,
+"start": 1795940272,
+"end": 1795948586,
+"elapsed_s": 8314,
+"alloc_cpus": 1,
+"total_cpu_s": 6720,
+"max_rss_bytes": 926304686,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_136",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6855605",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1795951921,
+"start": 1795954258,
+"end": 1795955358,
+"elapsed_s": 1100,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_210",
+"exit_code": "0:0"
+},
+{
+"jobid": "6848418",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1795968211,
+"start": 1795970589,
+"end": 1795975445,
+"elapsed_s": 4856,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6812238",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1796000150,
+"start": 1796003634,
+"end": 1796014798,
+"elapsed_s": 11164,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_68",
+"exit_code": "0:0"
+},
+{
+"jobid": "6818339",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1796003111,
+"start": 1796006352,
+"end": 1796009175,
+"elapsed_s": 2823,
+"alloc_cpus": 4,
+"total_cpu_s": 9543,
+"max_rss_bytes": 19910060331,
+"req_mem_mb": 32000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_88",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6834344",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1796028172,
+"start": 1796029411,
+"end": 1796030345,
+"elapsed_s": 934,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6860810",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1796041702,
+"start": 1796042269,
+"end": 1796054673,
+"elapsed_s": 12404,
+"alloc_cpus": 1,
+"total_cpu_s": 11972,
+"max_rss_bytes": 2067971630,
+"req_mem_mb": 8000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_227",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6858586",
+"name": "interactive",
+"state": "COMPLETED",
+"submit": 1796075941,
+"start": 1796078404,
+"end": 1796082427,
+"elapsed_s": 4023,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6863520",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1796087562,
+"start": 1796088971,
+"end": 1796089742,
+"elapsed_s": 771,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6824097",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1796088841,
+"start": 1796090024,
+"end": 1796101404,
+"elapsed_s": 11380,
+"alloc_cpus": 1,
+"total_cpu_s": 4232,
+"max_rss_bytes": 1808707265,
+"req_mem_mb": 4000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_107",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6844123",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1796095216,
+"start": 1796096999,
+"end": 1796105590,
+"elapsed_s": 8591,
+"alloc_cpus": 8,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 16000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_172",
+"exit_code": "0:0"
+},
+{
+"jobid": "6822250",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1796118759,
+"start": 1796119513,
+"end": 1796119857,
+"elapsed_s": 344,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6803266",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1796118946,
+"start": 1796119425,
+"end": 1796125333,
+"elapsed_s": 5908,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_41",
+"exit_code": "0:0"
+},
+{
+"jobid": "6815668",
+"name": "interactive",
+"state": "FAILED",
+"submit": 1796142760,
+"start": 1796144619,
+"end": 1796144757,
+"elapsed_s": 138,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6856563",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1796143219,
+"start": 1796143723,
+"end": 1796151668,
+"elapsed_s": 7945,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6831969",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1796154904,
+"start": 1796156380,
+"end": 1796157133,
+"elapsed_s": 753,
+"alloc_cpus": 1,
+"total_cpu_s": 435,
+"max_rss_bytes": 860858156,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_135",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6833322",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1796155780,
+"start": 1796158481,
+"end": 1796160644,
+"elapsed_s": 2163,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6820214",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1796236168,
+"start": 1796238378,
+"end": 1796238732,
+"elapsed_s": 354,
+"alloc_cpus": 1,
+"total_cpu_s": 131,
+"max_rss_bytes": 1824800274,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_94",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6862922",
+"name": "MatlabProbe",
+"state": "COMPLETED",
+"submit": 1796325867,
+"start": 1796329121,
+"end": 1796329798,
+"elapsed_s": 677,
+"alloc_cpus": 1,
+"total_cpu_s": 322,
+"max_rss_bytes": 7328258443,
+"req_mem_mb": 16000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "MatlabProbe_236",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6844805",
+"name": "v2v-dcf-scenario",
+"state": "TIMEOUT",
+"submit": 1796349439,
+"start": 1796351050,
+"end": 1796365450,
+"elapsed_s": 14400,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_176",
+"exit_code": "1:0"
+},
+{
+"jobid": "6821945",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1796353115,
+"start": 1796355159,
+"end": 1796364322,
+"elapsed_s": 9163,
+"alloc_cpus": 1,
+"total_cpu_s": 8471,
+"max_rss_bytes": 769653400,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_101",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6820503",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1796364563,
+"start": 1796366170,
+"end": 1796367139,
+"elapsed_s": 969,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_95",
+"exit_code": "0:0"
+},
+{
+"jobid": "6818931",
+"name": "SweepB",
+"state": "COMPLETED",
+"submit": 1796400823,
+"start": 1796402741,
+"end": 1796403068,
+"elapsed_s": 327,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 16000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepB_90",
+"exit_code": "0:0"
+},
+{
+"jobid": "6809062",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1796410184,
+"start": 1796411875,
+"end": 1796413672,
+"elapsed_s": 1797,
+"alloc_cpus": 8,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_57",
+"exit_code": "0:0"
+},
+{
+"jobid": "6813396",
+"name": "jupyter",
+"state": "FAILED",
+"submit": 1796443970,
+"start": 1796446009,
+"end": 1796449678,
+"elapsed_s": 3669,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "1:0"
+},
+{
+"jobid": "6808587",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1796447286,
+"start": 1796449038,
+"end": 1796456410,
+"elapsed_s": 7372,
+"alloc_cpus": 1,
+"total_cpu_s": 2461,
+"max_rss_bytes": 3172784637,
+"req_mem_mb": 4000,
+"node": "n27",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_56",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6844033",
+"name": "v2v-dcf-scenario",
+"state": "FAILED",
+"submit": 1796456658,
+"start": 1796458123,
+"end": 1796466474,
+"elapsed_s": 8351,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_171",
+"exit_code": "1:0"
+},
+{
+"jobid": "6790757",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1796465826,
+"start": 1796467544,
+"end": 1796467695,
+"elapsed_s": 151,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6828809",
+"name": "SweepA",
+"state": "COMPLETED",
+"submit": 1796558351,
+"start": 1796558972,
+"end": 1796560668,
+"elapsed_s": 1696,
+"alloc_cpus": 4,
+"total_cpu_s": 2089,
+"max_rss_bytes": 5604779710,
+"req_mem_mb": 32000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "SweepA_124",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6835289",
+"name": "v2v-dcf-scenario",
+"state": "FAILED",
+"submit": 1796561329,
+"start": 1796564737,
+"end": 1796575593,
+"elapsed_s": 10856,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_143",
+"exit_code": "1:0"
+},
+{
+"jobid": "6849052",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1796583689,
+"start": 1796587026,
+"end": 1796592823,
+"elapsed_s": 5797,
+"alloc_cpus": 2,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6851258",
+"name": "v2v-dcf-scenario",
+"state": "COMPLETED",
+"submit": 1796611820,
+"start": 1796613063,
+"end": 1796613347,
+"elapsed_s": 284,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "v2v-dcf-scenario_196",
+"exit_code": "0:0"
+},
+{
+"jobid": "6838655",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1796641341,
+"start": 1796642618,
+"end": 1796643756,
+"elapsed_s": 1138,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6825185",
+"name": "MatlabProbe",
+"state": "COMPLETED",
+"submit": 1796643207,
+"start": 1796643340,
+"end": 1796643630,
+"elapsed_s": 290,
+"alloc_cpus": 4,
+"total_cpu_s": 665,
+"max_rss_bytes": 2116456957,
+"req_mem_mb": 4000,
+"node": "g175",
+"workdir": "/work/fict1234/x",
+"project": "cacc-sim",
+"tag": "MatlabProbe_110",
+"exit_code": "0:0",
+"usage_source": "mem.tsv"
+},
+{
+"jobid": "6799234",
+"name": "bash",
+"state": "COMPLETED",
+"submit": 1796662921,
+"start": 1796664475,
+"end": 1796665009,
+"elapsed_s": 534,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+},
+{
+"jobid": "6852310",
+"name": "wifi-coexistence",
+"state": "COMPLETED",
+"submit": 1796663263,
+"start": 1796666228,
+"end": 1796668912,
+"elapsed_s": 2684,
+"alloc_cpus": 1,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 4000,
+"node": "g169",
+"workdir": "/work/fict1234/x",
+"project": "ns-3",
+"tag": "wifi-coexistence_200",
+"exit_code": "0:0"
+},
+{
+"jobid": "6854035",
+"name": "jupyter",
+"state": "COMPLETED",
+"submit": 1796690230,
+"start": 1796691920,
+"end": 1796696845,
+"elapsed_s": 4925,
+"alloc_cpus": 4,
+"total_cpu_s": null,
+"max_rss_bytes": null,
+"req_mem_mb": 2000,
+"node": "g162",
+"workdir": "/work/fict1234/x",
+"project": null,
+"tag": null,
+"exit_code": "0:0"
+}
+]
+}
+}

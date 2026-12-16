@@ -1,0 +1,43 @@
+#!/bin/sh
+# Checks the commit trailers required by AGENTS.md, section "Commits".
+# Enable once per clone: git config core.hooksPath .githooks
+
+msg_file="$1"
+
+# Merge commits carry the staged changes of the merged branch; their commits were checked already.
+[ -f "$(git rev-parse --git-path MERGE_HEAD)" ] && exit 0
+
+trailers=$(git interpret-trailers --parse "$msg_file")
+fail=0
+
+if git diff --cached --name-only | grep -qE '\.(sh|sbatch|m|py)$'; then
+	if ! printf '%s\n' "$trailers" | grep -qE '^Tested: .+'; then
+		echo "commit-msg: code files are staged but the 'Tested:' trailer is missing." >&2
+		echo "  Use 'Tested: local: tests/run.sh', 'Tested: hpc <tag>: <what ran>' or 'Tested: none'." >&2
+		fail=1
+	fi
+fi
+
+if printf '%s\n' "$trailers" | grep -qiE '^Co-Authored-By: .*(claude|anthropic|copilot|openai|gpt|gemini|cursor)'; then
+	echo "commit-msg: disclose AI tools with 'Assisted-by: AGENT_NAME:MODEL_VERSION', not 'Co-Authored-By:'." >&2
+	fail=1
+fi
+
+# A commit made from an AI agent's shell (Claude Code sets CLAUDECODE=1; AI_AGENT is the cross-tool
+# convention) always carries AI-assisted content. prepare-commit-msg adds the trailer for Claude Code;
+# this catches other agents and a Claude Code session whose transcript it could not read.
+if [ -n "${CLAUDECODE:-}${AI_AGENT:-}" ] && ! printf '%s\n' "$trailers" | grep -qE '^Assisted-by: '; then
+	echo "commit-msg: commit from an AI agent session without 'Assisted-by: AGENT_NAME:MODEL_VERSION'." >&2
+	echo "  This is the project's disclosure trailer (CONTRIBUTING.md, 'Disclosure'), not Claude Code's" >&2
+	echo "  commit attribution, which this repository disables. Add it as the last trailer with the model" >&2
+	echo "  this session runs, e.g. 'Assisted-by: ClaudeCode:claude-opus-5-5', and commit again." >&2
+	fail=1
+fi
+
+if printf '%s\n' "$trailers" | grep -E '^Assisted-by:' | grep -qvE '^Assisted-by: [^: ]+:[^ ]+$'; then
+	echo "commit-msg: 'Assisted-by:' must have the form 'Assisted-by: AGENT_NAME:MODEL_VERSION'." >&2
+	fail=1
+fi
+
+[ "$fail" -eq 0 ] || echo "  Bypass for a justified exception: git commit --no-verify" >&2
+exit "$fail"

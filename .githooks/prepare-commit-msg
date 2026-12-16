@@ -1,0 +1,38 @@
+#!/bin/sh
+# Adds the 'Assisted-by: ClaudeCode:<model>' trailer (CONTRIBUTING.md, "Disclosure") to a commit made
+# from a Claude Code session, so the agent does not have to. The model is the last one recorded in the
+# session transcript of the agent that wrote this commit message. A message that already carries an
+# 'Assisted-by:' trailer is left alone. commit-msg still rejects an agent commit without the trailer.
+# Enable once per clone: git config core.hooksPath .githooks
+
+msg_file="$1"
+source="${2:-}"
+
+[ -n "${CLAUDECODE:-}" ] || exit 0
+[ "$source" = merge ] || [ "$source" = squash ] && exit 0
+git interpret-trailers --parse "$msg_file" | grep -qE '^Assisted-by: ' && exit 0
+
+sid="${CLAUDE_CODE_SESSION_ID:-}"
+[ -n "$sid" ] || exit 0
+projects="${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects"
+[ -d "$projects" ] || exit 0
+
+# Main transcript and those of its subagents (worktree agents included, in another project folder).
+candidates=$(ls -t "$projects"/*/"$sid".jsonl "$projects"/*/"$sid"/subagents/*.jsonl 2>/dev/null)
+[ -n "$candidates" ] || exit 0
+
+# Prefer the newest transcript that contains the subject line: with parallel subagents that is the
+# agent that wrote the message. Cut the subject before characters that JSON escapes.
+subject=$(grep -v '^#' "$msg_file" | grep -m1 . | sed 's/["\\].*//' | cut -c1-60)
+transcript=""
+if [ "${#subject}" -ge 15 ]; then
+	for f in $candidates; do
+		if grep -qF -- "$subject" "$f"; then transcript="$f"; break; fi
+	done
+fi
+[ -n "$transcript" ] || transcript=$(printf '%s\n' "$candidates" | head -n1)
+
+model=$(grep -o '"model":"claude-[^"]*"' "$transcript" | tail -n1 | sed 's/^"model":"//; s/"$//; s/\[.*//')
+[ -n "$model" ] || exit 0
+
+git interpret-trailers --in-place --if-exists doNothing --trailer "Assisted-by: ClaudeCode:$model" "$msg_file"

@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>hpc-connector dashboard</title>
+<style>
+:root {
+  --bg: #f5f6f8; --card: #ffffff; --text: #171c28; --text2: #5f6878; --text3: #8a93a3; --border: #e3e6ec;
+  --grid: #eceef3; --track: #e9ecf1; --accent: #3b6fe0; --accent-text: #ffffff; --hover: #f0f2f6;
+  --st-running: #1f9d57; --st-pending: #b87a00; --st-failed: #d23a30; --st-completed: #6b7688; --st-other: #8a93a3;
+  --bg-running: #e3f5ea; --bg-pending: #fdf1d6; --bg-failed: #fde6e3; --bg-completed: #eceff3; --bg-other: #eceff3;
+  --p0: #3b6fe0; --p1: #8a5cc2; --p2: #c07a3e; --p3: #1c9fb2; --p4: #cc5a92; --p5: #5a5fcf;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1218; --card: #171b23; --text: #e8ebf1; --text2: #9aa3b3; --text3: #6f788a; --border: #262c37;
+    --grid: #202631; --track: #262c37; --accent: #6b94f2; --accent-text: #0c0f14; --hover: #1e242e;
+    --st-running: #4cc182; --st-pending: #e3ad3c; --st-failed: #f26c62; --st-completed: #98a3b6; --st-other: #7a8396;
+    --bg-running: #14301f; --bg-pending: #3a2f12; --bg-failed: #3e1d1a; --bg-completed: #232a35; --bg-other: #232a35;
+    --p0: #6b94f2; --p1: #b08ae0; --p2: #de9a62; --p3: #4cc5d6; --p4: #e582b2; --p5: #8f93f0;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 0 24px; min-height: 48px;
+  background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 5; }
+header h1 { font-size: 15px; margin: 0; font-weight: 650; letter-spacing: -.01em; }
+.spacer { flex: 1; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+main { max-width: 1320px; margin: 0 auto; padding: 24px 24px 48px; }
+section { margin-top: 32px; }
+h2 { font-size: 19px; margin: 0 0 16px; font-weight: 650; letter-spacing: -.01em; }
+h3 { font-size: 15px; margin: 0; font-weight: 600; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; min-width: 0; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.muted { color: var(--text2); } .faint { color: var(--text3); }
+.small { font-size: 12.5px; }
+.ellip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 600; line-height: 18px; white-space: nowrap; }
+.s-running { color: var(--st-running); background: var(--bg-running); }
+.s-pending { color: var(--st-pending); background: var(--bg-pending); }
+.s-failed { color: var(--st-failed); background: var(--bg-failed); }
+.s-completed { color: var(--st-completed); background: var(--bg-completed); }
+.s-other { color: var(--st-other); background: var(--bg-other); }
+.pill.kind { color: var(--text2); background: var(--hover); font-weight: 500; }
+button, select, input[type=password] { font: inherit; font-size: 13px; color: var(--text); background: var(--card);
+  border: 1px solid var(--border); border-radius: 8px; padding: 4px 12px; height: 30px; }
+button { cursor: pointer; } button:hover:not(:disabled) { background: var(--hover); }
+button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 600; }
+button.primary:hover:not(:disabled) { background: var(--accent); filter: brightness(1.08); }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.banner { padding: 8px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 13px; }
+.banner.warn { background: var(--bg-pending); color: var(--st-pending); }
+.banner.err { background: var(--bg-failed); color: var(--st-failed); }
+/* the one progress bar component */
+.bar { height: 8px; background: var(--track); border-radius: 4px; overflow: hidden; display: flex; position: relative; }
+.bar > i { display: block; height: 100%; }
+.bar.indet > i { width: 35%; background: var(--st-running); opacity: .5; border-radius: 4px; animation: slide 1.6s ease-in-out infinite; }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+@media (prefers-reduced-motion: reduce) { .bar.indet > i { animation: none; width: 100%; opacity: .25; } }
+.kpis { display: grid; gap: 16px; grid-template-columns: repeat(4, 1fr); }
+.kpi .label { font-size: 12.5px; color: var(--text2); }
+.kpi .value { font-size: 28px; font-weight: 650; letter-spacing: -.02em; line-height: 1.2; margin: 4px 0 4px; }
+.kpi .value small { font-size: 14px; font-weight: 500; color: var(--text2); letter-spacing: 0; }
+.kpi .sub { font-size: 12.5px; color: var(--text2); margin-top: 8px; }
+.pctfig { font-size: 30px; font-weight: 650; letter-spacing: -.02em; line-height: 1; }
+.pctfig small { font-size: 15px; font-weight: 500; color: var(--text2); }
+.run .meta { margin-top: 8px; color: var(--text2); font-size: 12.5px; }
+.run .block { margin-top: 16px; }
+.run .line { margin-top: 4px; font-size: 12.5px; color: var(--text2); }
+.warnage { color: var(--st-pending); font-weight: 600; }
+.memrow { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.memrow .fig { font-size: 13.5px; font-weight: 600; margin-top: 2px; }
+.nowrap { white-space: nowrap; }
+.intro { margin-bottom: 8px; min-height: 80px; }
+.hl { margin-top: 12px; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 12%, var(--card)); font-size: 13.5px; font-weight: 600; color: var(--text); }
+.hl small { font-weight: 400; color: var(--text2); font-size: 12.5px; }
+.bigrow { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.eta { text-align: right; font-size: 20px; font-weight: 650; letter-spacing: -.01em; line-height: 1.1; }
+.eta small { display: block; font-size: 12.5px; font-weight: 400; color: var(--text2); letter-spacing: 0; margin-top: 2px; }
+.kv { margin-top: 2px; font-size: 13px; } .kv b { font-weight: 600; }
+.cell.mine { outline: 2px solid var(--text); outline-offset: 1px; }
+tr.mine td { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.memrow .fig small { font-weight: 400; color: var(--text2); font-size: 12.5px; }
+svg.spark { display: block; flex: none; }
+.dl .title { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.dl .phase { margin-top: 12px; font-size: 13px; font-weight: 600; }
+.dl .bar { margin-top: 8px; }
+.dl .stats { margin-top: 8px; font-size: 12.5px; color: var(--text2); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+th { font-size: 12px; color: var(--text2); font-weight: 600; user-select: none; }
+th.sortable { cursor: pointer; } th.sortable:hover { color: var(--text); }
+td.num, th.num { text-align: right; }
+.tablewrap { overflow-x: auto; }
+.cardhead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; }
+.cluster { display: grid; gap: 16px; grid-template-columns: 1fr 280px; align-items: start; }
+.scale { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text2); margin-top: 12px; }
+.scale { flex-wrap: wrap; }
+.scale i { display: inline-block; width: 120px; height: 8px; border-radius: 4px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 6%, var(--card)), var(--accent)); }
+details { margin-top: 16px; } summary { cursor: pointer; font-size: 13px; color: var(--text2); }
+.charts { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+table.fixed { table-layout: fixed; min-width: 1000px; }
+td.cut { overflow: hidden; text-overflow: ellipsis; max-width: 0; }
+.hmgroups { display: grid; gap: 16px; }
+.hm { display: flex; flex-wrap: wrap; gap: 3px; }
+.cell { width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--border); display: inline-block; flex: none; }
+.cell.down { border-color: var(--st-failed); background: repeating-linear-gradient(135deg, var(--bg-failed) 0 3px, var(--st-failed) 3px 4px); }
+.cell.drained { background: repeating-linear-gradient(135deg, var(--track) 0 3px, var(--st-other) 3px 4px); }
+.cell.draining { background: repeating-linear-gradient(45deg, var(--track) 0 3px, var(--st-other) 3px 4px); border-style: dashed; border-color: var(--st-other); }
+.tablewrap.scroll { max-height: 420px; overflow-y: auto; }
+.empty { min-height: 200px; flex: 1; display: flex; align-items: center; justify-content: center; color: var(--text3); font-size: 13px;
+  border: 1px dashed var(--border); border-radius: 8px; }
+svg text { fill: var(--text3); font-size: 10.5px; font-family: inherit; }
+svg .gridline { stroke: var(--grid); stroke-width: 1; }
+svg .axis { stroke: var(--border); stroke-width: 1; }
+svg .diag { stroke: var(--text3); stroke-width: 1; stroke-dasharray: 4 3; fill: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--text2); margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 16px; }
+#login { display: none; gap: 8px; align-items: center; margin: 0; }
+#login.show { display: inline-flex; }
+@media (max-width: 1100px) { .kpis { grid-template-columns: repeat(2, 1fr); } .cluster { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .charts { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } main { padding: 16px; } header { padding: 0 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>hpc-connector</h1>
+  <span class="row" style="gap:8px"><span class="dot" id="conndot"></span><span id="conntext" class="small">connecting</span></span>
+  <form id="login" autocomplete="on">
+    <input id="pw" name="password" type="password" placeholder="Cluster password" aria-label="Cluster password" autocomplete="current-password" required>
+    <button class="primary" type="submit" id="loginbtn">Log in</button>
+    <span id="loginmsg" class="small"></span>
+  </form>
+  <span class="spacer"></span>
+  <span class="muted small" id="age"></span>
+  <button type="button" id="refresh">Refresh</button>
+  <button type="button" id="logout">Log out</button>
+</header>
+<main>
+  <div id="banner"></div>
+  <div id="kpis" class="kpis"></div>
+  <section><h2>Running</h2><div id="runs" class="grid"></div></section>
+  <section><h2>Downloads</h2><div id="downloads"></div></section>
+  <section><h2>Cluster</h2><div id="cluster"></div></section>
+  <section><h2>History</h2><div id="history"></div></section>
+</main>
+<script>
+"use strict";
+// Plain DOM construction only: API strings reach the page via textContent / setAttribute.
+// SVG namespace built from parts so the file holds no URL literal.
+const SVGNS = "http:" + "//www.w3.org/2000/svg";
+const KiB = 1024, MiB = KiB * 1024, GiB = MiB * 1024;
+
+function fill(e, kids) {
+  for (const c of kids.flat(Infinity)) {
+    if (c == null || c === false) continue;
+    e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  return e;
+}
+function setAttrs(e, a) {
+  if (!a) return;
+  for (const k in a) {
+    const v = a[k];
+    if (v == null || v === false) continue;
+    if (k === "class") e.setAttribute("class", v);
+    else if (k === "text") e.textContent = v;
+    else if (k.slice(0, 2) === "on") e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : String(v));
+  }
+}
+function h(tag, a, ...kids) { const e = document.createElement(tag); setAttrs(e, a); return fill(e, kids); }
+function s(tag, a, ...kids) { const e = document.createElementNS(SVGNS, tag); setAttrs(e, a); return fill(e, kids); }
+function clear(e) { e.replaceChildren(); return e; }
+function $(id) { return document.getElementById(id); }
+function nn(v) { return v !== null && v !== undefined && !Number.isNaN(v); }
+
+// ---- formatting (null renders as an en dash, never 0) ----
+const DASH = "–";
+function fmtBytes(b) {
+  if (!nn(b)) return DASH;
+  const u = [["TiB", 1024 * GiB], ["GiB", GiB], ["MiB", MiB], ["KiB", KiB]];
+  for (const [n, f] of u) if (Math.abs(b) >= f) return (b / f).toFixed(b / f >= 100 ? 0 : b / f >= 10 ? 1 : 2) + " " + n;
+  return Math.round(b) + " B";
+}
+function fmtDur(sec) {
+  if (!nn(sec)) return DASH;
+  sec = Math.max(0, Math.round(sec));
+  const hh = Math.floor(sec / 3600), mm = Math.floor(sec % 3600 / 60), ss = sec % 60;
+  return hh + ":" + String(mm).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
+}
+function fmtRate(bps) { return nn(bps) && bps > 0 ? (bps * 8 / 1e6).toFixed(1) + " Mbit/s" : DASH; }
+function fmtPct(p, d) { return nn(p) ? p.toFixed(d === undefined ? 1 : d) + " %" : DASH; }
+function fmtTime(t) {
+  if (!nn(t)) return DASH;
+  const d = new Date(t * 1000), p = n => String(n).padStart(2, "0");
+  return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+}
+// clock time if it is today, else date and time
+function fmtWhen(t) {
+  if (!nn(t)) return DASH;
+  const d = new Date(t * 1000), n = new Date(ref() * 1000), p = x => String(x).padStart(2, "0");
+  const hm = p(d.getHours()) + ":" + p(d.getMinutes());
+  return d.toDateString() === n.toDateString() ? "today " + hm : fmtTime(t);
+}
+// MM-DD HH:MM for compact table columns (the year is in the tooltip)
+function fmtShort(t) { return nn(t) ? h("span", { title: fmtTime(t), text: fmtTime(t).slice(5) }) : DASH; }
+function fmtDay(t) {
+  const d = new Date(t * 1000), p = n => String(n).padStart(2, "0");
+  return p(d.getMonth() + 1) + "-" + p(d.getDate());
+}
+function txt(v) { return v === null || v === undefined || v === "" ? DASH : String(v); }
+// ---- colors: fixed per project, fixed per state ----
+const projIdx = new Map();
+function pvar(name) {
+  if (name === null || name === undefined || name === "other") return "var(--st-other)";
+  if (!projIdx.has(name)) projIdx.set(name, projIdx.size % 6);
+  return "var(--p" + projIdx.get(name) + ")";
+}
+function stateClass(st) {
+  const u = String(st || "").toUpperCase();
+  if (u === "RUNNING" || u === "COMPLETING") return "s-running";
+  if (u === "PENDING") return "s-pending";
+  if (["FAILED", "TIMEOUT", "OUT_OF_MEMORY", "NODE_FAIL", "BOOT_FAIL"].includes(u)) return "s-failed";
+  if (u === "COMPLETED") return "s-completed";
+  return "s-other";
+}
+function isFailed(st) { return stateClass(st) === "s-failed"; }
+function pill(label, cls, title) { return h("span", { class: "pill " + cls, text: txt(label).replace(/_/g, " "), title: title || null }); }
+function stateBadge(st) { return pill(String(st || "").toLowerCase() || null, stateClass(st)); }
+function projDot(name) { return h("span", { class: "dot", style: "background:" + pvar(name) }); }
+function projLabel(name) { return h("span", { class: "row", style: "gap:8px;flex-wrap:nowrap" }, projDot(name), h("strong", { text: txt(name) })); }
+
+// ---- the one progress bar ----
+function bar(segs, total, title) {
+  const b = h("div", { class: "bar", title: title });
+  for (const [v, color] of segs) {
+    if (!(v > 0) || !(total > 0)) continue;
+    b.append(h("i", { style: "width:" + (100 * v / total).toFixed(2) + "%;background:" + color }));
+  }
+  return b;
+}
+function pctBar(pct, color, title) { return bar([[Math.max(0, Math.min(100, pct)), color]], 100, title); }
+function indetBar(title) { return h("div", { class: "bar indet", title: title }, h("i")); }
+
+// ---- API ----
+let lastState = null, lastHistory = null, stateAt = 0, authFail = false;
+async function api(path, opts) {
+  const o = Object.assign({ credentials: "same-origin", cache: "no-store" }, opts || {});
+  if (o.method === "POST") o.headers = Object.assign({ "X-HPC-Dash": "1", "Content-Type": "application/json" }, o.headers || {});
+  const r = await fetch(path, o);
+  if (r.status === 401 || r.status === 403) { authFail = true; throw new Error("access denied"); }
+  authFail = false;
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+function post(path, body) { return api(path, { method: "POST", body: JSON.stringify(body || {}) }); }
+
+async function loadState() {
+  try {
+    lastState = await api("/api/state");
+    stateAt = Date.now();
+    renderAll();
+  } catch (e) {
+    showBanner(authFail ? "Access denied. Open the URL with ?token=... printed by the dashboard server."
+      : "Dashboard server unreachable (" + e.message + ").", "err");
+  }
+}
+async function loadHistory() {
+  try { lastHistory = await api("/api/history?days=90"); renderHistory(); } catch (e) { /* state banner reports outages */ }
+}
+
+// ---- header ----
+function showBanner(msg, cls) {
+  const b = clear($("banner"));
+  if (msg) b.append(h("div", { class: "banner " + cls, text: msg }));
+}
+function renderHeader(st) {
+  const ok = !!st.connected;
+  $("conndot").style.background = ok ? "var(--st-running)" : "var(--st-failed)";
+  $("conntext").textContent = (st.user || DASH) + "@" + (st.host || DASH) + (ok ? " connected" : " disconnected");
+  $("login").classList.toggle("show", !ok);
+  $("logout").style.display = ok ? "" : "none";
+  updateAge();
+  let msg = null, cls = "warn";
+  if (st.error) { msg = st.error; cls = ok ? "warn" : "err"; }
+  else if (!ok) msg = "Not connected. Log in to refresh cluster data.";
+  showBanner(msg, cls);
+}
+function updateAge() {
+  if (!lastState || !nn(lastState.overview_age_s)) { $("age").textContent = "overview: n/a"; return; }
+  $("age").textContent = "overview " + fmtDur(lastState.overview_age_s + (Date.now() - stateAt) / 1000) + " old";
+}
+const ref = () => (lastState && lastState.overview && lastState.overview.time) || Date.now() / 1000;
+
+// ---- KPI strip ----
+function kpi(label, value, unit, sub, barEl) {
+  return h("div", { class: "card kpi" }, h("div", { class: "label", text: label }),
+    h("div", { class: "value" }, value, unit ? h("small", { text: " " + unit }) : null), barEl, h("div", { class: "sub", text: sub }));
+}
+function renderKpis(st) {
+  const box = clear($("kpis")), ov = st.overview;
+  const runs = ov ? ov.runs || [] : [];
+  const running = runs.filter(r => r.state === "RUNNING").length, pending = runs.filter(r => r.state === "PENDING").length;
+  const cores = runs.reduce((a, r) => a + runCpus(r), 0);
+  box.append(kpi("Running runs", ov ? String(running) : DASH, null, ov ? pending + " pending" : "no overview",
+    ov ? h("div", { class: "hl", style: "margin-top:4px" }, String(cores), h("small", { text: cores === 1 ? " CPU core in use by your runs" : " CPU cores in use by your runs" })) : null));
+  const act = (st.fetches || []).filter(f => f.active);
+  const rate = act.reduce((a, f) => a + (nn(f.rate_bps) ? f.rate_bps : 0), 0);
+  box.append(kpi("Active downloads", String(act.length), null, act.length ? (rate > 0 ? fmtRate(rate) + " total" : "starting") : "idle"));
+  const q = ov && ov.quota;
+  if (q && q.limit_kb > 0 && nn(q.used_kb)) {
+    const pct = 100 * q.used_kb / q.limit_kb;
+    box.append(kpi("Work quota", pct.toFixed(0), "%", fmtBytes(q.used_kb * KiB) + " of " + fmtBytes(q.limit_kb * KiB),
+      pctBar(pct, pct > 90 ? "var(--st-failed)" : pct > 75 ? "var(--st-pending)" : "var(--accent)", fmtPct(pct))));
+  } else box.append(kpi("Work quota", DASH, null, "n/a"));
+  const nodes = ov ? ov.nodes || [] : [];
+  const usable = nodes.filter(n => USABLE(nodeKind(n)));
+  const sum = (k, l) => (l || nodes).reduce((a, n) => a + (nn(n[k]) ? n[k] : 0), 0);
+  box.append(kpi("Cluster CPUs free", ov ? String(sum("cpus_idle", usable)) : DASH, ov ? "of " + sum("cpus_total") : null,
+    ov && ov.queue ? txt(ov.queue.running_jobs) + " running, " + txt(ov.queue.pending_jobs) + " pending jobs" : "n/a"));
+}
+
+// ---- runs ----
+// cores a run uses right now: an array's tasks each hold r.cpus
+function runCpus(r) {
+  if (r.state !== "RUNNING" || !nn(r.cpus)) return 0;
+  return r.tasks ? r.tasks.running * r.cpus : r.cpus;
+}
+function sparkline(series, w, hgt) {
+  const svg = s("svg", { class: "spark", viewBox: "0 0 " + w + " " + hgt, width: w, height: hgt });
+  const pts = (series || []).filter(p => p && nn(p[0]) && nn(p[1]));
+  if (pts.length < 2) return null;
+  const t0 = pts[0][0], t1 = pts[pts.length - 1][0], vmax = Math.max(...pts.map(p => p[1])) || 1;
+  const X = t => 2 + (w - 4) * (t1 > t0 ? (t - t0) / (t1 - t0) : 1), Y = v => hgt - 3 - (hgt - 8) * v / vmax;
+  const line = pts.map(p => X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join(" ");
+  svg.append(s("polygon", { points: X(t0) + "," + (hgt - 3) + " " + line + " " + X(t1) + "," + (hgt - 3), fill: "var(--accent)", "fill-opacity": 0.12 }));
+  svg.append(s("polyline", { points: line, fill: "none", stroke: "var(--accent)", "stroke-width": 1.5, "stroke-linejoin": "round" }));
+  for (const p of pts) {
+    svg.append(s("circle", { cx: X(p[0]).toFixed(1), cy: Y(p[1]).toFixed(1), r: 3, fill: "transparent" },
+      s("title", { text: new Date(p[0] * 1000).toLocaleTimeString() + ": " + fmtBytes(p[1]) + " (y: 0 to " + fmtBytes(vmax) + ", x: last " + fmtDur(t1 - t0) + ")" })));
+  }
+  return svg;
+}
+
+function runCard(r) {
+  const card = h("div", { class: "card run" });
+  card.append(h("div", { class: "row", style: "flex-wrap:nowrap;gap:8px" }, projLabel(r.project),
+    h("span", { style: "flex:1" }), h("span", { class: "pill kind", text: txt(r.kind) }), stateBadge(r.state)));
+  card.append(h("div", { class: "mono faint ellip", style: "margin-top:4px", title: txt(r.tag), text: txt(r.tag) }));
+  const pending = String(r.state).toUpperCase() === "PENDING";
+  const pg = r.progress, t = r.tasks;
+  if (!pending) {
+    let pct = null, caption = null, detail = null;
+    const start = nn(r.elapsed_s) ? ref() - r.elapsed_s : null;
+    let right = null;
+    if (t) {
+      pct = nn(t.overall_pct) ? t.overall_pct : (pg && nn(pg.pct) ? pg.pct : null);
+      caption = "overall · " + t.running + " of " + t.total + " tasks running";
+      if (nn(t.least_pct) && nn(t.most_pct)) {
+        const lo = Math.round(t.least_pct), hi = Math.round(t.most_pct);
+        detail = h("div", { class: "hl", title: "Progress of each running task, from its log. The array is done only when its slowest task is." },
+          lo === hi ? "All running tasks at " + lo + " %" : ["Slowest task " + lo + " %", " · ", "fastest task " + hi + " %"],
+          h("small", { text: lo === hi ? "" : "  (the slowest sets when the array finishes)" }));
+      }
+      right = h("div", { class: "eta" }, "ETA " + (nn(t.eta_epoch) ? fmtWhen(t.eta_epoch) : DASH),
+        h("small", { text: nn(t.eta_epoch) ? "in " + fmtDur(t.eta_epoch - ref()) : "not enough data yet" }));
+    } else {
+      pct = pg && nn(pg.pct) ? pg.pct : null;
+      caption = pg ? txt(pg.line) : "no progress info";
+      if (start !== null && nn(r.limit_s)) right = h("div", { class: "eta" }, "limit " + fmtWhen(start + r.limit_s), h("small", { text: "latest end (time limit)" }));
+    }
+    const has = pct !== null;
+    card.append(h("div", { class: "block" },
+      h("div", { class: "bigrow" }, h("div", { class: "pctfig" }, has ? pct.toFixed(1) : DASH, h("small", { text: has ? " %" : "" })), right),
+      h("div", { style: "margin-top:8px" }, has ? pctBar(pct, "var(--st-running)", fmtPct(pct)) : indetBar("no percentage in the log")),
+      h("div", { class: "line ellip", title: caption, text: caption }),
+      detail,
+      t && pg && pg.line ? h("div", { class: "line faint ellip", title: pg.line, text: pg.line }) : null,
+      !has ? h("div", { class: "line faint", text: "no percentage in the log" }) : null));
+  } else {
+    card.append(h("div", { class: "block" }, h("div", { class: "pctfig" }, "Pending"),
+      h("div", { class: "line", text: "reason: " + txt(r.reason) })));
+  }
+  if (!pending) {
+    const st0 = nn(r.elapsed_s) ? ref() - r.elapsed_s : null;
+    card.append(h("div", { class: "kv" }, h("b", { text: t ? "Oldest running task started " : "Started " }), fmtWhen(st0),
+      " · running " + fmtDur(r.elapsed_s) + " of " + fmtDur(r.limit_s) + " limit"));
+    const per = txt(r.cpus) + (r.cpus === 1 ? " CPU" : " CPUs") + " per task";
+    card.append(h("div", { class: "hl" }, t ? runCpus(r) + " CPUs in use " : txt(r.cpus) + (r.cpus === 1 ? " CPU" : " CPUs"),
+      t ? h("small", { text: " (" + per + " × " + t.running + " running tasks)" }) : null));
+  }
+  card.append(h("div", { class: "meta", text: ["job " + txt(r.jobid), "node " + txt(r.node)].concat(r.kind === "session" ? ["running " + txt(r.session_run)] : []).join(" · ") }));
+  if (pg && nn(pg.log_age_s) && pg.log_age_s > 600) {
+    card.append(h("div", { class: "line warnage", text: "Log silent for " + fmtDur(pg.log_age_s) + " (over 10 min)" }));
+  } else if (pg) card.append(h("div", { class: "line faint", text: "log age " + fmtDur(pg.log_age_s) }));
+  if (t) {
+    const title = t.done + " done, " + t.failed + " failed, " + t.running + " running, " + t.pending + " pending of " + t.total;
+    const mean = nn(t.mean_s) ? "finished tasks took " + fmtDur(t.mean_s) + " on average" : "no task finished yet";
+    card.append(h("div", { class: "block" }, h("div", { class: "row small muted", style: "justify-content:space-between;margin-bottom:8px" },
+      h("span", { text: "Tasks " + t.done + " of " + t.total + " done" })),
+      bar([[t.done, "var(--st-completed)"], [t.failed, "var(--st-failed)"], [t.running, "var(--st-running)"], [t.pending, "var(--st-pending)"]], t.total, title),
+      h("div", { class: "line", text: t.done + " done, " + t.failed + " failed, " + t.running + " running, " + t.pending + " pending; " + mean })));
+  }
+  const m = r.mem;
+  if (m && !pending) {
+    const reqB = nn(r.req_mem_mb) ? r.req_mem_mb * MiB : null;
+    const row = (k, v, tip) => h("div", { class: "kv", title: tip || null }, k + " ", h("b", { text: v }));
+    let lines;
+    if (t) {
+      const smp = nn(m.tasks_sampled) ? m.tasks_sampled : null;
+      const n = smp === null ? t.running : smp;
+      lines = [row("Requested per task:", fmtBytes(reqB), "the memory limit each task was submitted with"),
+        row("Largest task now:", fmtBytes(m.task_current_max_bytes)),
+        row("Highest peak of any task:", fmtBytes(m.peak_bytes)),
+        row("All " + n + (smp !== null && smp !== t.running ? " sampled" : "") + " running tasks together, now:", fmtBytes(m.current_bytes),
+          "current use summed over tasks; compare with requested × tasks, not with the per-task request")];
+    } else {
+      lines = [row("Requested:", fmtBytes(reqB), "the memory limit the job was submitted with"), row("Now:", fmtBytes(m.current_bytes)), row("Peak:", fmtBytes(m.peak_bytes))];
+    }
+    const ser = m.series || [], sp = sparkline(ser, 160, 36);
+    const cap = (t ? "Trend of the task furthest along" : "Trend") + (ser.length > 1 ? ", last " + fmtDur(ser[ser.length - 1][0] - ser[0][0]) : "");
+    card.append(h("div", { class: "memrow" },
+      h("div", { style: "min-width:0" }, h("div", { class: "small muted", title: "Memory of the job's processes, measured from its cgroup (" + txt(m.source) + "); file cache is not counted", text: "Memory (processes only, without file cache)" }), ...lines),
+      sp ? h("div", { class: "row", style: "flex-wrap:nowrap;gap:12px;margin-top:8px" }, sp, h("span", { class: "small faint", text: cap })) : null));
+  } else if (!pending) {
+    card.append(h("div", { class: "memrow" }, h("div", { class: "small muted", text: "Memory" }), h("div", { class: "muted", text: "n/a" })));
+  }
+  return card;
+}
+function renderRuns(st) {
+  const box = clear($("runs"));
+  if (!st.overview) { box.append(h("div", { class: "muted", text: "No overview data yet." })); return; }
+  const runs = st.overview.runs || [];
+  if (!runs.length) { box.append(h("div", { class: "muted", text: "No jobs queued or running." })); return; }
+  const order = { RUNNING: 0, PENDING: 1 };
+  for (const r of runs.slice().sort((a, b) => (order[a.state] ?? 2) - (order[b.state] ?? 2))) box.append(runCard(r));
+}
+
+// ---- downloads ----
+let excludeLarge = false, showAllLocal = false;
+function fetchPhase(f) {
+  const kept = f.cleaned === "no" ? "kept on cluster" : null;
+  switch (f.state) {
+    case "running": return f.active ? ["Downloading", "s-running", "var(--accent)"] : ["Download stalled", "s-pending", "var(--st-pending)"];
+    case "verifying": return ["Verifying checksums…", "s-running", "var(--accent)"];
+    case "deleting": return ["Removing from cluster…", "s-running", "var(--accent)"];
+    case "done": return ["Done" + (f.verified === "yes" ? " · verified" : f.verified === "no" ? " · not verified" : "") +
+      (f.cleaned === "yes" ? " · removed from cluster" : kept ? " · " + kept : ""), "s-completed", "var(--st-completed)"];
+    case "verify_failed": return ["Checksum mismatch, kept on cluster", "s-failed", "var(--st-failed)"];
+    case "failed": return ["Failed", "s-failed", "var(--st-failed)"];
+    default: return [txt(f.state), "s-other", "var(--st-other)"];
+  }
+}
+function fmtCodec(f) {
+  const c = f.codec || (f.compressed === true ? "compressed" : f.compressed === false ? "no" : null);
+  if (!c) return "compression n/a";
+  if (c === "no") return "not compressed";
+  return c + (nn(f.ratio) ? ", ratio " + f.ratio.toFixed(2) : "");
+}
+function fmtBatch(f) {
+  const m = /^(\d+)\/(\d+)$/.exec(String(f.batch || ""));
+  return m ? "batch " + m[1] + " of " + m[2] : null;
+}
+// "COMPLETED 0" or "FAILED 4": state word plus exit code
+function splitStatus(s_) {
+  const m = /^(\S+)(?:\s+(\S+))?/.exec(String(s_ || ""));
+  return m ? { word: m[1], code: m[2] === undefined ? null : m[2] } : { word: null, code: null };
+}
+function renderDownloads(st) {
+  const box = clear($("downloads"));
+  const fetches = st.fetches || [];
+  if (!fetches.length) box.append(h("div", { class: "muted", style: "margin-bottom:16px", text: "No fetches recorded." }));
+  const cards = h("div", { class: "grid" });
+  for (const f of fetches) {
+    const wire = nn(f.wire) && nn(f.expected_wire) ? Math.min(f.wire, f.expected_wire) : f.wire;
+    const frac = f.expected_wire > 0 && nn(wire) ? Math.min(100, 100 * wire / f.expected_wire) : null;
+    const [label, cls, color] = fetchPhase(f);
+    const post_ = f.state === "verifying" || f.state === "deleting";
+    const live = f.active && f.state === "running";
+    const c = h("div", { class: "card dl" });
+    c.append(h("div", { class: "row", style: "flex-wrap:nowrap;gap:8px" }, projLabel(f.project),
+      h("span", { class: "mono faint ellip", style: "flex:1", title: txt(f.tag), text: txt(f.tag) }), pill(f.state, cls)));
+    c.append(h("div", { class: "phase", style: f.state === "verify_failed" || f.state === "failed" ? "color:var(--st-failed)" : "", text: label }));
+    c.append(post_ ? indetBar(label) : pctBar(f.state === "done" ? 100 : frac === null ? 0 : frac, color, fmtPct(frac)));
+    c.append(h("div", { class: "stats", text: fmtBytes(wire) + " of " + fmtBytes(f.expected_wire) + " on the wire (" + fmtPct(frac, 0) + ") · tree " + fmtBytes(f.total) }));
+    if (live || post_) {
+      const etaAt = live && nn(f.eta_s) ? ref() + f.eta_s : null;
+      c.append(h("div", { class: "hl" }, "Started " + fmtWhen(f.started), live ? [" · ETA " + (etaAt ? fmtWhen(etaAt) : DASH),
+        h("small", { text: nn(f.eta_s) ? "  (in " + fmtDur(f.eta_s) + " at " + fmtRate(f.rate_bps) + ")" : "" })] : null));
+    } else if (f.state === "done" || f.state === "failed" || f.state === "verify_failed") {
+      c.append(h("div", { class: "hl" }, (f.state === "done" ? "Finished " : "Stopped ") + fmtWhen(f.updated),
+        h("small", { text: nn(f.started) && nn(f.updated) ? "  (started " + fmtWhen(f.started) + ", took " + fmtDur(f.updated - f.started) + ")" : "" })));
+    }
+    const parts = [];
+    if (f.state === "done" && nn(f.rate_bps) && f.rate_bps > 0) parts.push("last rate " + fmtRate(f.rate_bps));
+    const b = fmtBatch(f);
+    if (b && (f.state === "running" || f.state === "verifying")) parts.push(b);
+    parts.push(fmtCodec(f));
+    c.append(h("div", { class: "stats", text: parts.join(" · ") }));
+    cards.append(c);
+  }
+  box.append(cards);
+
+  const byKey = new Map(fetches.map(f => [f.project + "\u0000" + f.tag, f]));
+  const busyTags = new Set(((st.overview && st.overview.runs) || []).filter(r => r.state === "RUNNING" || r.state === "PENDING").map(r => r.tag));
+  const all = (st.local_runs || []).slice().sort((a, b) => (nn(b.submitted) ? b.submitted : -1) - (nn(a.submitted) ? a.submitted : -1));
+  const shown = showAllLocal ? all : all.slice(0, 12);
+  const card = h("div", { class: "card", style: "margin-top:16px" });
+  card.append(h("div", { class: "cardhead" }, h("h3", { text: "Local runs" }),
+    h("label", { class: "small muted" }, h("input", { type: "checkbox", checked: excludeLarge, onchange: e => { excludeLarge = e.target.checked; } }), " exclude large files when fetching")));
+  const heads = ["Project", "Tag", "Kind", "Status", "Target", "Submitted", "Finished", "Fetched", "Size", "On cluster", ""];
+  const t = h("table", { class: "fixed" });
+  t.append(h("colgroup", null, ...["95px", "", "50px", "100px", "100px", "95px", "95px", "95px", "70px", "75px", "80px"].map(w => h("col", { style: w ? "width:" + w : null }))));
+  t.append(h("thead", null, h("tr", null, ...heads.map((x, i) => h("th", { class: i === 8 ? "num" : "", text: x })))));
+  const tb = h("tbody");
+  for (const r of shown) {
+    const f = byKey.get(r.project + "\u0000" + r.tag), ss = splitStatus(r.status);
+    const can = r.fetched === false && !(f && f.active) && !busyTags.has(r.tag) && !["RUNNING", "PENDING", "SUBMITTED"].includes(String(ss.word).toUpperCase());
+    const btn = h("button", { type: "button", text: "Fetch" });
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      try { await post("/api/fetch", { project: r.project, tag: r.tag, exclude_large: excludeLarge }); } catch (e) { showBanner("fetch failed: " + e.message, "err"); }
+      loadState();
+    });
+    const onc = !f ? h("span", { class: "faint", text: DASH }) : f.cleaned === "yes" ? pill("removed", "s-completed") : f.cleaned === "no" ? pill("kept", "s-pending") : h("span", { class: "faint", text: DASH });
+    const stat = ss.word === null ? h("span", { class: "faint", text: DASH })
+      : pill((ss.code === "143" ? "terminated" : ss.word.toLowerCase()) + (ss.code !== null && ss.code !== "0" ? " (exit " + ss.code + ")" : ""),
+          stateClass(ss.word), ss.code === "143" ? "SIGTERM: time limit or scancel" : null);
+    tb.append(h("tr", null, h("td", null, projLabel(r.project)), h("td", { class: "mono cut", title: txt(r.tag), text: txt(r.tag) }), h("td", { class: "muted", text: txt(r.kind) }),
+      h("td", null, stat), h("td", { class: "cut", title: txt(r.target), text: txt(r.target) }), h("td", { class: "muted nowrap" }, fmtShort(r.submitted)),
+      h("td", { class: "muted nowrap" }, fmtShort(r.finished)), h("td", { class: "muted nowrap" }, fmtShort(r.fetched_at)),
+      h("td", { class: "num", text: fmtBytes(r.bytes) }), h("td", null, onc), h("td", null, can ? btn : null)));
+  }
+  t.append(tb);
+  card.append(h("div", { class: "tablewrap" }, t));
+  if (all.length > 12) {
+    const tg = h("button", { type: "button", style: "margin-top:12px", text: showAllLocal ? "show fewer" : "show all (" + all.length + ")" });
+    tg.addEventListener("click", () => { showAllLocal = !showAllLocal; renderDownloads(lastState); });
+    card.append(tg);
+  }
+  box.append(card);
+}
+
+// ---- cluster ----
+// state by its letters only: SLURM appends - * ~ # to it
+function nodeKind(n) {
+  const k = String(n.state || "").toLowerCase().replace(/[^a-z]/g, "");
+  if (k === "down" || k === "fail" || k === "failing") return "down";
+  if (k === "drained" || k === "drng") return "drained";
+  if (k === "draining" || k === "drain") return "draining";
+  if (k === "mixed" || k === "mix") return "mixed";
+  if (k === "allocated" || k === "alloc") return "allocated";
+  if (k === "idle") return "idle";
+  return k || "unknown";
+}
+function nodeFeatures(n) {
+  const f = String(n.features || "").split(",").filter(x => /^OS\d+$/.test(x) || /^gpu_/.test(x));
+  return f.length ? f.join(", ") : DASH;
+}
+function nodeLoad(n) { return n.cpus_total > 0 ? Math.min(1, (n.cpus_alloc + (n.cpus_other || 0)) / n.cpus_total) : 0; }
+function nodeTip(n) {
+  return txt(n.name) + " (" + txt(n.state) + ")\n" + txt(n.cpus_alloc) + " of " + txt(n.cpus_total) + " CPUs allocated, " + txt(n.cpus_idle) + " idle, " + txt(n.cpus_other) + " other\nfree memory " +
+    (nn(n.free_mem_mb) ? fmtBytes(n.free_mem_mb * MiB) : DASH) + " of " + (nn(n.mem_mb) ? fmtBytes(n.mem_mb * MiB) : DASH) + "\nfeatures " + nodeFeatures(n) + ", partitions " + txt(n.partitions);
+}
+const nodeSort = { key: "name", dir: 1 };
+let nodesOpen = false;
+const KIND_CLS = { down: "s-failed", drained: "s-other", draining: "s-other", mixed: "s-pending", allocated: "s-running", idle: "s-running" };
+const USABLE = k => k === "mixed" || k === "allocated" || k === "idle";
+
+function renderCluster(st) {
+  const box = clear($("cluster")), ov = st.overview;
+  if (!ov) { box.append(h("div", { class: "muted", text: "No overview data yet." })); return; }
+  const mine = new Set();
+  for (const r of ov.runs || []) if (r.state === "RUNNING" && r.node) for (const x of String(r.node).split(",")) mine.add(x.trim());
+  const nodes = (ov.nodes || []).slice().sort((a, b) => String(a.name).localeCompare(String(b.name), undefined, { numeric: true }));
+  const kinds = new Map();
+  let alloc = 0, idle = 0, other = 0, total = 0;
+  for (const n of nodes) {
+    const k = nodeKind(n);
+    kinds.set(k, (kinds.get(k) || 0) + 1);
+    alloc += n.cpus_alloc || 0; total += n.cpus_total || 0;
+    if (USABLE(k)) idle += n.cpus_idle || 0; else other += (n.cpus_idle || 0) + (n.cpus_other || 0);
+    if (USABLE(k)) other += n.cpus_other || 0;
+  }
+  const sum = h("div", { class: "row small", style: "gap:8px 16px;margin-bottom:16px" });
+  for (const [k, c] of [...kinds.entries()].sort((a, b) => b[1] - a[1])) sum.append(h("span", { class: "row", style: "gap:6px" }, pill(k, KIND_CLS[k] || "s-other"), h("span", { text: String(c) })));
+  sum.append(h("span", { class: "muted", text: alloc + " CPUs allocated · " + idle + " idle on usable nodes · " + other + " unavailable · " + total + " total" }));
+
+  const groups = new Map();
+  for (const n of nodes) {
+    const g = (/^[A-Za-z]+/.exec(String(n.name)) || ["?"])[0];
+    if (!groups.has(g)) groups.set(g, []);
+    groups.get(g).push(n);
+  }
+  const map = h("div", { class: "hmgroups" });
+  for (const [g, list] of groups) {
+    const cells = h("div", { class: "hm" });
+    for (const n of list) {
+      const k = nodeKind(n);
+      let style = null, cls = "cell";
+      if (k === "down") cls += " down"; else if (k === "drained" || k === "draining") cls += " " + k;
+      else style = "background:color-mix(in srgb, var(--accent) " + Math.round(8 + 82 * nodeLoad(n)) + "%, var(--card))";
+      const my = mine.has(n.name);
+      cells.append(h("div", { class: cls + (my ? " mine" : ""), style: style, title: (my ? "YOUR RUNS ARE HERE\n" : "") + nodeTip(n) }));
+    }
+    map.append(h("div", null, h("div", { class: "small muted", style: "margin-bottom:8px", text: g + "… · " + list.length + " nodes" }), cells));
+  }
+  const legend = h("div", { class: "scale" }, h("span", { class: "cell mine" }), h("span", { text: "your running runs", style: "margin-right:16px" }), h("span", { text: "CPU allocation 0 %" }), h("i"), h("span", { text: "100 %" }),
+    h("span", { class: "cell drained", style: "margin-left:16px" }), h("span", { text: "drained / draining" }),
+    h("span", { class: "cell down", style: "margin-left:8px" }), h("span", { text: "down" }));
+  if (mine.size) sum.append(h("div", { class: "hl", style: "flex-basis:100%;margin-top:0" }, "Your runs are on " + mine.size + (mine.size === 1 ? " node: " : " nodes: ") + [...mine].sort((a, b) => a.localeCompare(b, undefined, { numeric: true })).join(", ")));
+  const left = h("div", { class: "card" }, h("div", { class: "cardhead" }, h("h3", { text: "Nodes" }), h("span", { class: "small muted", text: nodes.length + " nodes; hover a square for details" })),
+    sum, map, legend);
+
+  // details table
+  const cols = [["name", "Node", n => n.name], ["state", "State", n => nodeKind(n)], ["features", "Features", n => nodeFeatures(n)], ["cpus_alloc", "CPUs", n => n.cpus_alloc, true],
+    ["load", "", n => nodeLoad(n)], ["free_mem_mb", "Free mem", n => n.free_mem_mb, true], ["partitions", "Partitions", n => n.partitions]];
+  const col = cols.find(c => c[0] === nodeSort.key) || cols[0];
+  const sorted = nodes.slice().sort((a, b) => {
+    const x = col[2](a), y = col[2](b);
+    if (!nn(x) && !nn(y)) return 0;
+    if (!nn(x)) return 1;
+    if (!nn(y)) return -1;
+    return (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true })) * nodeSort.dir;
+  });
+  const t = h("table");
+  t.append(h("thead", null, h("tr", null, ...cols.map(c => {
+    const th = h("th", { class: "sortable" + (c[3] ? " num" : ""), tabindex: 0, text: c[1] + (nodeSort.key === c[0] ? (nodeSort.dir > 0 ? " ▲" : " ▼") : "") });
+    const go = () => { if (!c[1]) return; if (nodeSort.key === c[0]) nodeSort.dir = -nodeSort.dir; else { nodeSort.key = c[0]; nodeSort.dir = 1; } renderCluster(lastState); };
+    th.addEventListener("click", go);
+    th.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    return th;
+  }))));
+  const tb = h("tbody");
+  for (const n of sorted) {
+    const k = nodeKind(n);
+    const b = bar([[n.cpus_alloc, "var(--accent)"], [n.cpus_other, "var(--st-failed)"]], n.cpus_total, txt(n.cpus_alloc) + " allocated, " + txt(n.cpus_other) + " other, " + txt(n.cpus_idle) + " idle of " + txt(n.cpus_total));
+    b.style.width = "120px";
+    tb.append(h("tr", mine.has(n.name) ? { class: "mine" } : null, h("td", { class: "mono" }, txt(n.name), mine.has(n.name) ? h("b", { text: "  ◀ your runs" }) : null), h("td", { title: txt(n.state) }, pill(k, KIND_CLS[k] || "s-other")), h("td", { text: nodeFeatures(n) }),
+      h("td", { class: "num", text: txt(n.cpus_alloc) + " / " + txt(n.cpus_total) }), h("td", null, b),
+      h("td", { class: "num", text: nn(n.free_mem_mb) ? fmtBytes(n.free_mem_mb * MiB) + " of " + fmtBytes(n.mem_mb * MiB) : DASH }), h("td", { text: txt(n.partitions) })));
+  }
+  t.append(tb);
+  const det = h("details", nodesOpen ? { open: true } : null, h("summary", { text: "Details (" + nodes.length + " nodes)" }), h("div", { class: "tablewrap scroll", style: "margin-top:8px" }, t));
+  det.addEventListener("toggle", () => { nodesOpen = det.open; });
+  left.append(det);
+
+  const q = ov.quota, qu = ov.queue || {};
+  const right = h("div", { class: "card" }, h("h3", { text: "Work quota" }));
+  if (q && q.limit_kb > 0 && nn(q.used_kb)) {
+    const pct = 100 * q.used_kb / q.limit_kb;
+    right.append(h("div", { style: "margin:12px 0 8px" }, pctBar(pct, pct > 90 ? "var(--st-failed)" : pct > 75 ? "var(--st-pending)" : "var(--accent)", fmtPct(pct))),
+      h("div", { class: "small", text: fmtBytes(q.used_kb * KiB) + " of " + fmtBytes(q.limit_kb * KiB) + " (" + fmtPct(pct) + ")" }),
+      h("div", { class: "small faint mono ellip", title: txt(q.path), text: txt(q.path) }));
+  } else right.append(h("div", { class: "muted", style: "margin-top:8px", text: "n/a" }));
+  right.append(h("h3", { style: "margin-top:24px", text: "Cluster queue" }),
+    h("div", { class: "small", style: "margin-top:8px", text: txt(qu.running_jobs) + " running, " + txt(qu.pending_jobs) + " pending jobs" }));
+  box.append(h("div", { class: "cluster" }, left, right));
+}
+
+// ---- history ----
+const hist = { days: 30, project: "", key: "submit", dir: -1, page: 0 };
+const HDAY = 86400, PAGE = 50, SAMPLE = 1200, OTHER = "other";
+const pk = j => (j.project === null || j.project === undefined || j.project === "") ? OTHER : j.project;
+function niceTicks(lo, hi, n) {
+  if (!(hi > lo)) hi = lo + 1;
+  const raw = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(x => x >= raw) || 10 * mag;
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+const CW = 480, CH = 240, ML = 46, MR = 8, MT = 8, MB = 36;
+function chartFrame(xlabel, ylabel, xt, yt, xfmt, yfmt, X, Y) {
+  const svg = s("svg", { viewBox: "0 0 " + CW + " " + CH, width: "100%", role: "img", "aria-label": ylabel + " versus " + xlabel });
+  for (const v of yt) {
+    svg.append(s("line", { class: "gridline", x1: ML, x2: CW - MR, y1: Y(v), y2: Y(v) }));
+    svg.append(s("text", { x: ML - 6, y: Y(v) + 3.5, "text-anchor": "end", text: yfmt(v) }));
+  }
+  svg.append(s("line", { class: "axis", x1: ML, x2: CW - MR, y1: CH - MB, y2: CH - MB }));
+  for (const v of xt) svg.append(s("text", { x: X(v), y: CH - MB + 14, "text-anchor": "middle", text: xfmt(v) }));
+  svg.append(s("text", { x: (ML + CW - MR) / 2, y: CH - 4, "text-anchor": "middle", text: xlabel }));
+  const cy = (MT + CH - MB) / 2;
+  svg.append(s("text", { x: 10, y: cy, "text-anchor": "middle", transform: "rotate(-90 10 " + cy + ")", text: ylabel }));
+  return svg;
+}
+function projLegend(projects) {
+  const l = h("div", { class: "legend" });
+  for (const p of projects) l.append(h("span", null, projDot(p), p));
+  return l;
+}
+function emptyChart(msg) { return h("div", { class: "empty", text: msg }); }
+function chartCard(title, body, legend, note) {
+  return h("div", { class: "card" }, h("h3", { style: "margin-bottom:8px", text: title }), body, legend, note ? h("div", { class: "small faint", style: "margin-top:4px", text: note }) : null);
+}
+function perDayChart(jobs, days, tEnd, projects) {
+  const end = new Date(tEnd * 1000); end.setHours(24, 0, 0, 0);
+  const endT = end.getTime() / 1000, t0 = endT - days * HDAY;
+  const bins = Array.from({ length: days }, () => new Map());
+  for (const j of jobs) {
+    const t = nn(j.submit) ? j.submit : j.start;
+    if (!nn(t) || t < t0 || t >= endT) continue;
+    const b = bins[Math.floor((t - t0) / HDAY)], e = b.get(pk(j)) || { n: 0, failed: 0 };
+    e.n++; if (isFailed(j.state)) e.failed++;
+    b.set(pk(j), e);
+  }
+  const ymax = Math.max(1, ...bins.map(b => [...b.values()].reduce((a, e) => a + e.n, 0)));
+  const yt = niceTicks(0, ymax, 4).filter(v => Number.isInteger(v));
+  const top = Math.max(yt[yt.length - 1], ymax);
+  const bw = (CW - ML - MR) / days, Y = v => CH - MB - (CH - MB - MT) * v / top;
+  const stepL = Math.ceil(days / 6), xt = [];
+  for (let i = 0; i < days; i += stepL) xt.push(i);
+  const svg = chartFrame("submit day (local)", "jobs per day", xt, yt, i => fmtDay(t0 + i * HDAY + 1), v => String(v), i => ML + bw * (i + 0.5), Y);
+  bins.forEach((b, i) => {
+    let acc = 0;
+    for (const p of projects) {
+      const e = b.get(p); if (!e) continue;
+      const y1 = Y(acc), y2 = Y(acc + e.n); acc += e.n;
+      svg.append(s("rect", { x: (ML + bw * i + bw * 0.12).toFixed(2), width: (bw * 0.76).toFixed(2), y: y2.toFixed(2), height: Math.max(0, y1 - y2).toFixed(2), rx: 1.5,
+        style: "fill:" + pvar(p) }, s("title", { text: fmtDay(t0 + i * HDAY + 1) + " " + p + ": " + e.n + " jobs, " + e.failed + " failed" })));
+    }
+  });
+  return svg;
+}
+// every failed point is kept; the rest is thinned evenly down to SAMPLE points
+function sampled(pts) {
+  if (pts.length <= SAMPLE) return pts;
+  const bad = pts.filter(p => p.failed), ok = pts.filter(p => !p.failed);
+  const keep = Math.max(1, SAMPLE - bad.length), step = ok.length / keep, out = bad.slice();
+  for (let i = 0; i < keep && i * step < ok.length; i++) out.push(ok[Math.floor(i * step)]);
+  return out;
+}
+function scatter(all, o) {
+  const pts = sampled(all);
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  const xmin = o.xmin !== undefined ? o.xmin : Math.min(...xs), xmax = o.xmax !== undefined ? o.xmax : Math.max(...xs, xmin + 1);
+  const yTicks = niceTicks(0, Math.max(o.ymin0 || 0, ...ys, 0.001) * 1.05, 4);
+  const ytop = Math.max(yTicks[yTicks.length - 1], Math.max(...ys, 0.001));
+  const xTicks = o.xticks || niceTicks(xmin, xmax, 4);
+  const X = v => ML + (CW - ML - MR) * (v - xmin) / (xmax - xmin || 1), Y = v => CH - MB - (CH - MB - MT) * v / ytop;
+  const svg = chartFrame(o.xlabel, o.ylabel, xTicks, yTicks, o.xfmt, o.yfmt, X, Y);
+  if (o.hline !== undefined) svg.append(s("line", { class: "diag", x1: ML, y1: Y(o.hline), x2: CW - MR, y2: Y(o.hline) }));
+  if (o.diag) { const e = Math.min(xmax, ytop); svg.append(s("line", { class: "diag", x1: X(xmin), y1: Y(xmin), x2: X(e), y2: Y(e) })); }
+  for (const p of pts) {
+    svg.append(s("circle", { cx: X(p.x).toFixed(1), cy: Y(p.y).toFixed(1), r: 3.2, style: "fill:" + pvar(p.project) + ";fill-opacity:.7",
+      stroke: p.failed ? "var(--st-failed)" : "none", "stroke-width": p.failed ? 1.6 : 0 }, s("title", { text: p.title })));
+  }
+  return svg;
+}
+function cpuEff(j) {
+  return nn(j.total_cpu_s) && j.total_cpu_s > 0 && nn(j.elapsed_s) && j.elapsed_s > 0 && j.alloc_cpus > 0 ? 100 * j.total_cpu_s / (j.elapsed_s * j.alloc_cpus) : null;
+}
+const DATA_NOTE = " (from the runs' mem.tsv; sacct has none on this cluster)";
+function renderHistory() {
+  const box = clear($("history"));
+  if (!lastHistory) { box.append(h("div", { class: "muted", text: "No history data yet." })); return; }
+  const all = lastHistory.jobs || [];
+  const tEnd = ref(), tStart = tEnd - hist.days * HDAY;
+  const names = [...new Set(all.map(pk))].sort((a, b) => (a === OTHER) - (b === OTHER) || a.localeCompare(b));
+  for (const p of names) pvar(p);
+  const jobs = all.filter(j => (!hist.project || pk(j) === hist.project) && (nn(j.submit) ? j.submit : j.start) >= tStart);
+  const projects = names.filter(p => !hist.project || p === hist.project);
+
+  const sel = h("select", { "aria-label": "project filter" }, h("option", { value: "", text: "All projects" }),
+    ...names.map(p => h("option", { value: p, text: p === OTHER ? "other (not from hpc-connector)" : p, selected: p === hist.project })));
+  sel.addEventListener("change", () => { hist.project = sel.value; hist.page = 0; renderHistory(); });
+  const ds = h("select", { "aria-label": "time window" }, ...[7, 30, 90].map(d => h("option", { value: d, text: "Last " + d + " days", selected: d === hist.days })));
+  ds.addEventListener("change", () => { hist.days = +ds.value; hist.page = 0; renderHistory(); });
+  box.append(h("div", { class: "controls" }, sel, ds, h("span", { class: "muted small", text: jobs.length + " jobs; red ring = failed, timed out or out of memory" })));
+
+  const charts = h("div", { class: "charts" });
+  const leg = () => projLegend(projects);
+  charts.append(chartCard("Jobs per day", perDayChart(jobs, hist.days, tEnd, projects), leg(), jobs.length + " jobs, all of the period"));
+  const tix = niceTicks(tStart / HDAY, tEnd / HDAY, 4).map(v => v * HDAY);
+  const base = { xmin: tStart, xmax: tEnd, xticks: tix, xlabel: "start time (local date)", xfmt: v => fmtDay(v) };
+  const smpNote = n => n > SAMPLE ? "; showing " + SAMPLE + " of " + n + " points (all failed jobs kept)" : "";
+
+  const wall = jobs.filter(j => nn(j.elapsed_s) && nn(j.start)).map(j => ({ x: j.start, y: j.elapsed_s / 3600, project: pk(j), failed: isFailed(j.state),
+    title: txt(j.tag || j.name) + " (" + txt(j.state) + "): " + fmtDur(j.elapsed_s) + " h:mm:ss" }));
+  charts.append(chartCard("Wall time per job", wall.length ? scatter(wall, Object.assign({ ylabel: "elapsed (h)", yfmt: v => String(+v.toFixed(2)) }, base)) : emptyChart("No jobs in this period."), leg(),
+    wall.length + " jobs; the requested limit is not part of the history data" + smpNote(wall.length)));
+  const eff = jobs.filter(j => cpuEff(j) !== null && nn(j.start)).map(j => ({ x: j.start, y: cpuEff(j), project: pk(j), failed: isFailed(j.state),
+    title: txt(j.tag || j.name) + ": " + fmtPct(cpuEff(j)) + " of " + j.alloc_cpus + " reserved CPUs busy", eff: cpuEff(j), cpuh: j.elapsed_s * j.alloc_cpus / 3600 }));
+  const effUsed = eff.reduce((x, p) => x + p.cpuh * p.eff / 100, 0), effRes = eff.reduce((x, p) => x + p.cpuh, 0);
+  const effIntro = h("div", { class: "small muted intro" },
+    h("div", { text: "Share of the CPU cores you reserved that were actually computing. 100 % = every reserved core busy the whole time; 25 % on 4 CPUs = about one core's worth of work." }),
+    h("div", { style: "margin-top:4px", text: "Why it matters: idle reserved cores are blocked for others and count against your fair share, lengthening queue waits. Request fewer CPUs or run more tasks in parallel." }),
+    effRes > 0 ? h("div", { class: "hl" }, fmtPct(100 * effUsed / effRes, 0) + " overall", h("small", { text: "  " + (effRes - effUsed).toFixed(0) + " of " + effRes.toFixed(0) + " reserved core-hours sat idle (weighted by core-hours)" })) : null);
+  charts.append(chartCard("CPU efficiency: reserved cores actually used", eff.length ? h("div", null, effIntro, scatter(eff, Object.assign({ ylabel: "cores busy / cores reserved (%)", yfmt: v => String(Math.round(v)), ymin0: 100, hline: 100 }, base))) : emptyChart("No CPU data for this period."), leg(),
+    eff.length + " of " + jobs.length + " jobs have data" + DATA_NOTE + "; one dot per job; dashed line = 100 % (fully used); hover for job and CPU count"));
+  const mem = jobs.filter(j => nn(j.max_rss_bytes) && nn(j.req_mem_mb)).map(j => ({ x: j.req_mem_mb * MiB / GiB, y: j.max_rss_bytes / GiB, project: pk(j), failed: isFailed(j.state),
+    title: txt(j.tag || j.name) + ": peak " + fmtBytes(j.max_rss_bytes) + " of " + fmtBytes(j.req_mem_mb * MiB) + " requested", ratio: j.max_rss_bytes / (j.req_mem_mb * MiB) }));
+  const mmax = Math.max(1, ...mem.map(p => Math.max(p.x, p.y)));
+  const lowN = mem.filter(p => p.ratio < 0.25).length, highN = mem.filter(p => p.ratio > 0.9).length;
+  const memIntro = h("div", { class: "small muted intro" },
+    h("div", { text: "Highest memory a job's processes held (file cache excluded) versus its request. Below the dashed line, part of the request was reserved but unused." }),
+    h("div", { style: "margin-top:4px", text: "Why it matters: an oversized request blocks memory from other jobs and can lengthen queue waits; a peak near the line risks an out-of-memory kill. Aim for 20 to 30 % above the peak." }),
+    mem.length ? h("div", { class: "hl" }, lowN + " of " + mem.length + " jobs used under 25 % of the request", h("small", { text: "  " + highN + " above 90 %" })) : null);
+  charts.append(chartCard("Peak memory versus requested", mem.length ? h("div", null, memIntro, scatter(mem, { xmin: 0, xmax: mmax * 1.05, xlabel: "requested memory (GiB)", ylabel: "peak memory (GiB)",
+    xfmt: v => String(+v.toFixed(1)), yfmt: v => String(+v.toFixed(1)), diag: true, ymin0: mmax })) : emptyChart("No memory data for this period."), leg(),
+    mem.length + " of " + jobs.length + " jobs have data" + DATA_NOTE + "; one dot per job; dashed line = requested (fully used); hover for job and sizes"));
+  box.append(charts, historyTable(jobs));
+}
+function historyTable(jobs) {
+  const cols = [
+    ["jobid", "Job", j => j.jobid], ["project", "Project", pk], ["tag", "Tag / name", j => j.tag || j.name],
+    ["state", "State", j => j.state], ["submit", "Submitted", j => j.submit], ["end", "Finished", j => j.end], ["elapsed_s", "Elapsed", j => j.elapsed_s, true],
+    ["alloc_cpus", "CPUs", j => j.alloc_cpus, true], ["eff", "CPU eff.", cpuEff, true],
+    ["max_rss_bytes", "Peak mem.", j => j.max_rss_bytes, true], ["req_mem_mb", "Req. mem", j => j.req_mem_mb, true], ["node", "Node", j => j.node]];
+  const col = cols.find(c => c[0] === hist.key) || cols[4];
+  const sorted = jobs.slice().sort((a, b) => {
+    const x = col[2](a), y = col[2](b);
+    if (!nn(x) && !nn(y)) return 0;
+    if (!nn(x)) return 1;
+    if (!nn(y)) return -1;
+    return (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true })) * hist.dir;
+  });
+  const pages = Math.max(1, Math.ceil(sorted.length / PAGE));
+  hist.page = Math.min(hist.page, pages - 1);
+  const t = h("table");
+  t.append(h("thead", null, h("tr", null, ...cols.map(c => {
+    const th = h("th", { class: "sortable" + (c[3] ? " num" : ""), tabindex: 0, "aria-sort": hist.key === c[0] ? (hist.dir > 0 ? "ascending" : "descending") : "none",
+      text: c[1] + (hist.key === c[0] ? (hist.dir > 0 ? " ▲" : " ▼") : "") });
+    const go = () => { if (hist.key === c[0]) hist.dir = -hist.dir; else { hist.key = c[0]; hist.dir = 1; } hist.page = 0; renderHistory(); };
+    th.addEventListener("click", go);
+    th.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    return th;
+  }))));
+  const tb = h("tbody");
+  for (const j of sorted.slice(hist.page * PAGE, (hist.page + 1) * PAGE)) {
+    tb.append(h("tr", null, h("td", { class: "mono", text: txt(j.jobid) }), h("td", null, projLabel(pk(j))), h("td", { class: "mono cut", style: "max-width:260px", title: txt(j.tag || j.name), text: txt(j.tag || j.name) }),
+      h("td", null, stateBadge(j.state)), h("td", { class: "muted", text: fmtTime(j.submit) }), h("td", { class: "muted", text: fmtTime(j.end) }), h("td", { class: "num", text: fmtDur(j.elapsed_s) }),
+      h("td", { class: "num", text: txt(j.alloc_cpus) }), h("td", { class: "num", text: fmtPct(cpuEff(j), 0) }),
+      h("td", { class: "num", text: fmtBytes(j.max_rss_bytes) }), h("td", { class: "num", text: nn(j.req_mem_mb) ? fmtBytes(j.req_mem_mb * MiB) : DASH }),
+      h("td", { class: "muted", text: txt(j.node) })));
+  }
+  t.append(tb);
+  const go = d => () => { hist.page += d; renderHistory(); };
+  const a = hist.page * PAGE + 1, z = Math.min(sorted.length, (hist.page + 1) * PAGE);
+  const prev = h("button", { type: "button", text: "Previous", disabled: hist.page === 0 }), next = h("button", { type: "button", text: "Next", disabled: hist.page >= pages - 1 });
+  prev.addEventListener("click", go(-1)); next.addEventListener("click", go(1));
+  return h("div", { class: "card", style: "margin-top:16px" },
+    h("div", { class: "cardhead" }, h("h3", { text: "Jobs" }), h("span", { class: "row small muted", style: "gap:12px" },
+      h("span", { text: (sorted.length ? a + "–" + z : "0") + " of " + sorted.length + "; click a header to sort" }), prev, next)),
+    h("div", { class: "tablewrap" }, t));
+}
+
+// ---- orchestration ----
+function renderAll() {
+  const st = lastState;
+  for (const p of (st.projects || []).map(x => x.name).sort()) pvar(p);
+  renderHeader(st); renderKpis(st); renderRuns(st); renderDownloads(st); renderCluster(st); renderHistory();
+}
+$("login").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const pw = $("pw"), msg = $("loginmsg"), btn = $("loginbtn");
+  const value = pw.value;
+  pw.value = "";
+  if (!value) return;
+  btn.disabled = true; msg.className = "small muted"; msg.textContent = "logging in...";
+  try {
+    const r = await post("/api/login", { password: value });
+    msg.textContent = r && r.message ? r.message : (r && r.ok ? "ok" : "failed");
+    msg.className = "small " + (r && r.ok ? "s-running" : "s-failed");
+  } catch (e) {
+    msg.textContent = "login request failed: " + e.message;
+    msg.className = "small s-failed";
+  }
+  btn.disabled = false;
+  loadState();
+});
+$("refresh").addEventListener("click", async () => {
+  $("refresh").disabled = true;
+  try { await post("/api/refresh"); } catch (e) { /* reported by the next state poll */ }
+  $("refresh").disabled = false;
+  loadState(); loadHistory();
+});
+$("logout").addEventListener("click", async () => {
+  try { await post("/api/logout"); } catch (e) { /* reported by the next state poll */ }
+  loadState();
+});
+loadState();
+loadHistory();
+setInterval(loadState, 5000);
+setInterval(loadHistory, 300000);
+setInterval(updateAge, 1000);
+</script>
+</body>
+</html>
