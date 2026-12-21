@@ -91,7 +91,7 @@ choose_adapter() {
     fi
     for a in $HPC_ADAPTERS; do
         case $a:$target in
-            matlab:*.m|python:*.py) load_adapter "$a"; return ;;
+            matlab:*.m|python:*.py|omnetpp:*.ini) load_adapter "$a"; return ;;
         esac
     done
     load_adapter "${HPC_ADAPTERS%% *}"

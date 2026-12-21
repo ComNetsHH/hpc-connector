@@ -49,6 +49,14 @@ mkrepo "$N" 'HPC_ADAPTERS="ns3"
 HPC_OUTPUT_DIRS="scratch/sim/sim-results"'
 mkdir -p "$N/scratch/sim"; echo "int main(){}" > "$N/scratch/sim/sim.cc"; commit_all "$N"
 
+O=$T/opp
+mkrepo "$O" 'HPC_ADAPTERS="omnetpp"
+HPC_OUTPUT_DIRS="simulations/results"
+OPP_VEINS=5.4
+OPP_SUMO=1.28.0'
+mkdir -p "$O/simulations" "$O/src"
+printf '[General]\n' > "$O/simulations/omnetpp.ini"; echo "simple Hello {}" > "$O/src/Hello.ned"; commit_all "$O"
+
 # --- 1. client ---------------------------------------------------------------------------
 out=$(stub "$M" help 2>&1); check "help lists both adapters" grep -q "Adapter python" <<< "$out"
 
@@ -85,6 +93,27 @@ out=$(stub "$N" submit sim --dry-run -- --beta=0.1 2>&1); r=$(last_run "$N")
 check "ns3 program dry run" grep -q "HPC_TARGET_KIND=program" "$r/request.txt"
 sleep 1; out=$(stub "$N" submit :build --dry-run 2>&1); r=$(last_run "$N")
 check "ns3 build-only dry run" grep -q "HPC_TARGET_KIND=build" "$r/request.txt"
+
+out=$(stub "$O" submit simulations/omnetpp.ini --dry-run -- -c Base -r 3 2>&1); r=$(last_run "$O")
+check "omnetpp chosen by extension, run named after folder and config" bash -c "[[ \$(basename '$r') == *_simulations_Base ]]"
+check "omnetpp: no C++ code, nothing to compile" grep -qx "HPC_OPP_COMPILE=no" "$r/request.txt"
+check "omnetpp: arguments kept" grep -q "HPC_ARGS=(-c Base -r 3 )" "$r/request.env"
+echo "class X {};" > "$O/src/Hello.cc"
+sleep 1; out=$(stub "$O" submit simulations/omnetpp.ini --sumo-launchd yes --dry-run 2>&1); r=$(last_run "$O")
+check "omnetpp: untracked C++ file means a project build" grep -qx "HPC_OPP_COMPILE=yes" "$r/request.txt"
+check "omnetpp: --sumo-launchd recorded" grep -qx "OPP_SUMO_LAUNCHD=yes" "$r/request.txt"
+check "omnetpp: library named after the project" grep -qx "OPP_LIB=opp" "$r/request.txt"
+for bad in "simulations/missing.ini" "../x.ini" "simulations/omnetpp.ini --sumo-launchd maybe" "simulations/omnetpp.ini --nokey 1"; do
+    # shellcheck disable=SC2086
+    out=$(stub "$O" submit $bad --dry-run 2>&1) && fail "omnetpp rejects '$bad'" "$out" || pass "omnetpp rejects '$bad'"
+done
+printf 'HPC_USER=testuser\nOPP_VEINS=\nOPP_PLEXE=3.2\n' > "$O/hpc/hpc.local.conf"
+out=$(stub "$O" submit simulations/omnetpp.ini --dry-run 2>&1) && fail "omnetpp: Plexe without Veins rejected" "$out" \
+    || pass "omnetpp: Plexe without Veins rejected"
+printf 'HPC_USER=testuser\n' > "$O/hpc/hpc.local.conf"
+k1=$(grep HPC_OPP_TC_KEY "$r/request.txt"); sleep 1; OPP_PLEXE=3.2 stub "$O" submit simulations/omnetpp.ini --dry-run >/dev/null 2>&1
+k2=$(grep HPC_OPP_TC_KEY "$(last_run "$O")/request.txt")
+[[ -n $k1 && $k1 != "$k2" ]] && pass "omnetpp: toolchain key follows the framework versions" || fail "omnetpp toolchain key" "$k1 $k2"
 
 # The content key ignores file times: touching a file does not change it, editing does.
 key() { (cd "$1" && source "$CONN/hpc.conf.example" && HPC_SHIP_EXCLUDE='' && eval "$(sed -n '/^ship_filter()/p; /^ship_untracked()/p; /^content_key()/,/^}/p' "$CONN/hpc.sh")" && content_key x); }
@@ -179,6 +208,38 @@ touch "$jd/src/.hpc_built"; rm -f "$jd/STATUS"
 runjob "$jd"
 check "ns3 job: program binary (not tests) ran in the run folder" grep -qx -- "--beta=0.1" "$jd/out/scratch/sim/sim-results/out.txt"
 check "ns3 job: STATUS COMPLETED" grep -q "^COMPLETED 0" "$jd/STATUS"
+
+# omnetpp: a fake toolchain (setenv puts a fake opp_run on PATH; veins_launchd only listens).
+TC=$T/toolchain; mkdir -p "$TC/omnetpp/bin" "$TC/veins/bin" "$TC/sumo/sumo/bin"; touch "$TC/.hpc_built"
+printf 'export PATH=%q/omnetpp/bin:$PATH\n' "$TC" > "$TC/omnetpp/setenv"
+cat > "$TC/omnetpp/bin/opp_run" <<'EOF2'
+#!/bin/bash
+mkdir -p results; { echo "cwd=$PWD"; echo "sumo=$(command -v sumo) home=$SUMO_HOME"; printf '%s\n' "$@"; } > results/args.txt
+EOF2
+cat > "$TC/veins/bin/veins_launchd" <<'EOF2'
+import socket, sys, time
+s = socket.socket(); s.bind(("127.0.0.1", int(sys.argv[sys.argv.index("-p") + 1]))); s.listen(1); time.sleep(300)
+EOF2
+printf '#!/bin/sh\necho "SUMO Version test"\n' > "$TC/sumo/sumo/bin/sumo"
+chmod +x "$TC/omnetpp/bin/opp_run" "$TC/sumo/sumo/bin/sumo"
+printf 'OPP_TC_LIBS=(%q)\nOPP_TC_NEDS=(%q)\nOPP_TC_NEDX=%q\nOPP_TC_MAKEMAKE=()\nOPP_TC_SUMO=%q\nOPP_TC_LAUNCHD=%q\n' \
+    "$TC/inet/src/INET" "$TC/inet/src" "inet.examples" "$TC/sumo/sumo" "$TC/veins/bin/veins_launchd" > "$TC/toolchain.env"
+sleep 1; stub "$O" submit simulations/omnetpp.ini --sumo-launchd yes --dry-run -- -c Base >/dev/null 2>&1
+jd=$(emulate "$(last_run "$O")" opp); echo "$TC" > "$jd/src/.hpc_toolchain"; mkdir -p "$jd/src/src/out"; touch "$jd/src/src/out/x.o"
+runjob "$jd"
+check "omnetpp job without project build marker fails" grep -q "no finished project build" "$jd/log-0.txt"
+touch "$jd/src/.hpc_built"; rm -f "$jd/STATUS"
+runjob "$jd"
+a=$jd/out/simulations/results/args.txt
+check "omnetpp job: STATUS COMPLETED" grep -q "^COMPLETED 0" "$jd/STATUS"
+check "omnetpp job: ran from the folder of the .ini" grep -q "^cwd=.*/simulations$" "$a"
+check "omnetpp job: toolchain and project libraries loaded" bash -c "grep -qx '$TC/inet/src/INET' '$a' && grep -qx '$jd/src/src/opp' '$a'"
+check "omnetpp job: NED path holds toolchain, project and .ini folder" grep -qE "^$TC/inet/src:.*/src:\.$" "$a"
+check "omnetpp job: excluded NED packages passed" grep -qx "inet.examples" "$a"
+check "omnetpp job: .ini then arguments, launchd port last" bash -c "tr '\n' ' ' < '$a' | grep -qE 'omnetpp.ini -c Base --\*\.manager\.port=[0-9]+ $'"
+check "omnetpp job: SUMO on PATH with SUMO_HOME" grep -qx "sumo=$TC/sumo/sumo/bin/sumo home=$TC/sumo/sumo" "$a"
+check "omnetpp job: veins_launchd stopped after the run" bash -c "! pgrep -f '$TC/veins/bin/[v]eins_launchd'"
+check "omnetpp job: versions recorded" grep -q "SUMO Version test" "$jd/out/omnetpp_versions.txt"
 
 # --- 3. progress (status) ----------------------------------------------------------------
 P=$T/work/proj; A=$P/jobs/20260101-000000_arr; S=$P/jobs/20260101-000001_single

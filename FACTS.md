@@ -136,3 +136,26 @@ at 6.5 h; `fetch` therefore moves verified batches and picks the codec by the sl
 **Verified:** measured transfers through the VPN (link rates, plain stream), a codec run on the login
 node on the output of an ns-3 array (codecs), a local run on the fetched copy of the same array
 (decompression).
+
+## OMNeT++ toolchain
+
+### SUMO 1.29.0 starves Veins 5.4 of vehicles, and the run still succeeds
+
+Veins discovers vehicles only through a vehicle-domain subscription to `ID_LIST` with an empty object
+id. SUMO 1.29.0 accepts that subscription and then returns no results for it, while
+`traci.vehicle.getIDList()` lists the vehicles; SUMO 1.28.0 returns them. With 1.29.0 a Veins or Plexe
+simulation runs to its time limit without a single vehicle module, exits 0, and the only hint is
+OMNeT++'s warning that the `*.node[*]` configuration entries had no effect (and results without any
+`node[...]` scalars). Use SUMO 1.28.0 with Veins 5.4 until a Veins release handles 1.29. After any SUMO
+or Veins version change, check that a short run produces `node[...]` results.
+**Verified** with SUMO's Python TraCI client replicating Veins 5.4's subscriptions on the `veins_inet`
+example scenario, against the `eclipse-sumo` wheels 1.29.0.1 and 1.28.0 (same TraCI API 22), and by a
+`veins_inet` and a Plexe run with 1.29.0.1 that completed without vehicle modules.
+
+### Plexe's configure drops the Veins flags for a Veins version it does not list
+
+Plexe 3.2 lists Veins 5.1 to 5.3.1. For Veins 5.4 its configure prints "Unsupported Veins Version" and
+continues, but it adds the Veins `-I`, `-L` and `-l` flags only for listed versions, so the build fails
+later with `veins/modules/mobility/traci/TraCIScenarioManager.h: No such file or directory`.
+`adapters/omnetpp/toolchain.sh` appends the configured Veins version to Plexe's list before configure.
+**Verified** by a toolchain build that failed this way and the same build with the list extended.
