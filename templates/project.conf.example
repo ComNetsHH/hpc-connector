@@ -20,6 +20,13 @@ HPC_PROGRESS_PATTERN=''               # regex of the program's progress line for
 # NS3_CONFIGURE_ARGS="--build-profile=default --enable-modules=wifi --disable-examples --disable-tests --disable-python"
 # NS3_POST_BUILD='build/utils/ns3-dev-test-runner-default --suite=my-suite'
 #
+# OPP_VERSION=6.5.0                   # OMNeT++; INET is always built
+# OPP_INET=4.7.0
+# OPP_VEINS=5.4                       # optional, with veins_inet
+# OPP_PLEXE=3.2                       # optional, needs OPP_VEINS
+# OPP_SUMO=1.28.0                     # optional, eclipse-sumo wheel version
+# HPC_OUTPUT_DIRS='simulations/results'
+#
 # PY_MODULE=
 # PY_REQUIREMENTS=requirements.txt
 

@@ -2,7 +2,8 @@
 
 Runs a project's code on the TUHH HPC cluster (SLURM) and copies the results back into the
 project's working copy. One client script ships your code, starts the run, waits, and fetches the
-results. It works for MATLAB/Simulink, ns-3 and Python projects, from Windows (Git Bash or
+results. It works for MATLAB/Simulink, ns-3, OMNeT++ (with INET, optionally Veins, Plexe and SUMO) and
+Python projects, from Windows (Git Bash or
 PowerShell, through WSL), from Linux, and from the Docker sandbox container.
 
 Your working tree is shipped as it is. Nothing has to be committed first, and every run still
@@ -20,7 +21,7 @@ Contents: [Where to run what](#where-to-run-what) ·
 
 ## Where to run what
 
-| | MATLAB/Simulink | ns-3, Python, anything else |
+| | MATLAB/Simulink | ns-3, OMNeT++, Python, anything else |
 |---|---|---|
 | in the Docker sandbox | **always on the HPC** (the sandbox has no MATLAB) | very short runs and tests locally; longer runs and sweeps on the HPC |
 | on a workstation | very short runs and tests locally; longer runs, sweeps and full test suites on the HPC | same |
@@ -38,8 +39,8 @@ where it is recorded with its code (see [Provenance](#provenance)).
 - **TUHH network or VPN.** The login node `hpclogin.rz.tuhh.de` is only reachable from inside.
 - **Windows:** Git Bash and WSL (any Debian/Ubuntu with `ssh`, `git`, `tar`). The client re-runs
   itself inside WSL automatically, see [FACTS.md](FACTS.md). **Linux:** `bash`, `ssh`, `git`, `tar`.
-- Nothing to install on the cluster. MATLAB comes from the module system; ns-3 is built on a compute
-  node; Python environments are built on the login node.
+- Nothing to install on the cluster. MATLAB comes from the module system; ns-3 and the OMNeT++
+  toolchain are built on a compute node; Python environments are built on the login node.
 
 ## One-time setup
 
@@ -115,7 +116,7 @@ hpc/hpc.sh cancel [tag|jobid]
 ```
 
 What a target is depends on the adapter (see [Adapters](#adapters)); by default the adapter follows
-the target's extension (`.m`, `.py`), else the project's first adapter.
+the target's extension (`.m`, `.py`, `.ini`), else the project's first adapter.
 
 Each job copies the code to the node-local `$SCRATCH`, runs the target there, and copies the
 project's output folders back on every exit: success, error, `scancel`, and the time limit (SLURM
@@ -150,8 +151,8 @@ One SLURM array task per non-empty line of `tasks.txt`; the line's words are app
 arguments. Each task writes into `out/task-<n>/` with its own `job.json` and exit code. A small
 finalize job after the last task writes `tasks.tsv` (task, exit code, node, start, end) and the
 run's `STATUS`: `COMPLETED 0` if every task exited 0, else `FAILED <number of failed tasks>`.
-`wait` waits for that job. Arrays are offered by the ns3 and python adapters; MATLAB parallelizes
-inside one run instead.
+`wait` waits for that job. Arrays are offered by the ns3, omnetpp and python adapters; MATLAB
+parallelizes inside one run instead.
 
 ## Warm session (MATLAB)
 
@@ -224,6 +225,43 @@ Settings: `NS3_CONFIGURE_ARGS`, `NS3_BUILD_TARGETS`, `NS3_POST_BUILD`, `NS3_MODU
 `NS3_CONSTRAINT` (default `OS9`: the OS8 nodes' gcc 8.5 is too old), `NS3_BUILD_CPUS`,
 `NS3_BUILD_MEM_PER_CPU`, `NS3_BUILD_TIME`.
 
+### omnetpp
+
+| Target | Runs |
+|---|---|
+| `<path>.ini [-- opp_run args]` | `opp_run -u Cmdenv` with the toolchain's and the project's libraries and NED folders, from the folder of the `.ini`, in a copy of the project, e.g. `-- -c <config> -r <run>` |
+| `:build` | only the toolchain and the project build |
+
+Two builds, both on a compute node (`OPP_CONSTRAINT`, default `OS9`) and cached on the cluster:
+
+- **Toolchain:** OMNeT++ (core, no GUI) and INET always; Veins with `veins_inet`, Plexe and SUMO when
+  `OPP_VEINS`, `OPP_PLEXE`, `OPP_SUMO` name a version. One per set of versions in
+  `$WORK/toolchains/omnetpp/<key>/` (`OPP_TOOLCHAIN_ROOT`), shared by every project. The sources (and the
+  `eclipse-sumo` wheel from PyPI, which carries the SUMO binaries) are downloaded on the login node at the
+  first submit; the build job (16 cores) follows. The toolchain is reused while every file in its
+  `files.txt` exists, so a toolchain thinned out by the `$WORK` purge is rebuilt; built components are
+  skipped. Log: `build-<jobid>.out` in the toolchain folder.
+- **Project:** the C++ code in `OPP_SRC` (default `src`) becomes `lib<OPP_LIB>.so` (default: the
+  project name) through `opp_makemake --deep --make-so` against the toolchain, once per content key, like
+  ns3 builds. `OPP_BUILD` replaces this with the project's own command (the toolchain's flags are in
+  `$OPP_MAKEMAKE_FLAGS`); then name the libraries in `OPP_LIBS`. A project without C++ code has no build.
+
+The run works in a copy of the project and starts from the `.ini`'s folder, so `result-dir` and paths
+in the `.ini` resolve as on a workstation; list the result folders in `HPC_OUTPUT_DIRS` (e.g.
+`simulations/results`). An array has one run per line, e.g. `seq 0 9 | sed 's/^/-r /' > tasks.txt`.
+SUMO is on `PATH` with `SUMO_HOME` set. A Veins scenario that uses `TraCIScenarioManagerForker` (Plexe)
+starts SUMO on a free port by itself; one that uses `TraCIScenarioManagerLaunchd` (the `veins_inet`
+example) needs `--sumo-launchd yes` (or `OPP_SUMO_LAUNCHD=yes`): each run then starts its own
+`veins_launchd` on a free port and passes it as `--*.manager.port` (`OPP_LAUNCHD_PORT_PARAM`), so tasks
+sharing a node do not collide on port 9999. **With Veins 5.4 use SUMO 1.28.0:** with 1.29.0 no
+vehicle ever reaches the simulation and the run still succeeds ([FACTS.md](FACTS.md)). `out/time.txt` holds wall time and peak memory,
+`out/omnetpp_versions.txt` the toolchain. A simulation is single-threaded: `--cpus 1` per task.
+
+Settings: `OPP_VERSION`, `OPP_INET`, `OPP_VEINS`, `OPP_PLEXE`, `OPP_SUMO`, `OPP_TOOLCHAIN_ROOT`,
+`OPP_SRC`, `OPP_LIB`, `OPP_BUILD`, `OPP_LIBS`, `OPP_NED_PATH`, `OPP_SUMO_LAUNCHD`,
+`OPP_LAUNCHD_PORT_PARAM`, `OPP_MODULES`, `OPP_CONSTRAINT`, `OPP_BUILD_CPUS`, `OPP_BUILD_MEM_PER_CPU`,
+`OPP_TOOLCHAIN_TIME`, `OPP_BUILD_TIME`.
+
 ### python
 
 | Target | Runs |
@@ -243,7 +281,8 @@ Settings: `PY_MODULE`, `PY_INTERPRETER`, `PY_REQUIREMENTS`, `PY_CONSTRAINT`.
 `adapter_source_dir`, `adapter_prepare`, `adapter_probe_command`; `adapters/<name>/job.sh`
 (node side) defines `adapter_job_prepare` and `adapter_job_run` (ending in `exec`), optionally
 `adapter_job_diag` and `adapter_job_collect`. The python adapter is the smallest example. Add
-its checks to `tests/run.sh`.
+its checks to `tests/run.sh`. [docs/new-adapter.md](docs/new-adapter.md) is the checklist for writing
+one, with the traps met so far.
 
 ## Results
 
@@ -350,7 +389,8 @@ hpc/hpc.sh dashboard [--port 8765] [--no-open] [more project roots...]
 
 A local web page on `127.0.0.1` with the state of every connected project: running runs (progress
 with ETA, start time, total CPUs in use, slowest versus fastest task of an array, log age, memory
-with a curve), downloads (bytes, rate, start and ETA or finish time, compression, checksum and
+with a curve; build jobs of ns-3 and OMNeT++ projects and toolchains as `build` with their last log
+line, probes as `probe`), downloads (bytes, rate, start and ETA or finish time, compression, checksum and
 cleanup phase) with a fetch button, local runs (submitted, finished and fetched times), cluster
 quota, nodes (those running your jobs are ringed) and queue, and the history of finished jobs (from
 `sacct`, kept in `dashboard/data/history.json`) with wall time, CPU efficiency and peak memory
@@ -443,6 +483,15 @@ of a clone that has one (see AGENTS.md), not here.
   3.9.25), finalize job wrote `COMPLETED 0`; both tasks' output equals the local output byte for
   byte. Building a virtual environment (`PY_REQUIREMENTS`) is not verified.
 
+- **omnetpp adapter**, verified with OMNeT++ 6.5.0, INET 4.7.0, Veins 5.4 (`veins_inet`), Plexe 3.2 and
+  SUMO 1.28.0, all on OS9 nodes: a toolchain build (3 min on an AMD `n` node, about 6 min on an Intel `g`
+  node, 2.8 GB) and its reuse by later runs, the project build of a C++ module against INET, a run of that
+  module, the `veins_inet` example with `--sumo-launchd yes` (3 vehicles), the Plexe platooning example
+  (8 vehicles) and a 2-task Plexe array. A run that attached to a project build already queued by another
+  submit, and the rebuild of only the missing parts of a toolchain, ran too. Not verified: `OPP_BUILD`,
+  `OPP_LIBS`, `OPP_MODULES`, a toolchain without Veins, a toolchain rebuilt after a `$WORK` purge, and
+  arrays with `--sumo-launchd yes` on a shared node.
+
 - **`status` progress**, verified against the live queue: a 100-task ns-3 array (`\r` progress
   lines, no pattern recorded) and MATLAB batch jobs (pattern, `\b` progress lines). Sessions only in
   `tests/run.sh`.
@@ -459,7 +508,8 @@ of a clone that has one (see AGENTS.md), not here.
   - the Fetch button of the page.
   - `slurm/overview.py` on the login node (nodes, queue, quota, `sacct` history).
 
-  Not verified on the cluster: the memory source on OS8 nodes, a session's `mem.tsv`, the browser
+  Not verified on the cluster: build and probe jobs named in the overview (only in `tests/run.sh`),
+  the memory source on OS8 nodes, a session's `mem.tsv`, the browser
   login through `SSH_ASKPASS`, a fetch large enough to record `.fetch_rate` (over 50 MiB on the
   wire), and gzip or zstd chosen on real results.
 
@@ -483,6 +533,8 @@ Update this section as each one is verified; record the run's tag in `FACTS.loca
 | `adapters/<name>/job.sh` | node side of an adapter: prepare and run inside the job |
 | `adapters/matlab/hpc_entry.m`, `hpc_session.m`, `session.sbatch` | MATLAB batch entry point and warm session |
 | `adapters/ns3/build.sh` | build job of an ns-3 tree |
+| `adapters/omnetpp/toolchain.sh`, `build.sh` | build jobs of the shared OMNeT++ toolchain and of a project |
+| `docs/new-adapter.md` | how to write an adapter: interface, checklist, traps |
 | `templates/hpc.sh`, `templates/project.conf.example` | what a project copies into its `hpc/` folder |
 | `ssh_known_hosts` | RZ SSH host certificate authority |
 | `tests/run.sh` | local tests: client dry runs, emulated jobs, fetch through a fake ssh, overview, dashboard (`tests/dashboard_test.py`); no cluster needed |

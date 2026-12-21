@@ -1,6 +1,6 @@
 # hpc-connector
 
-Bash client and SLURM scripts that run a project's code (MATLAB/Simulink, ns-3, Python) on the TUHH HPC
+Bash client and SLURM scripts that run a project's code (MATLAB/Simulink, ns-3, OMNeT++, Python) on the TUHH HPC
 cluster and copy the results back. GPLv3, TUHH ComNets. Used by cacc-sim, ns-3 and other research
 repositories through a stub `hpc/hpc.sh` in each of them.
 
@@ -32,7 +32,7 @@ anything about the cluster's security or resource limits beyond what the RZ publ
   `Tested:` trailer to every commit touching code (`*.sh`, `*.sbatch`, `*.m`, `*.py`); see [Commits](#commits).
 - Keep each change to one concern; warn when a change grows past ~5 files or ~400 changed lines and
   propose a split.
-- Keep the client language-agnostic: anything specific to MATLAB, ns-3 or Python belongs in
+- Keep the client language-agnostic: anything specific to MATLAB, ns-3, OMNeT++ or Python belongs in
   `adapters/<name>/`, anything specific to one project in that project's `hpc/project.conf`.
 - Keep the stub interface stable (`templates/hpc.sh`: `--project`, `--stub-dir`, then the command). Every
   project carries a copy; a change there means updating every copy, so it needs the maintainer.
@@ -100,7 +100,7 @@ Assisted-by: AGENT_NAME:MODEL_VERSION
 ```
 
 Types: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `chore`, `build`.
-Scopes: `client`, `slurm`, `matlab`, `ns3`, `python`, `templates`, `tests`, `docs`.
+Scopes: `client`, `slurm`, `matlab`, `ns3`, `omnetpp`, `python`, `templates`, `tests`, `docs`.
 
 - `Tested:` is required when code files are staged and may appear more than once. `none` is a
   legitimate value; a claimed run that did not happen is not.
@@ -122,6 +122,8 @@ Code. Enable both once per clone with the relative path
 - `hpc.sh`: the client. `hpc.conf.example`: defaults; `hpc.local.conf`: personal (gitignored).
 - `slurm/`: generic job and array finalize scripts. `adapters/<name>/`: language-specific parts.
 - `templates/`: the stub and `project.conf` a project copies. `tests/run.sh`: local tests.
+- `docs/new-adapter.md`: interface, checklist and known traps for writing an adapter; read it before
+  adding or changing one.
 
 ## Never touch
 
