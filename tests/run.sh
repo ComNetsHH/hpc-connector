@@ -420,8 +420,10 @@ check "fetch: a missing job folder is reported" grep -q "could not list" <<< "$o
 # --- 5. overview (JSON) ------------------------------------------------------------------
 OV=$T/ov; OB=$OV/proj/jobs/20260101-000010_batch; OA=$OV/proj/jobs/20260101-000011_arr
 OS=$OV/proj/sessions/20260101-000012_sess; OR=$OV/proj/jobs/20260101-000013_run
-OBIN=$OV/bin
-mkdir -p "$OB/out" "$OA/out/task-1" "$OA/out/task-2" "$OS/inbox" "$OS/running" "$OR" "$OBIN"
+OBIN=$OV/bin; OT=$OV/toolchains/omnetpp/k1; OK=$OV/proj/builds/k2
+mkdir -p "$OB/out" "$OA/out/task-1" "$OA/out/task-2" "$OS/inbox" "$OS/running" "$OR" "$OBIN" "$OT" "$OK"
+echo 94 > "$OT/.hpc_building"; echo 95 > "$OK/.hpc_building"
+printf '[toolchain] g100\n[toolchain] INET 4.7.0\n' > "$OT/build-94.out"
 printf 'HPC_PROGRESS_PATTERN=%q\n' 'Sim: ' > "$OB/request.env"
 printf '[job] start\nSim: 10%%\rSim: 45.2%% left\r' > "$OB/slurm-90.out"
 printf '1765189970\t1000\t5000\t2000\tcgroup\n1765190000\t1500\t6000\t3000\tcgroup\n' > "$OB/out/mem.tsv"
@@ -446,7 +448,10 @@ echo '91|2|RUNNING|30:00|4:00:00|$OA|2|2000Mc|g100|None'
 echo '91|3|PENDING|0:00|4:00:00|$OA|2|2000Mc|n/a|Priority'
 echo '91|4|PENDING|0:00|4:00:00|$OA|2|2000Mc|n/a|Priority'
 echo '92|N/A|RUNNING|1-01:00:00|2-00:00:00|$OS|1|4G|g101|None'
-echo '93|N/A|PENDING|0:00|1:00:00|/work/x/other|1|1000M|n/a|Resources'
+echo '93|N/A|PENDING|0:00|1:00:00|/work/x/other|1|1000M|n/a|Resources|other'
+echo '94|N/A|RUNNING|0:10|3:00:00|$OT|16|2000M|g100|None|omnetpp_toolchain'
+echo '95|N/A|PENDING|0:00|1:00:00|$OK|16|2000M|n/a|Dependency|omnetpp_build'
+echo '96|N/A|PENDING|0:00|0:10:00|/home/u|1|1000M|n/a|Priority|probe'
 else
 printf 'RUNNING\nRUNNING\nRUNNING\nPENDING\n'
 fi
@@ -493,7 +498,10 @@ check "overview: request from tres-alloc (job total), %m only without it" ovtest
 check "overview: array overall progress and per-task memory" ovtest 'run("91")["tasks"]["overall_pct"] is not None and run("91")["mem"]["task_current_max_bytes"]==700 and run("91")["mem"]["tasks_sampled"]==1'
 check "overview: array per-CPU memory, one row per folder" ovtest 'run("91")["req_mem_mb"]==4000 and len([r for r in d["runs"] if r["kind"]=="array"])==1'
 check "overview: session shows its run" ovtest 'run("92")["kind"]=="session" and run("92")["session_run"]=="20260101-000013_run" and run("92")["progress"]["pct"]==7.0'
-check "overview: foreign job by state only" ovtest 'run("93")["kind"]=="foreign" and run("93")["project"] is None and run("93")["reason"]=="Resources"'
+check "overview: foreign job by state and name only" ovtest 'run("93")["kind"]=="foreign" and run("93")["project"] is None and run("93")["reason"]=="Resources" and run("93")["tag"]=="other"'
+check "overview: toolchain build with its log line" ovtest 'run("94")["kind"]=="build" and run("94")["project"]=="toolchain" and run("94")["tag"]=="omnetpp k1" and run("94")["progress"]["line"]=="[toolchain] INET 4.7.0"'
+check "overview: project build of its project" ovtest 'run("95")["kind"]=="build" and run("95")["project"]=="proj" and run("95")["tag"]=="build k2"'
+check "overview: probe job named" ovtest 'run("96")["kind"]=="probe"'
 check "overview: nodes deduplicated across partitions" ovtest 'len(d["nodes"])==2 and d["nodes"][0]["partitions"]=="std,long" and d["nodes"][0]["cpus_alloc"]==8 and d["nodes"][0]["cpus_total"]==16 and d["nodes"][1]["free_mem_mb"] is None'
 check "overview: queue counts" ovtest 'd["queue"]=={"running_jobs":3,"pending_jobs":1}'
 check "overview: quota" ovtest 'd["quota"]=={"used_kb":1234,"limit_kb":3000,"path":"/work/u"}'

@@ -205,6 +205,24 @@ def project_tag(d):
     return None, None
 
 
+def build_of(d, aid):
+    """(project, label) of a build job: its folder holds .hpc_building with its job id. A project build
+    sits in .../<project>/builds/<key>, a shared toolchain in .../toolchains/<adapter>/<key>."""
+    try:
+        with open(os.path.join(d, '.hpc_building'), encoding='utf-8') as fh:
+            if fh.read().strip() != aid:
+                return None
+    except OSError:
+        return None
+    p = d.rstrip('/')
+    parent = os.path.dirname(p)
+    if os.path.basename(os.path.dirname(parent)) == 'toolchains':
+        return 'toolchain', '%s %s' % (os.path.basename(parent), os.path.basename(p))
+    if os.path.basename(parent) == 'builds':
+        return os.path.basename(os.path.dirname(parent)), 'build ' + os.path.basename(p)
+    return None, 'build ' + os.path.basename(p)
+
+
 def array_info(d, aid, rows, pattern):
     """Task counts, mean time, ETA and spread of a run folder with tasks.txt; rows = squeue rows
     (array id, task, state, elapsed, ...) of its tasks. Returns (tasks dict, mem dict)."""
@@ -322,7 +340,7 @@ def tres_mem():
 
 
 def runs():
-    out = run(['squeue', '-u', USER, '-h', '-r', '-o', '%F|%K|%T|%M|%l|%Z|%C|%m|%N|%r'])
+    out = run(['squeue', '-u', USER, '-h', '-r', '-o', '%F|%K|%T|%M|%l|%Z|%C|%m|%N|%r|%j'])
     if out is None:
         return None
     rows = rows_of(out)
@@ -333,6 +351,7 @@ def runs():
         if len(r) < 10:
             continue
         aid, task, state, el, lim, d, cpus, mem, node, reason = r[:10]
+        name = r[10] if len(r) > 10 else None
         if not d or d in seen:
             continue
         group = [x for x in rows if len(x) >= 10 and x[5] == d]
@@ -375,6 +394,15 @@ def runs():
                 entry['progress'] = progress_of(os.path.join(d, 'slurm-%s.out' % aid), pattern)
             entry['mem'] = mem_batch(os.path.join(d, 'out', 'mem.tsv'), aid, state)
         else:
+            build = build_of(d, aid)
+            if build:
+                entry.update(kind='build', project=build[0], tag=build[1])
+                if state == 'RUNNING':
+                    entry['progress'] = progress_of(os.path.join(d, 'build-%s.out' % aid), None)
+            elif name == 'probe':
+                entry.update(kind='probe', tag='probe')
+            else:
+                entry['tag'] = name
             if state == 'RUNNING':
                 entry['mem'] = mem_batch('', aid, state)
         result.append(entry)
