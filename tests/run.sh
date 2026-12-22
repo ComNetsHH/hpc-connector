@@ -128,8 +128,17 @@ for _ in 1 2; do
 done
 check "omnetpp fetch: configured components only, downloaded once" bash -c "[[ \$(wc -l < '$F/urls') == 3 && -s '$F/tc/dl/simu5g-3.tgz' && ! -e '$F/tc/dl/veins-.tgz' ]]"
 
+# A repository without a commit: shipped completely, commit recorded as none.
+U=$T/unborn
+mkrepo "$U" 'HPC_ADAPTERS="omnetpp"'
+mkdir -p "$U/simulations"; printf '[General]\n' > "$U/simulations/omnetpp.ini"; git -C "$U" add hpc/project.conf
+stub "$U" submit simulations/omnetpp.ini --dry-run >/dev/null 2>&1; ur=$(last_run "$U")
+check "repository without a commit: dry run, commit none" grep -q '"git_commit": *"none"' "$ur/submit.json"
+check "repository without a commit: staged file in the patch" grep -q "HPC_ADAPTERS" "$ur/src.patch"
+check "repository without a commit: untracked file recorded" bash -c "tar -tzf '$ur/untracked.tar.gz' | grep -qx simulations/omnetpp.ini"
+
 # The content key ignores file times: touching a file does not change it, editing does.
-key() { (cd "$1" && source "$CONN/hpc.conf.example" && HPC_SHIP_EXCLUDE='' && eval "$(sed -n '/^ship_filter()/p; /^ship_untracked()/p; /^content_key()/,/^}/p' "$CONN/hpc.sh")" && content_key x); }
+key() { (cd "$1" && source "$CONN/hpc.conf.example" && HPC_SHIP_EXCLUDE='' && eval "$(sed -n '/^snap_base()/p; /^ship_filter()/p; /^ship_untracked()/p; /^content_key()/,/^}/p' "$CONN/hpc.sh")" && content_key x); }
 k1=$(key "$N"); touch "$N/scratch/sim/sim.cc"; k2=$(key "$N"); echo "// e" >> "$N/scratch/sim/sim.cc"; k3=$(key "$N")
 [[ $k1 == "$k2" && $k2 != "$k3" ]] && pass "content key: stable under touch, changes on edit" || fail "content key" "$k1 $k2 $k3"
 
@@ -331,6 +340,14 @@ fetchrun() {   # fetchrun <tag> <data generator>: a finished remote job folder a
     echo "$rj"
 }
 fstub() { PATH=$FB:$PATH stub "$F" "$@"; }
+# The build log stays in the folder the preparation job built, outside the run's own folder.
+rj=$(fetchrun 20260101-000000_p 'echo x'); fp=$T/remote-prep; mkdir -p "$fp/jobs/p" "$fp/builds/abc"
+echo "$fp/jobs/p" > "$F/hpc_results/20260101-000000_p/remote_dir"; echo 77 > "$F/hpc_results/20260101-000000_p/prepare_jobid"
+printf 'a.cc:1: error: broken\na.cc:1: error: broken\nmake: failed\n' > "$fp/builds/abc/build-77.out"
+out=$(fstub log --prepare 20260101-000000_p 2>&1)
+[[ $out == *"make: failed"* && $(sed '1,/errors:/d' <<< "$out" | grep -c broken) == 1 ]] \
+    && pass "log --prepare: end and distinct errors of the preparation job" || fail "log --prepare" "$out"
+rm -rf "$F/hpc_results/20260101-000000_p"
 rj=$(fetchrun 20260101-000001_z 'yes compressible | head -c 3000000')
 out=$(fstub fetch 20260101-000001_z 2>&1)
 p=$F/hpc_results/20260101-000001_z/.fetch_progress

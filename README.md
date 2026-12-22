@@ -111,7 +111,7 @@ hpc/hpc.sh submit <target> [--cpus 8] [--mem-per-cpu 4000] [--time 04:00:00] [--
                            [--adapter NAME] [--wait] [--dry-run] [-- args]
 hpc/hpc.sh wait   [tag|jobid]   # if you submitted without --wait
 hpc/hpc.sh status [tag|jobid]   # without argument: your queue, with the progress of every run
-hpc/hpc.sh log    [tag|jobid] [-f]
+hpc/hpc.sh log    [tag|jobid] [-f]    # --prepare: the log of the build the run waited for
 hpc/hpc.sh cancel [tag|jobid]
 ```
 
@@ -497,7 +497,7 @@ of a clone that has one (see AGENTS.md), not here.
   arrays with `--sumo-launchd yes` on a shared node.
   Simu5G 1.9.0 (`OPP_SIMU5G`) and the shared download step `fetch.sh`: a toolchain build with it, and the project
   build and arrays of 4 to 50 tasks of a project that uses INET, Veins, Plexe and Simu5G together, with SUMO
-  started by Veins.
+  started by Veins. `log --prepare` and the build errors shown for a failed run were used on real failures.
 
 - **`status` progress**, verified against the live queue: a 100-task ns-3 array (`\r` progress
   lines, no pattern recorded) and MATLAB batch jobs (pattern, `\b` progress lines). Sessions only in

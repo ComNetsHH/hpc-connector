@@ -171,13 +171,17 @@ ship_filter() { if [[ -n $HPC_SHIP_EXCLUDE ]]; then grep -zvE "$HPC_SHIP_EXCLUDE
 # directory, and the provenance record (HEAD, diff, untracked files) cannot describe it anyway.
 ship_untracked() { git ls-files -o --exclude-standard -z | ship_filter | { grep -zv '/$' || true; }; }
 
+# What the shipped diff refers to: HEAD, or the empty tree in a repository without a commit, where the
+# diff and the untracked files hold the complete tree.
+snap_base() { git rev-parse --verify -q HEAD || git hash-object -t tree /dev/null; }
+
 # Content key of the working tree: equal for equal content, whatever the file times. Used for the
 # provenance record and as the cache key of builds (ns3) and environments.
 content_key() {
     local extra=${1:-}
     {
-        git rev-parse HEAD
-        git diff HEAD --binary
+        snap_base
+        git diff "$(snap_base)" --binary
         ship_untracked | sort -z | xargs -0 -r sha256sum
         printf '%s' "$extra"
     } | sha256sum | awk '{print $1}'
@@ -214,11 +218,11 @@ make_snapshot() {
     # Provenance: HEAD + diff + untracked files rebuild the shipped tree exactly.
     cd "$PROJECT_ROOT"
     export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.safecrlf GIT_CONFIG_VALUE_0=false  # no CRLF warnings
-    SNAP_COMMIT=$(git rev-parse HEAD)
+    SNAP_COMMIT=$(git rev-parse --verify -q HEAD || echo none)
     SNAP_DIRTY=false
     git status --porcelain > "$LOCAL_DIR/git_status.txt"
     [[ -s $LOCAL_DIR/git_status.txt ]] && SNAP_DIRTY=true
-    git diff HEAD --binary > "$LOCAL_DIR/src.patch"
+    git diff "$(snap_base)" --binary > "$LOCAL_DIR/src.patch"
     nested=$(git ls-files -o --exclude-standard -z | ship_filter | { grep -z '/$' || true; } | tr '\0' ' ')
     [[ -n $nested ]] && log "not shipped (nested git repositories): $nested"
     ship_untracked | tar -czf "$LOCAL_DIR/untracked.tar.gz" --null -T -
@@ -374,7 +378,8 @@ Any run
   clean  [--days N] [--dry-run]         Delete large files older than N days on the cluster
                                         (default $HPC_KEEP_LARGE_DAYS) and check the \$WORK quota
   overview [--history SINCE]  JSON of runs, nodes, queue and quota (SINCE: epoch, history of finished jobs)
-  log    [tag|jobid] [-f] [--task N]    Last 50 lines of the run log, -f to follow
+  log    [tag|jobid] [-f] [--task N]    Last 50 lines of the run log, -f to follow;
+                             --prepare: end and errors of the build the run waited for
   list   [--hours N|--all]  Recent runs with live state and whether they were fetched
   probe  [--cpus N --mem-per-cpu MB --time HH:MM:SS]
                            Tiny job: queue wait for these resources and the adapter's tool versions
@@ -904,6 +909,18 @@ cmd_clean() {
     housekeeping full "$days" "$dry"
 }
 
+# show_prepare_log <tag>: end of the log of the preparation job (build, environment). The job writes it
+# into the folder it prepares, <root>/<kind>/<key>/build-<jobid>.out, which `fetch` does not copy.
+show_prepare_log() {
+    [[ -f $LOCAL_ROOT/$1/prepare_jobid ]] || die "$1 had no preparation job"
+    remote_script "$(<"$LOCAL_ROOT/$1/remote_dir")" "$(<"$LOCAL_ROOT/$1/prepare_jobid")" <<'EOF'
+for f in "${1%/jobs/*}"/*/*/build-"$2".out; do
+    [[ -f $f ]] && { echo "[hpc] $f"; tail -n 40 "$f"; echo "[hpc] errors:"; grep -E 'error:|undefined reference' "$f" | awk '!seen[$0]++' | head -n 60; exit; }
+done
+echo "[hpc] no log of preparation job $2 found"
+EOF
+}
+
 # report_result <tag> <job_state>: prints the SUCCESS/FAILURE line from the fetched STATUS
 # and sets the exit code. job_state is the SLURM state of a batch job, or for a session run
 # "ok" while the session is alive and "session <state>" once it died.
@@ -916,7 +933,11 @@ report_result() {
         log "SUCCESS $tag. Results: hpc_results/$tag/out"
     else
         log "FAILURE $tag: job $job_state, run '$status_line'. Log: hpc_results/$tag/$logfile"
-        [[ -f $LOCAL_ROOT/$tag/prepare_jobid ]] && log "preparation job $(<"$LOCAL_ROOT/$tag/prepare_jobid"): see its log next to the build or environment it prepared (README.md, 'Results')"
+        if [[ -f $LOCAL_ROOT/$tag/prepare_jobid ]]; then
+            log "preparation job $(<"$LOCAL_ROOT/$tag/prepare_jobid"): hpc/hpc.sh log --prepare $tag"
+            # Without a STATUS the run never started, so the preparation is the likely cause.
+            [[ $status_line == '?' ]] && { show_prepare_log "$tag" || true; }
+        fi
         exit 1
     fi
 }
@@ -989,11 +1010,12 @@ cmd_overview() {
 }
 
 cmd_log() {
-    local tag='' follow='' task=''
+    local tag='' follow='' task='' prepare=''
     while (($#)); do
-        case $1 in -f) follow=-f; shift ;; --task) task=$2; shift 2 ;; *) tag=$1; shift ;; esac
+        case $1 in -f) follow=-f; shift ;; --prepare) prepare=1; shift ;; --task) task=$2; shift 2 ;; *) tag=$1; shift ;; esac
     done
     tag=$(resolve_tag "$tag")
+    if [[ -n $prepare ]]; then require_connection; show_prepare_log "$tag"; return; fi
     local jobdir logfile=run.log jobid
     jobdir=$(<"$LOCAL_ROOT/$tag/remote_dir")
     if [[ -f $LOCAL_ROOT/$tag/jobid ]]; then
