@@ -72,7 +72,7 @@ adapter_job_collect() {
     [[ -f $run_dir/launchd.log ]] && cp "$run_dir/launchd.log" "$1/"
     {
         echo "toolchain ${OPP_TC:-}"
-        echo "omnetpp $OPP_VERSION, inet $OPP_INET, veins ${OPP_VEINS:-none}, plexe ${OPP_PLEXE:-none}, sumo ${OPP_SUMO:-none}"
+        echo "omnetpp $OPP_VERSION, inet $OPP_INET, veins ${OPP_VEINS:-none}, plexe ${OPP_PLEXE:-none}, simu5g ${OPP_SIMU5G:-none}, sumo ${OPP_SUMO:-none}"
         [[ -n ${OPP_TC_SUMO:-} ]] && "$OPP_TC_SUMO/bin/sumo" --version 2>/dev/null | head -n 1
     } > "$1/omnetpp_versions.txt"
 }

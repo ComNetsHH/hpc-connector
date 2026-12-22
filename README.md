@@ -234,8 +234,8 @@ Settings: `NS3_CONFIGURE_ARGS`, `NS3_BUILD_TARGETS`, `NS3_POST_BUILD`, `NS3_MODU
 
 Two builds, both on a compute node (`OPP_CONSTRAINT`, default `OS9`) and cached on the cluster:
 
-- **Toolchain:** OMNeT++ (core, no GUI) and INET always; Veins with `veins_inet`, Plexe and SUMO when
-  `OPP_VEINS`, `OPP_PLEXE`, `OPP_SUMO` name a version. One per set of versions in
+- **Toolchain:** OMNeT++ (core, no GUI) and INET always; Veins with `veins_inet`, Plexe, Simu5G and SUMO
+  when `OPP_VEINS`, `OPP_PLEXE`, `OPP_SIMU5G`, `OPP_SUMO` name a version (Simu5G 1.9.0 needs INET 4.7.0). One per set of versions in
   `$WORK/toolchains/omnetpp/<key>/` (`OPP_TOOLCHAIN_ROOT`), shared by every project. The sources (and the
   `eclipse-sumo` wheel from PyPI, which carries the SUMO binaries) are downloaded on the login node at the
   first submit; the build job (16 cores) follows. The toolchain is reused while every file in its
@@ -257,7 +257,11 @@ sharing a node do not collide on port 9999. **With Veins 5.4 use SUMO 1.28.0:** 
 vehicle ever reaches the simulation and the run still succeeds ([FACTS.md](FACTS.md)). `out/time.txt` holds wall time and peak memory,
 `out/omnetpp_versions.txt` the toolchain. A simulation is single-threaded: `--cpus 1` per task.
 
-Settings: `OPP_VERSION`, `OPP_INET`, `OPP_VEINS`, `OPP_PLEXE`, `OPP_SUMO`, `OPP_TOOLCHAIN_ROOT`,
+The two build scripts also work outside the cluster, e.g. in a container image, so a workstation runs the
+same toolchain: `fetch.sh` with the versions in the environment, then `toolchain.sh` with `HPC_TC_DIR` and an
+`HPC_JOB_DIR` that holds a `request.env` with the versions; `OPP_QTENV=yes` there adds the Qtenv GUI.
+
+Settings: `OPP_VERSION`, `OPP_INET`, `OPP_VEINS`, `OPP_PLEXE`, `OPP_SIMU5G`, `OPP_SUMO`, `OPP_TOOLCHAIN_ROOT`,
 `OPP_SRC`, `OPP_LIB`, `OPP_BUILD`, `OPP_LIBS`, `OPP_NED_PATH`, `OPP_SUMO_LAUNCHD`,
 `OPP_LAUNCHD_PORT_PARAM`, `OPP_MODULES`, `OPP_CONSTRAINT`, `OPP_BUILD_CPUS`, `OPP_BUILD_MEM_PER_CPU`,
 `OPP_TOOLCHAIN_TIME`, `OPP_BUILD_TIME`.
@@ -491,6 +495,9 @@ of a clone that has one (see AGENTS.md), not here.
   submit, and the rebuild of only the missing parts of a toolchain, ran too. Not verified: `OPP_BUILD`,
   `OPP_LIBS`, `OPP_MODULES`, a toolchain without Veins, a toolchain rebuilt after a `$WORK` purge, and
   arrays with `--sumo-launchd yes` on a shared node.
+  Simu5G 1.9.0 (`OPP_SIMU5G`) and the shared download step `fetch.sh`: a toolchain build with it, and the project
+  build and arrays of 4 to 50 tasks of a project that uses INET, Veins, Plexe and Simu5G together, with SUMO
+  started by Veins.
 
 - **`status` progress**, verified against the live queue: a 100-task ns-3 array (`\r` progress
   lines, no pattern recorded) and MATLAB batch jobs (pattern, `\b` progress lines). Sessions only in
@@ -533,6 +540,7 @@ Update this section as each one is verified; record the run's tag in `FACTS.loca
 | `adapters/<name>/job.sh` | node side of an adapter: prepare and run inside the job |
 | `adapters/matlab/hpc_entry.m`, `hpc_session.m`, `session.sbatch` | MATLAB batch entry point and warm session |
 | `adapters/ns3/build.sh` | build job of an ns-3 tree |
+| `adapters/omnetpp/fetch.sh` | downloads the toolchain's sources and SUMO (login node, or a container build) |
 | `adapters/omnetpp/toolchain.sh`, `build.sh` | build jobs of the shared OMNeT++ toolchain and of a project |
 | `docs/new-adapter.md` | how to write an adapter: interface, checklist, traps |
 | `templates/hpc.sh`, `templates/project.conf.example` | what a project copies into its `hpc/` folder |

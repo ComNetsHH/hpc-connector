@@ -5,7 +5,7 @@
 # copy of the project, from the folder of the .ini file, under Cmdenv.
 #
 # Two builds, both on a compute node and cached on the cluster:
-#   toolchain   OMNeT++ and INET, optionally Veins (with veins_inet), Plexe and SUMO; one per set of
+#   toolchain   OMNeT++ and INET, optionally Veins (with veins_inet), Plexe, Simu5G and SUMO; one per set of
 #               versions, shared by every project ($WORK/toolchains/omnetpp/<key>/). Sources are
 #               downloaded on the login node (compute nodes may have no internet access).
 #   project     the project's own C++ code in OPP_SRC as a shared library, linked against the
@@ -16,6 +16,7 @@
 : "${OPP_INET:=4.7.0}"               # INET release, always built
 : "${OPP_VEINS:=}"                   # Veins release, e.g. 5.4; with INET also veins_inet. Empty: none
 : "${OPP_PLEXE:=}"                   # Plexe release, e.g. 3.2; needs OPP_VEINS. Empty: none
+: "${OPP_SIMU5G:=}"                  # Simu5G release, e.g. 1.9.0; tied to one INET version (its WHATSNEW.md). Empty: none
 : "${OPP_SUMO:=}"                    # SUMO version of the eclipse-sumo wheel on PyPI, e.g. 1.28.0. Empty: none
 : "${OPP_TOOLCHAIN_ROOT:=}"          # parent of the toolchains on the cluster; empty: $WORK/toolchains/omnetpp
 : "${OPP_SRC:=src}"                  # project folder with its C++ and NED sources; built if it holds .cc files
@@ -34,7 +35,7 @@
 
 adapter_usage() {
     cat <<EOF
-Adapter omnetpp (OMNeT++ $OPP_VERSION, INET $OPP_INET, Veins ${OPP_VEINS:-none}, Plexe ${OPP_PLEXE:-none}, SUMO ${OPP_SUMO:-none}; constraint ${OPP_CONSTRAINT:-none})
+Adapter omnetpp (OMNeT++ $OPP_VERSION, INET $OPP_INET, Veins ${OPP_VEINS:-none}, Plexe ${OPP_PLEXE:-none}, Simu5G ${OPP_SIMU5G:-none}, SUMO ${OPP_SUMO:-none}; constraint ${OPP_CONSTRAINT:-none})
   submit <path>.ini [-- opp_run args]                one run under Cmdenv, e.g. -- -c General -r 0
   submit <path>.ini --array FILE [-- opp_run args]   one task per line of FILE (e.g. "-r 0"), appended to args
   submit <path>.ini --sumo-launchd yes|no ...        start veins_launchd per run (default OPP_SUMO_LAUNCHD=$OPP_SUMO_LAUNCHD)
@@ -69,7 +70,7 @@ adapter_check_target() {
     [[ -z $OPP_PLEXE || -n $OPP_VEINS ]] || die "OPP_PLEXE needs OPP_VEINS"
     [[ $OPP_SUMO_LAUNCHD != yes || (-n $OPP_VEINS && -n $OPP_SUMO) ]] || die "OPP_SUMO_LAUNCHD=yes needs OPP_VEINS and OPP_SUMO"
     local v
-    for v in OPP_VERSION OPP_INET OPP_VEINS OPP_PLEXE OPP_SUMO; do
+    for v in OPP_VERSION OPP_INET OPP_VEINS OPP_PLEXE OPP_SIMU5G OPP_SUMO; do
         [[ ${!v} =~ ^[A-Za-z0-9_.-]*$ ]] || die "invalid $v: ${!v}"
     done
     OPP_LIB=${OPP_LIB:-$HPC_PROJECT}
@@ -102,16 +103,16 @@ adapter_check_target() {
 
 # Key of the toolchain: versions, modules, constraint and the build recipe itself.
 opp_toolchain_key() {
-    { printf '%s|' "$OPP_VERSION" "$OPP_INET" "$OPP_VEINS" "$OPP_PLEXE" "$OPP_SUMO" "$OPP_MODULES" "$OPP_CONSTRAINT"
+    { printf '%s|' "$OPP_VERSION" "$OPP_INET" "$OPP_VEINS" "$OPP_PLEXE" "$OPP_SIMU5G" "$OPP_SUMO" "$OPP_MODULES" "$OPP_CONSTRAINT"
       cat "$CONNECTOR_DIR/adapters/omnetpp/toolchain.sh"; } | sha256sum | cut -c1-16
 }
 
 adapter_vars() {
-    echo OPP_VERSION OPP_INET OPP_VEINS OPP_PLEXE OPP_SUMO OPP_SRC OPP_LIB OPP_BUILD OPP_LIBS OPP_NED_PATH \
+    echo OPP_VERSION OPP_INET OPP_VEINS OPP_PLEXE OPP_SIMU5G OPP_SUMO OPP_SRC OPP_LIB OPP_BUILD OPP_LIBS OPP_NED_PATH \
         OPP_SUMO_LAUNCHD OPP_LAUNCHD_PORT_PARAM OPP_MODULES HPC_OPP_COMPILE HPC_OPP_TC_KEY
 }
 adapter_summary() {
-    echo "omnetpp=$OPP_VERSION inet=$OPP_INET veins=${OPP_VEINS:-none} plexe=${OPP_PLEXE:-none} sumo=${OPP_SUMO:-none} toolchain=$HPC_OPP_TC_KEY compile=$HPC_OPP_COMPILE"
+    echo "omnetpp=$OPP_VERSION inet=$OPP_INET veins=${OPP_VEINS:-none} plexe=${OPP_PLEXE:-none} simu5g=${OPP_SIMU5G:-none} sumo=${OPP_SUMO:-none} toolchain=$HPC_OPP_TC_KEY compile=$HPC_OPP_COMPILE"
 }
 adapter_constraint() { echo "$OPP_CONSTRAINT"; }
 
@@ -131,10 +132,10 @@ adapter_prepare() {
     log "checking OMNeT++ toolchain $tc on the cluster" >&2
     remote_script "$tc" "$srcdir" "$jobdir" "$HPC_OPP_COMPILE" "$OPP_BUILD_CPUS" "$OPP_BUILD_MEM_PER_CPU" \
         "$OPP_TOOLCHAIN_TIME" "$OPP_BUILD_TIME" "$OPP_CONSTRAINT" "$part" \
-        "$OPP_VERSION" "$OPP_INET" "$OPP_VEINS" "$OPP_PLEXE" "$OPP_SUMO" <<'EOF' | tail -n 1
+        "$OPP_VERSION" "$OPP_INET" "$OPP_VEINS" "$OPP_PLEXE" "$OPP_SIMU5G" "$OPP_SUMO" <<'EOF' | tail -n 1
 set -euo pipefail
 tc=$1 srcdir=$2 jobdir=$3 compile=$4 cpus=$5 mem=$6 tctime=$7 btime=$8 constraint=$9 part=${10}
-v_opp=${11} v_inet=${12} v_veins=${13} v_plexe=${14} v_sumo=${15}
+v_opp=${11} v_inet=${12} v_veins=${13} v_plexe=${14} v_simu5g=${15} v_sumo=${16}
 extra=(); [[ -n $constraint ]] && extra+=(--constraint="$constraint"); [[ -n $part ]] && extra+=("$part")
 queued() { [[ -f $1 ]] && [[ -n $(squeue -h -j "$(<"$1")" -o %T 2>/dev/null | head -n 1) ]]; }
 mkdir -p "$tc/dl"
@@ -147,44 +148,14 @@ tc_ok() {
     local f
     while IFS= read -r f; do [[ -e $f ]] || return 1; done < "$tc/files.txt"
 }
-fetch() {   # fetch <url> <file>: downloads once (login node)
-    [[ -s $2 ]] && return
-    echo "[omnetpp] downloading $1" >&2
-    if command -v curl >/dev/null; then curl -fsSL --retry 3 -o "$2.part" "$1"; else wget -q -O "$2.part" "$1"; fi
-    mv "$2.part" "$2"
-}
-
 tcjob=''
 if ! tc_ok; then
     rm -f "$tc/.hpc_built"
     if queued "$tc/.hpc_building"; then
         tcjob=$(<"$tc/.hpc_building")
     else
-        gh=https://github.com
-        fetch "$gh/omnetpp/omnetpp/releases/download/omnetpp-$v_opp/omnetpp-$v_opp-core.tgz" "$tc/dl/omnetpp-$v_opp.tgz"
-        fetch "$gh/inet-framework/inet/releases/download/v$v_inet/inet-$v_inet-src.tgz" "$tc/dl/inet-$v_inet.tgz"
-        [[ -z $v_veins ]] || fetch "$gh/sommer/veins/archive/refs/tags/veins-$v_veins.tar.gz" "$tc/dl/veins-$v_veins.tgz"
-        [[ -z $v_plexe ]] || fetch "$gh/michele-segata/plexe/archive/refs/tags/plexe-$v_plexe.tar.gz" "$tc/dl/plexe-$v_plexe.tgz"
-        if [[ -n $v_sumo && ! -f $tc/sumo/.hpc_ready ]]; then
-            # The manylinux wheels carry the SUMO binaries (eclipse-sumo) and their libraries (sumo-data,
-            # found through the binaries' RPATH): no pip, no compiler. Unpacked side by side.
-            rm -rf "$tc/sumo"
-            for pkg in eclipse-sumo sumo-data; do
-                # Linux x86_64 wheel, else the platform-independent one (sumo-data before 1.29).
-                url=$(curl -fsSL "https://pypi.org/pypi/$pkg/$v_sumo/json" | python3 -c '
-import json, sys
-fs = [f for f in json.load(sys.stdin)["urls"] if f["filename"].endswith(".whl")]
-for ok in (lambda n: n.endswith("manylinux_2_28_x86_64.whl"), lambda n: "linux" in n and n.endswith("x86_64.whl"),
-           lambda n: n.endswith("py3-none-any.whl")):
-    m = [f["url"] for f in fs if ok(f["filename"])]
-    if m: print(m[0]); break')
-                [[ -n $url ]] || { echo "[omnetpp] no Linux x86_64 wheel of $pkg $v_sumo on PyPI" >&2; exit 1; }
-                fetch "$url" "$tc/dl/$pkg-$v_sumo.whl"
-                python3 -m zipfile -e "$tc/dl/$pkg-$v_sumo.whl" "$tc/sumo"
-            done
-            chmod +x "$tc"/sumo/sumo/bin/*
-            touch "$tc/sumo/.hpc_ready"
-        fi
+        HPC_TC_DIR=$tc OPP_VERSION=$v_opp OPP_INET=$v_inet OPP_VEINS=$v_veins OPP_PLEXE=$v_plexe \
+            OPP_SIMU5G=$v_simu5g OPP_SUMO=$v_sumo bash "$jobdir/connector/adapters/omnetpp/fetch.sh"
         tcjob=$(sbatch --parsable --job-name=omnetpp_toolchain --chdir="$tc" --output="$tc/build-%j.out" \
             --nodes=1 --ntasks=1 --cpus-per-task="$cpus" --mem-per-cpu="$mem" --time="$tctime" "${extra[@]}" \
             --export=ALL,HPC_JOB_DIR="$jobdir",HPC_TC_DIR="$tc" "$jobdir/connector/adapters/omnetpp/toolchain.sh" | cut -d';' -f1)

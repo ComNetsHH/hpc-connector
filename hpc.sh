@@ -351,7 +351,7 @@ Batch jobs: one SLURM job per run (or one array of jobs)
         --time HH:MM:SS      wall time limit                      (default: $HPC_TIME)
         --time-min HH:MM:SS  allow an earlier start with less time (default: none)
         --array FILE         one task per non-empty line of FILE; the line's words are appended to
-                             the run's arguments (adapters ns3 and python)
+                             the run's arguments (adapters ns3, python and omnetpp)
         --throttle K         at most K array tasks at once        (default: $HPC_ARRAY_THROTTLE)
         --wait               Block until the job ends, then fetch (same as 'wait')
         --dry-run            Build snapshot and provenance locally only, submit nothing

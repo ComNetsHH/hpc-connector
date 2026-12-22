@@ -24,6 +24,7 @@ HPC_PROGRESS_PATTERN=''               # regex of the program's progress line for
 # OPP_INET=4.7.0
 # OPP_VEINS=5.4                       # optional, with veins_inet
 # OPP_PLEXE=3.2                       # optional, needs OPP_VEINS
+# OPP_SIMU5G=1.9.0                    # optional, needs INET 4.7.0
 # OPP_SUMO=1.28.0                     # optional, eclipse-sumo wheel version
 # HPC_OUTPUT_DIRS='simulations/results'
 #

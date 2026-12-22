@@ -114,6 +114,19 @@ printf 'HPC_USER=testuser\n' > "$O/hpc/hpc.local.conf"
 k1=$(grep HPC_OPP_TC_KEY "$r/request.txt"); sleep 1; OPP_PLEXE=3.2 stub "$O" submit simulations/omnetpp.ini --dry-run >/dev/null 2>&1
 k2=$(grep HPC_OPP_TC_KEY "$(last_run "$O")/request.txt")
 [[ -n $k1 && $k1 != "$k2" ]] && pass "omnetpp: toolchain key follows the framework versions" || fail "omnetpp toolchain key" "$k1 $k2"
+printf 'HPC_USER=testuser\nOPP_SIMU5G=1.9.0\n' > "$O/hpc/hpc.local.conf"; sleep 1
+stub "$O" submit simulations/omnetpp.ini --dry-run >/dev/null 2>&1; r=$(last_run "$O")
+check "omnetpp: Simu5G version recorded" grep -qx "OPP_SIMU5G=1.9.0" "$r/request.txt"
+k3=$(grep HPC_OPP_TC_KEY "$r/request.txt")
+[[ -n $k3 && $k3 != "$k1" ]] && pass "omnetpp: toolchain key follows the Simu5G version" || fail "omnetpp Simu5G toolchain key" "$k1 $k3"
+printf 'HPC_USER=testuser\n' > "$O/hpc/hpc.local.conf"
+# fetch.sh with a fake curl: only the configured components, each file once.
+F=$T/fetch; mkdir -p "$F/bin"; printf '#!/bin/bash\necho "${@: -1}" >> "%s/urls"; echo data\n' "$F" > "$F/bin/curl"; chmod +x "$F/bin/curl"
+for _ in 1 2; do
+    PATH=$F/bin:$PATH HPC_TC_DIR=$F/tc OPP_VERSION=1 OPP_INET=2 OPP_SIMU5G=3 OPP_VEINS= OPP_PLEXE= OPP_SUMO= \
+        bash "$CONN/adapters/omnetpp/fetch.sh" 2>/dev/null
+done
+check "omnetpp fetch: configured components only, downloaded once" bash -c "[[ \$(wc -l < '$F/urls') == 3 && -s '$F/tc/dl/simu5g-3.tgz' && ! -e '$F/tc/dl/veins-.tgz' ]]"
 
 # The content key ignores file times: touching a file does not change it, editing does.
 key() { (cd "$1" && source "$CONN/hpc.conf.example" && HPC_SHIP_EXCLUDE='' && eval "$(sed -n '/^ship_filter()/p; /^ship_untracked()/p; /^content_key()/,/^}/p' "$CONN/hpc.sh")" && content_key x); }

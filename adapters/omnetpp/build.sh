@@ -26,8 +26,9 @@ if [[ -n $OPP_BUILD ]]; then
     export OPP_MAKEMAKE_FLAGS="${OPP_TC_MAKEMAKE[*]}" OPP_TOOLCHAIN=$HPC_TC_DIR
     bash -euo pipefail -c "$OPP_BUILD" || { echo "[build] OPP_BUILD failed"; exit 1; }
 else
+    # -k: one job reports the errors of all files.
     (cd "$OPP_SRC" && opp_makemake -f --deep --make-so -o "$OPP_LIB" -O out -I. "${OPP_TC_MAKEMAKE[@]}" \
-        && make -j "${SLURM_CPUS_PER_TASK:-4}" MODE=release) || exit 1
+        && make -k -j "${SLURM_CPUS_PER_TASK:-4}" MODE=release) || exit 1
 fi
 echo "[build] build $(($(date +%s) - s)) s"
 touch .hpc_built

@@ -1,9 +1,11 @@
 #!/bin/bash
-# Builds an OMNeT++ toolchain on a compute node (submitted by adapters/omnetpp/adapter.sh, which
-# downloads the sources to $HPC_TC_DIR/dl/ and SUMO to $HPC_TC_DIR/sumo/ on the login node first).
+# Builds an OMNeT++ toolchain on a compute node (submitted by adapters/omnetpp/adapter.sh, after
+# fetch.sh downloaded the sources to $HPC_TC_DIR/dl/ and SUMO to $HPC_TC_DIR/sumo/ on the login node).
 # HPC_TC_DIR: the toolchain folder; HPC_JOB_DIR: the run that asked for it (versions in request.env).
+# Usable outside SLURM too (container, workstation): a folder with a request.env that sets the OPP_*
+# versions, and OPP_JOBS for the parallelism. OPP_QTENV=yes adds the Qtenv GUI (needs Qt), for desktops.
 #
-# Result in $HPC_TC_DIR: omnetpp/, inet/, optionally veins/ (with subprojects/veins_inet), plexe/, sumo/;
+# Result in $HPC_TC_DIR: omnetpp/, inet/, optionally veins/ (with subprojects/veins_inet), plexe/, simu5g/, sumo/;
 # toolchain.env (paths for runs and project builds), files.txt (files a run needs, checked before
 # reuse), .hpc_built on success, .hpc_build_failed otherwise. Log: build-<jobid>.out.
 # A component with its .hpc_built marker and library in place is not built again.
@@ -15,7 +17,7 @@ tc=$HPC_TC_DIR
 cd "$tc" || exit 1
 rm -f .hpc_build_failed
 trap 'rm -f .hpc_building; [[ -f .hpc_built ]] || touch .hpc_build_failed' EXIT
-jobs=${SLURM_CPUS_PER_TASK:-4}
+jobs=${OPP_JOBS:-${SLURM_CPUS_PER_TASK:-4}}
 # setenv reads variables that may be unset.
 opp_source() { set +u; source "$@"; local rc=$?; set -u; return $rc; }
 
@@ -37,7 +39,7 @@ stage() { echo "[toolchain] $* ($(date +%T))"; }
 if ! done_ok omnetpp omnetpp/bin/opp_run; then
     stage "OMNeT++ $OPP_VERSION"
     unpack "dl/omnetpp-$OPP_VERSION.tgz" omnetpp || exit 1
-    (cd omnetpp && opp_source setenv -q && ./configure WITH_QTENV=no WITH_OSG=no WITH_OSGEARTH=no \
+    (cd omnetpp && opp_source setenv -q && ./configure WITH_QTENV="${OPP_QTENV:-no}" WITH_OSG=no WITH_OSGEARTH=no \
         WITH_PYTHON=no WITH_SCAVE_PYTHON_BINDINGS=no PREFER_CLANG=no PREFER_LLD=no USE_CCACHE_PREFIX=no \
         && make -j "$jobs" MODE=release base) || exit 1
     touch omnetpp/.hpc_built
@@ -79,6 +81,14 @@ if [[ -n $OPP_PLEXE ]] && ! done_ok plexe plexe/src/libplexe.so; then
     touch plexe/.hpc_built
 fi
 
+if [[ -n ${OPP_SIMU5G:-} ]] && ! done_ok simu5g simu5g/src/libsimu5g.so; then
+    stage "Simu5G $OPP_SIMU5G"
+    unpack "dl/simu5g-$OPP_SIMU5G.tgz" simu5g || exit 1
+    (cd simu5g && INET_ROOT="$tc/inet" make makefiles \
+        && INET_ROOT="$tc/inet" make -j "$jobs" MODE=release) || exit 1
+    touch simu5g/.hpc_built
+fi
+
 if [[ -n $OPP_SUMO ]]; then
     sumo/sumo/bin/sumo --version | head -n 1 || { echo "[toolchain] SUMO does not run on $(hostname)"; exit 1; }
 fi
@@ -97,6 +107,11 @@ if [[ -n $OPP_PLEXE ]]; then
     libs+=("$tc/plexe/src/plexe"); neds+=("$tc/plexe/src/plexe")
     flags+=(-I"$tc/plexe/src" -L"$tc/plexe/src" -lplexe)
     files+=("$tc/plexe/src/libplexe.so")
+fi
+if [[ -n ${OPP_SIMU5G:-} ]]; then
+    libs+=("$tc/simu5g/src/simu5g"); neds+=("$tc/simu5g/src")
+    flags+=(-I"$tc/simu5g/src" -L"$tc/simu5g/src" -lsimu5g)
+    files+=("$tc/simu5g/src/libsimu5g.so")
 fi
 [[ -n $OPP_SUMO ]] && files+=("$tc/sumo/sumo/bin/sumo")
 nedx=$(grep -v '^[[:space:]]*$' inet/.nedexclusions 2>/dev/null | paste -sd';' -)
