@@ -1,0 +1,228 @@
+[job] 1000000 task 3 on node001, 1 cpus, omnetpp simulations/segments/omnetpp.ini -c Segments11p -r 2
+Setting up Cmdenv...
+
+Loading NED files from /work/fict1234/toolchains/omnetpp/demo/inet/src:  1214
+Preparing for running configuration Segments11p, run #2...
+Scenario: $segment=demo, $end=647, $warm=546, $level=medium, $repetition=0
+Initializing...
+
+Running simulation...
+** Event #782000   t=520.000000   Elapsed: 17s (0m 17s)  80% completed  (80% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 1181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #3082000   t=521.320000   Elapsed: 67s (1m 07s)  80% completed  (80% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 91181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #5382000   t=522.640000   Elapsed: 117s (1m 57s)  80% completed  (80% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 181181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #7682000   t=523.960000   Elapsed: 167s (2m 47s)  80% completed  (80% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 271181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #9982000   t=525.280000   Elapsed: 217s (3m 37s)  81% completed  (81% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 361181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+Warning: demo vehicle platoon.4 waits to be inserted.
+** Event #12282000   t=526.600000   Elapsed: 267s (4m 27s)  81% completed  (81% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 451181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #14582000   t=527.920000   Elapsed: 317s (5m 17s)  81% completed  (81% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 541181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #16882000   t=529.240000   Elapsed: 367s (6m 07s)  81% completed  (81% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 631181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #19182000   t=530.560000   Elapsed: 417s (6m 57s)  81% completed  (81% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 721181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #21482000   t=531.880000   Elapsed: 467s (7m 47s)  82% completed  (82% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 811181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #23782000   t=533.200000   Elapsed: 517s (8m 37s)  82% completed  (82% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 901181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #26082000   t=534.520000   Elapsed: 567s (9m 27s)  82% completed  (82% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 991181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #28382000   t=535.840000   Elapsed: 617s (10m 17s)  82% completed  (82% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 1081181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #30682000   t=537.160000   Elapsed: 667s (11m 07s)  83% completed  (83% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 1171181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+Warning: demo vehicle platoon.5 waits to be inserted.
+** Event #32982000   t=538.480000   Elapsed: 717s (11m 57s)  83% completed  (83% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 1261181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #35282000   t=539.800000   Elapsed: 767s (12m 47s)  83% completed  (83% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 1351181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #37582000   t=541.120000   Elapsed: 817s (13m 37s)  83% completed  (83% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 1441181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #39882000   t=542.440000   Elapsed: 867s (14m 27s)  83% completed  (83% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 1531181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #42182000   t=543.760000   Elapsed: 917s (15m 17s)  84% completed  (84% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 1621181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #44482000   t=545.080000   Elapsed: 967s (16m 07s)  84% completed  (84% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 1711181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #46782000   t=546.400000   Elapsed: 1017s (16m 57s)  84% completed  (84% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 1801181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #49082000   t=547.720000   Elapsed: 1067s (17m 47s)  84% completed  (84% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 1891181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #51382000   t=549.040000   Elapsed: 1117s (18m 37s)  84% completed  (84% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 1981181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+Warning: demo vehicle platoon.6 waits to be inserted.
+** Event #53682000   t=550.360000   Elapsed: 1167s (19m 27s)  85% completed  (85% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 2071181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #55982000   t=551.680000   Elapsed: 1217s (20m 17s)  85% completed  (85% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 2161181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #58282000   t=553.000000   Elapsed: 1267s (21m 07s)  85% completed  (85% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 2251181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #60582000   t=554.320000   Elapsed: 1317s (21m 57s)  85% completed  (85% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 2341181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #62882000   t=555.640000   Elapsed: 1367s (22m 47s)  85% completed  (85% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 2431181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #65182000   t=556.960000   Elapsed: 1417s (23m 37s)  86% completed  (86% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 2521181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #67482000   t=558.280000   Elapsed: 1467s (24m 27s)  86% completed  (86% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 2611181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #69782000   t=559.600000   Elapsed: 1517s (25m 17s)  86% completed  (86% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 2701181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #72082000   t=560.920000   Elapsed: 1567s (26m 07s)  86% completed  (86% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 2791181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+Warning: demo vehicle platoon.7 waits to be inserted.
+** Event #74382000   t=562.240000   Elapsed: 1617s (26m 57s)  86% completed  (86% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 2881181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #76682000   t=563.560000   Elapsed: 1667s (27m 47s)  87% completed  (87% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 2971181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #78982000   t=564.880000   Elapsed: 1717s (28m 37s)  87% completed  (87% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 3061181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #81282000   t=566.200000   Elapsed: 1767s (29m 27s)  87% completed  (87% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 3151181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #83582000   t=567.520000   Elapsed: 1817s (30m 17s)  87% completed  (87% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 3241181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #85882000   t=568.840000   Elapsed: 1867s (31m 07s)  87% completed  (87% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 3331181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #88182000   t=570.160000   Elapsed: 1917s (31m 57s)  88% completed  (88% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 3421181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #90482000   t=571.480000   Elapsed: 1967s (32m 47s)  88% completed  (88% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 3511181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #92782000   t=572.800000   Elapsed: 2017s (33m 37s)  88% completed  (88% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 3601181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+Warning: demo vehicle platoon.0 waits to be inserted.
+** Event #95082000   t=574.120000   Elapsed: 2067s (34m 27s)  88% completed  (88% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 3691181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #97382000   t=575.440000   Elapsed: 2117s (35m 17s)  88% completed  (88% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 3781181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #99682000   t=576.760000   Elapsed: 2167s (36m 07s)  89% completed  (89% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 3871181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #101982000   t=578.080000   Elapsed: 2217s (36m 57s)  89% completed  (89% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 3961181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #104282000   t=579.400000   Elapsed: 2267s (37m 47s)  89% completed  (89% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 4051181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #106582000   t=580.720000   Elapsed: 2317s (38m 37s)  89% completed  (89% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 4141181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #108882000   t=582.040000   Elapsed: 2367s (39m 27s)  89% completed  (89% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 4231181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #111182000   t=583.360000   Elapsed: 2417s (40m 17s)  90% completed  (90% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 4321181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #113482000   t=584.680000   Elapsed: 2467s (41m 07s)  90% completed  (90% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 4411181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+Warning: demo vehicle platoon.1 waits to be inserted.
+** Event #115782000   t=586.000000   Elapsed: 2517s (41m 57s)  90% completed  (90% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 4501181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #118082000   t=587.320000   Elapsed: 2567s (42m 47s)  90% completed  (90% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 4591181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #120382000   t=588.640000   Elapsed: 2617s (43m 37s)  90% completed  (90% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 4681181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #122682000   t=589.960000   Elapsed: 2667s (44m 27s)  91% completed  (91% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 4771181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #124982000   t=591.280000   Elapsed: 2717s (45m 17s)  91% completed  (91% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 4861181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #127282000   t=592.600000   Elapsed: 2767s (46m 07s)  91% completed  (91% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 4951181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #129582000   t=593.920000   Elapsed: 2817s (46m 57s)  91% completed  (91% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 5041181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #131882000   t=595.240000   Elapsed: 2867s (47m 47s)  91% completed  (91% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 5131181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #134182000   t=596.560000   Elapsed: 2917s (48m 37s)  92% completed  (92% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 5221181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+Warning: demo vehicle platoon.2 waits to be inserted.
+** Event #136482000   t=597.880000   Elapsed: 2967s (49m 27s)  92% completed  (92% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 5311181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #138782000   t=599.200000   Elapsed: 3017s (50m 17s)  92% completed  (92% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 5401181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #141082000   t=600.520000   Elapsed: 3067s (51m 07s)  92% completed  (92% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 5491181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #143382000   t=601.840000   Elapsed: 3117s (51m 57s)  93% completed  (93% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 5581181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #145682000   t=603.160000   Elapsed: 3167s (52m 47s)  93% completed  (93% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 5671181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #147982000   t=604.480000   Elapsed: 3217s (53m 37s)  93% completed  (93% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 5761181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #150282000   t=605.800000   Elapsed: 3267s (54m 27s)  93% completed  (93% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 5851181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #152582000   t=607.120000   Elapsed: 3317s (55m 17s)  93% completed  (93% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 5941181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #154882000   t=608.440000   Elapsed: 3367s (56m 07s)  94% completed  (94% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 6031181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+Warning: demo vehicle platoon.3 waits to be inserted.
+** Event #157182000   t=609.760000   Elapsed: 3417s (56m 57s)  94% completed  (94% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 6121181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+** Event #159482000   t=611.080000   Elapsed: 3467s (57m 47s)  94% completed  (94% total)
+     Speed:     ev/sec=46556   simsec/sec=0.012   ev/simsec=50590
+     Messages:  created: 6211181   present: 1569   in FES: 93   Memory (RSS): 111MiB
+results written:  10%results written:  55%results written:  90%

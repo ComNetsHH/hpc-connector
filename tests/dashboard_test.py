@@ -10,6 +10,7 @@ import tempfile
 import threading
 import time
 import unittest
+from urllib.parse import urlencode
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "dashboard"))
@@ -37,6 +38,11 @@ case $cmd in
         printf 'pid=%s\nstarted=%s\nupdated=%s\ntotal=1000\nexpected_wire=400\nwire=100\ncompressed=yes\nratio=0.4\nrate_bps=50\nstate=running\n' \
             "$$" "$(date +%s)" "$(date +%s)" > "$d/.fetch_progress"
         sleep 3 ;;
+    log)
+        [[ -f $here/logfail ]] && { echo "[hpc] error: no open SSH master. Run 'hpc/hpc.sh login' first"; exit 1; }
+        [[ -f $here/logslow ]] && sleep 3
+        printf 'step 1\rstep 2\n<b>bold</b>\n' ;;
+    cancel) echo "[hpc] canceled $*" ;;
 esac
 '''
 
@@ -203,6 +209,120 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(self.c.req("POST", "/api/fetch", self.post,
                                     {"project": "proj", "tag": "../x"})[0], 400)
 
+    def local_run(self, tag, **files):
+        d = os.path.join(self.proj, "hpc_results", tag)
+        os.makedirs(d, exist_ok=True)
+        for name, text in files.items():
+            with open(os.path.join(d, name.replace("__", ".")), "w", newline="") as fh:
+                fh.write(text)
+
+    def get_log(self, **query):
+        query.setdefault("project", "proj")
+        status, _, raw = self.c.req("GET", "/api/log?" + urlencode(query), self.cookie)
+        return status, json.loads(raw)
+
+    def calls(self, cmd=None):
+        """The stub's recorded calls, all of them or those of one command."""
+        try:
+            lines = slurp(os.path.join(self.conn, "calls.log")).splitlines()
+        except OSError:
+            lines = []
+        return "\n".join(lines) if cmd is None else [ln for ln in lines if ln.startswith(cmd + " ")]
+
+    def test_log_gate_and_validation(self):
+        self.local_run("20260102-000000_run")
+        tag, before = "20260102-000000_run", len(self.calls("log"))
+        self.assertEqual(self.c.req("GET", "/api/log?project=proj&tag=" + tag)[0], 403)
+        for query, code in (({"tag": tag, "project": "other"}, 400), ({"tag": ".."}, 400),
+                            ({"tag": "a/b"}, 400), ({"tag": "20260102-000000_none"}, 404),
+                            ({"tag": tag, "task": "1;ls"}, 400), ({"tag": tag, "task": "-1"}, 400),
+                            ({"tag": tag, "lines": "49"}, 400), ({"tag": tag, "lines": "2001"}, 400),
+                            ({"tag": tag, "lines": "x"}, 400)):
+            status, res = self.get_log(**query)
+            self.assertEqual((status, res["ok"]), (code, False), query)
+        self.assertEqual(len(self.calls("log")), before)
+
+    def test_log_of_a_finished_run_from_the_local_copy(self):
+        text = "".join("line %d\n" % i for i in range(400))
+        self.local_run("20260102-000001_done", STATUS="COMPLETED 0\n", jobid="55\n", slurm__none="",
+                       **{"slurm-55__out": text})
+        status, res = self.get_log(tag="20260102-000001_done", lines="50")
+        self.assertEqual((status, res["ok"], res["source"], res["truncated"]), (200, True, "local", False))
+        self.assertEqual(res["text"], "".join("line %d\n" % i for i in range(350, 400)))
+        self.local_run("20260102-000002_arr", STATUS="COMPLETED 0\n", jobid="56\n", finalize_jobid="57\n",
+                       **{"slurm-56_1__out": "task one\n", "slurm-56_3__out": "task three\r!\n"})
+        self.assertEqual(self.get_log(tag="20260102-000002_arr")[1]["text"], "task one\n")
+        self.assertEqual(self.get_log(tag="20260102-000002_arr", task="3")[1]["text"], "task three\r!\n")
+        self.local_run("20260102-000003_big", STATUS="COMPLETED 0\n", run__log=("x" * 999 + "\n") * 600)
+        res = self.get_log(tag="20260102-000003_big", lines="2000")[1]
+        self.assertTrue(res["truncated"])
+        self.assertLessEqual(len(res["text"]), 256 * 1024)
+        self.assertTrue(res["text"].startswith("x" * 999))
+
+    def test_log_through_hpc_sh(self):
+        self.local_run("20260102-000004_live", jobid="58\n", prepare_jobid="59\n",
+                       submit__json='{"kind": "batch"}')
+        tag = "20260102-000004_live"
+        status, res = self.get_log(tag=tag)
+        self.assertEqual((status, res["source"], res["text"]), (200, "cluster", "step 1\rstep 2\n<b>bold</b>\n"))
+        self.assertIn("log %s --lines 300 ARGV" % tag, self.calls())
+        self.get_log(tag=tag, task="7", lines="100")
+        self.assertIn("log %s --lines 100 --task 7 ARGV" % tag, self.calls())
+        self.get_log(tag=tag, prepare="1")
+        self.assertIn("log %s --lines 300 --prepare ARGV" % tag, self.calls())
+        # finished, but the log was not fetched: asked from the cluster
+        self.local_run("20260102-000005_nolog", STATUS="FAILED 1\n", jobid="60\n")
+        self.assertEqual(self.get_log(tag="20260102-000005_nolog")[1]["source"], "cluster")
+        self.assertTrue([r for r in self.state()["local_runs"] if r["tag"] == tag][0]["prepare"])
+
+    def test_log_not_connected(self):
+        self.local_run("20260102-000006_off", jobid="61\n")
+        logins = len(self.calls("login"))
+        self.write("logfail", "")
+        try:
+            status, res = self.get_log(tag="20260102-000006_off")
+        finally:
+            os.remove(os.path.join(self.conn, "logfail"))
+        self.assertEqual((status, res["ok"]), (200, False))
+        self.assertIn("no open SSH master", res["message"])
+        self.assertEqual(len(self.calls("login")), logins)
+
+    def test_log_one_call_at_a_time(self):
+        self.local_run("20260102-000007_slow", jobid="62\n")
+        self.write("logslow", "")
+        results = []
+        try:
+            first = threading.Thread(target=lambda: results.append(self.get_log(tag="20260102-000007_slow")[0]))
+            first.start()
+            self.wait_for(lambda: "log 20260102-000007_slow" in self.calls(), "the first call")
+            self.assertEqual(self.get_log(tag="20260102-000007_slow")[0], 409)
+            first.join()
+        finally:
+            os.remove(os.path.join(self.conn, "logslow"))
+        self.assertEqual(results, [200])
+        self.assertEqual(self.get_log(tag="20260102-000007_slow")[0], 200)
+
+    def test_cancel(self):
+        tag = "20260102-000008_cancel"
+        self.local_run(tag, jobid="63\n")
+        good = {"project": "proj", "tag": tag, "task": None, "confirm": tag}
+
+        def post(**change):
+            status, _, raw = self.c.req("POST", "/api/cancel", self.post, dict(good, **change))
+            return status, json.loads(raw)
+
+        self.assertEqual(self.c.req("POST", "/api/cancel", self.cookie, good)[0], 403)
+        self.assertEqual(self.c.req("GET", "/api/cancel", self.cookie)[0], 404)
+        for change in ({"confirm": "other"}, {"confirm": None}, {"project": "other"}, {"tag": "..", "confirm": ".."},
+                       {"task": "3x"}, {"task": ""}, {"task": -1}, {"task": True}, {"task": 1.5}):
+            status, res = post(**change)
+            self.assertEqual((status, res["ok"]), (400, False), change)
+        self.assertEqual(post(tag="20260102-000008_none", confirm="20260102-000008_none")[0], 404)
+        self.assertEqual(self.calls("cancel"), [])
+        self.assertEqual(post(), (200, {"ok": True, "message": "[hpc] canceled " + tag}))
+        self.assertEqual(post(task=3)[1]["message"], "[hpc] canceled %s --task 3" % tag)
+        self.assertEqual(len(self.calls("cancel")), 2)
+
     def test_history_merge_by_jobid(self):
         self.write("overview.json", json.dumps({"time": 1, "user": "abc1234", "runs": []}))
         open(os.path.join(self.conn, "up"), "w").close()
@@ -324,7 +444,9 @@ class DemoTest(unittest.TestCase):
             fx = os.path.join(d, "demo.json")
             with open(fx, "w") as fh:
                 json.dump({"state": {"connected": True, "user": "demo"},
-                           "history": {"jobs": [{"jobid": "9"}]}}, fh)
+                           "history": {"jobs": [{"jobid": "9"}]}, "log": "demo.log"}, fh)
+            with open(os.path.join(d, "demo.log"), "w") as fh:
+                fh.write("demo output\n")
             proc, port, token = start_server(d, d, os.path.join(d, "data"), ["--demo", fx])
             try:
                 c = Client(port)
@@ -333,6 +455,10 @@ class DemoTest(unittest.TestCase):
                 self.assertEqual(json.loads(c.req("GET", "/api/history", ck)[2])["jobs"][0]["jobid"], "9")
                 res = json.loads(c.req("POST", "/api/login", ck, {"password": "x"})[2])
                 self.assertEqual(res, {"ok": False, "message": "demo mode"})
+                res = json.loads(c.req("GET", "/api/log?project=p&tag=t", ck)[2])
+                self.assertEqual((res["ok"], res["text"]), (True, "demo output\n"))
+                status, _, raw = c.req("POST", "/api/cancel", ck, {"project": "p", "tag": "t", "confirm": "t"})
+                self.assertEqual((status, json.loads(raw)["message"]), (400, "demo mode"))
             finally:
                 proc.terminate()
                 proc.wait()

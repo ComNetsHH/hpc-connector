@@ -110,7 +110,7 @@ td.num, th.num { text-align: right; }
   background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 6%, var(--card)), var(--accent)); }
 details { margin-top: 16px; } summary { cursor: pointer; font-size: 13px; color: var(--text2); }
 .charts { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-table.fixed { table-layout: fixed; min-width: 1000px; }
+table.fixed { table-layout: fixed; min-width: 1160px; }
 td.cut { overflow: hidden; text-overflow: ellipsis; max-width: 0; }
 .hmgroups { display: grid; gap: 16px; }
 .hm { display: flex; flex-wrap: wrap; gap: 3px; }
@@ -130,6 +130,33 @@ svg .diag { stroke: var(--text3); stroke-width: 1; stroke-dasharray: 4 3; fill: 
 .controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-bottom: 16px; }
 #login { display: none; gap: 8px; align-items: center; margin: 0; }
 #login.show { display: inline-flex; }
+button.sm { height: 24px; padding: 0 8px; font-size: 12px; }
+button.danger { color: var(--st-failed); }
+button.danger.solid { background: var(--st-failed); border-color: var(--st-failed); color: var(--accent-text); font-weight: 600; }
+button.danger.solid:hover:not(:disabled) { background: var(--st-failed); filter: brightness(1.08); }
+button[aria-pressed=true], button[aria-pressed=true]:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+#runs:has(details.tasks[open]) { align-items: start; }
+.tasklist { max-height: 420px; overflow-y: auto; margin-top: 8px; border: 1px solid var(--border); border-radius: 8px; }
+.task { padding: 8px 10px; border-top: 1px solid var(--border); }
+.task:first-child { border-top: 0; }
+.task .bar { margin-top: 6px; }
+.task .line { margin-top: 4px; font-size: 12.5px; color: var(--text2); }
+.task .warnage, .run .line.warnage { color: var(--st-pending); }
+dialog { color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; max-width: calc(100vw - 16px); }
+dialog::backdrop { background: rgba(0, 0, 0, .55); }
+#confirm { width: 460px; }
+#confirm dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 12px 0; font-size: 13px; }
+#confirm dt { color: var(--text2); } #confirm dd { margin: 0; overflow-wrap: anywhere; }
+#confirm p { margin: 0; font-size: 13.5px; }
+#confirm .actions { justify-content: flex-end; }
+#output { width: min(960px, calc(100vw - 16px)); height: min(720px, 85vh); padding: 0; overflow: hidden; }
+#output[open] { display: flex; flex-direction: column; }
+.outhead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.outhead h3 { flex: 1 1 240px; font-size: 13.5px; overflow-wrap: anywhere; }
+.outhead input { width: 72px; font: inherit; font-size: 13px; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 4px 8px; height: 30px; }
+.term { flex: 1; min-height: 0; margin: 0; overflow: auto; padding: 12px; background: #0b0e13; color: #d6dbe4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.outfoot { padding: 6px 12px; font-size: 12px; color: var(--text2); border-top: 1px solid var(--border); }
 @media (max-width: 1100px) { .kpis { grid-template-columns: repeat(2, 1fr); } .cluster { grid-template-columns: 1fr; } }
 @media (max-width: 860px) { .charts { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr; } main { padding: 16px; } header { padding: 0 16px; } }
 </style>
@@ -150,12 +177,25 @@ svg .diag { stroke: var(--text3); stroke-width: 1; stroke-dasharray: 4 3; fill: 
 </header>
 <main>
   <div id="banner"></div>
+  <div id="notice" role="status"></div>
   <div id="kpis" class="kpis"></div>
   <section><h2>Running</h2><div id="runs" class="grid"></div></section>
   <section><h2>Downloads</h2><div id="downloads"></div></section>
   <section><h2>Cluster</h2><div id="cluster"></div></section>
   <section><h2>History</h2><div id="history"></div></section>
 </main>
+<dialog id="output" aria-labelledby="outtitle">
+  <div class="outhead"><h3 id="outtitle"></h3><span id="outtools" class="row"></span><button type="button" id="outclose">Close</button></div>
+  <pre class="term mono" id="outtext" tabindex="0"></pre>
+  <div class="outfoot" id="outfoot"></div>
+</dialog>
+<dialog id="confirm" aria-labelledby="conftitle">
+  <h3 id="conftitle"></h3>
+  <dl id="confbody"></dl>
+  <p id="conftext"></p>
+  <p id="confmsg" class="s-failed" role="alert"></p>
+  <div class="actions"><button type="button" id="keep">Keep running</button><button type="button" id="docancel" class="danger solid"></button></div>
+</dialog>
 <script>
 "use strict";
 // Plain DOM construction only: API strings reach the page via textContent / setAttribute.
@@ -263,7 +303,11 @@ async function api(path, opts) {
   const r = await fetch(path, o);
   if (r.status === 401 || r.status === 403) { authFail = true; throw new Error("access denied"); }
   authFail = false;
-  if (!r.ok) throw new Error("HTTP " + r.status);
+  if (!r.ok) {
+    let msg = "HTTP " + r.status;
+    try { msg = (await r.json()).message || msg; } catch (e) { /* no JSON body */ }
+    throw new Error(msg);
+  }
   return r.json();
 }
 function post(path, body) { return api(path, { method: "POST", body: JSON.stringify(body || {}) }); }
@@ -355,13 +399,85 @@ function sparkline(series, w, hgt) {
   return svg;
 }
 
-function runCard(r) {
+// ---- local records, cancel, task lists ----
+const openTasks = new Set(), taskScroll = new Map(), canceling = new Set();
+const runKey = (r, task) => r.project + "\u0000" + r.tag + "\u0000" + (nn(task) ? task : "");
+function localRun(st, tag, project) {
+  const l = (st.local_runs || []).filter(x => x.tag === tag);
+  return l.find(x => x.project === project) || l[0] || null;
+}
+// "cancel requested" lasts until the overview no longer has the run or task in the queue
+function pruneCanceling(st) {
+  if (!st.overview) return;
+  for (const key of canceling) {
+    const [project, tag, task] = key.split("\u0000");
+    const r = (st.overview.runs || []).find(x => String(x.project) === project && x.tag === tag);
+    let gone = !r;
+    if (r && task !== "") {
+      const k = ((r.tasks && r.tasks.list) || []).find(x => String(x.task) === task);
+      gone = k ? k.state !== "RUNNING" && k.state !== "PENDING" : !(r.tasks && r.tasks.list_truncated);
+    }
+    if (gone) canceling.delete(key);
+  }
+}
+function fmtSim(x) { return x >= 100 ? x.toFixed(0) : String(+x.toPrecision(3)); }
+function simText(sim, estimate) {
+  const limit = nn(sim.limit) ? (estimate ? " of " : " of about ") + fmtSim(sim.limit) : "";
+  return "simulated " + fmtSim(sim.t) + limit + " s" + (estimate && nn(sim.rate) ? ", " + fmtSim(sim.rate) + " s/s" : "");
+}
+function overLimit(etaS, elapsed, limit) { return nn(etaS) && nn(elapsed) && nn(limit) && elapsed + etaS > limit; }
+function smallButton(label, cls, onclick, name) {
+  return h("button", { type: "button", class: "sm" + (cls ? " " + cls : ""), text: label, "aria-label": name || null, onclick: onclick });
+}
+function cancelControl(asked, onclick, label, name) {
+  return asked ? pill("cancel requested", "s-pending") : smallButton(label, "danger", onclick, name);
+}
+function taskRow(r, rec, k) {
+  const running = k.state === "RUNNING", queued = running || k.state === "PENDING";
+  const asked = queued && (canceling.has(runKey(r)) || canceling.has(runKey(r, k.task)));
+  const head = h("div", { class: "row", style: "gap:8px" }, h("strong", { text: "task " + k.task }),
+    k.state === "UNKNOWN" ? pill("cancelled or unknown", "s-other") : stateBadge(k.state), h("span", { style: "flex:1" }),
+    rec ? smallButton("Output", "", () => openOutput(rec, k.task), "Output of task " + k.task) : null,
+    rec && queued ? cancelControl(asked, () => askCancel(r, rec, k), "Cancel", "Cancel task " + k.task) : null);
+  const row = h("div", { class: "task" }, head, h("div", { class: "mono faint ellip", title: k.args, text: k.args }));
+  if (running) {
+    const has = nn(k.pct), over = overLimit(k.eta_s, k.elapsed_s, r.limit_s);
+    const figure = has ? (k.sim ? "about " + k.pct.toFixed(0) : k.pct.toFixed(1)) + " %" : k.sim ? "no estimate yet" : "no percentage in the log";
+    row.append(has ? pctBar(k.pct, over ? "var(--st-pending)" : "var(--st-running)", figure) : indetBar(figure),
+      h("div", { class: "line", text: [figure, nn(k.eta_s) ? fmtDur(k.eta_s) + " left" : null, k.sim ? simText(k.sim, has) : null,
+        "running " + fmtDur(k.elapsed_s)].filter(x => x).join(" · ") }));
+    if (over) row.append(h("div", { class: "line warnage", text: "expected to hit the time limit" }));
+    if (nn(k.log_age_s) && k.log_age_s > 600) row.append(h("div", { class: "line warnage", text: "Log silent for " + fmtDur(k.log_age_s) }));
+  } else if (nn(k.elapsed_s) && k.state !== "PENDING") {
+    row.append(h("div", { class: "line", text: "took " + fmtDur(k.elapsed_s) }));
+  }
+  return row;
+}
+function taskList(r, rec) {
+  const list = (r.tasks && r.tasks.list) || [];
+  if (!list.length) return null;
+  const key = runKey(r);
+  const box = h("div", { class: "tasklist" }, list.map(k => taskRow(r, rec, k)),
+    r.tasks.list_truncated ? h("div", { class: "task small muted", text: "only the first " + list.length + " of " + r.tasks.total + " tasks are listed" }) : null);
+  box.runKey = key;
+  box.addEventListener("scroll", () => taskScroll.set(key, box.scrollTop));
+  const d = h("details", { class: "tasks", open: openTasks.has(key) }, h("summary", { text: "Task list (" + r.tasks.total + ")" }), box);
+  d.addEventListener("toggle", () => {
+    if (d.open) openTasks.add(key); else openTasks.delete(key);
+  });
+  return d;
+}
+
+function runCard(st, r) {
   const card = h("div", { class: "card run" });
   card.append(h("div", { class: "row", style: "flex-wrap:nowrap;gap:8px" }, projLabel(r.project),
     h("span", { style: "flex:1" }), h("span", { class: "pill kind", text: txt(r.kind) }), stateBadge(r.state)));
   card.append(h("div", { class: "mono faint ellip", style: "margin-top:4px", title: txt(r.tag), text: txt(r.tag) }));
   const pending = String(r.state).toUpperCase() === "PENDING";
   const pg = r.progress, t = r.tasks;
+  const sim = !t && pg ? pg.sim : null;
+  const listed = ((t && t.list) || []).filter(k => k.state === "RUNNING");
+  const simTasks = listed.filter(k => k.sim);
   if (!pending) {
     let pct = null, caption = null, detail = null;
     const start = nn(r.elapsed_s) ? ref() - r.elapsed_s : null;
@@ -369,27 +485,35 @@ function runCard(r) {
     if (t) {
       pct = nn(t.overall_pct) ? t.overall_pct : (pg && nn(pg.pct) ? pg.pct : null);
       caption = "overall · " + t.running + " of " + t.total + " tasks running";
+      // nothing finished and no running task with an estimate: the sum says nothing
+      if (!t.done && simTasks.length && simTasks.every(k => !nn(k.pct))) { pct = null; caption = "no estimate yet · " + caption; }
+      const about = simTasks.length ? "about " : "";
       if (nn(t.least_pct) && nn(t.most_pct)) {
         const lo = Math.round(t.least_pct), hi = Math.round(t.most_pct);
         detail = h("div", { class: "hl", title: "Progress of each running task, from its log. The array is done only when its slowest task is." },
-          lo === hi ? "All running tasks at " + lo + " %" : ["Slowest task " + lo + " %", " · ", "fastest task " + hi + " %"],
+          lo === hi ? "All running tasks at " + about + lo + " %" : ["Slowest task " + about + lo + " %", " · ", "fastest task " + about + hi + " %"],
           h("small", { text: lo === hi ? "" : "  (the slowest sets when the array finishes)" }));
       }
       right = h("div", { class: "eta" }, "ETA " + (nn(t.eta_epoch) ? fmtWhen(t.eta_epoch) : DASH),
         h("small", { text: nn(t.eta_epoch) ? "in " + fmtDur(t.eta_epoch - ref()) : "not enough data yet" }));
     } else {
       pct = pg && nn(pg.pct) ? pg.pct : null;
-      caption = pg ? txt(pg.line) : "no progress info";
-      if (start !== null && nn(r.limit_s)) right = h("div", { class: "eta" }, "limit " + fmtWhen(start + r.limit_s), h("small", { text: "latest end (time limit)" }));
+      caption = sim ? (pct === null ? "no estimate yet · " : "") + simText(sim, pct !== null) : pg ? txt(pg.line) : "no progress info";
+      if (sim && nn(pg.eta_s)) right = h("div", { class: "eta" }, "ETA " + fmtWhen(ref() + pg.eta_s), h("small", { text: fmtDur(pg.eta_s) + " left" }));
+      else if (start !== null && nn(r.limit_s)) right = h("div", { class: "eta" }, "limit " + fmtWhen(start + r.limit_s), h("small", { text: "latest end (time limit)" }));
     }
     const has = pct !== null;
+    const slow = t ? listed.filter(k => overLimit(k.eta_s, k.elapsed_s, r.limit_s)).length : overLimit(sim && pg.eta_s, r.elapsed_s, r.limit_s) ? 1 : 0;
+    const none = sim || simTasks.length ? "no estimate yet" : "no percentage in the log";
     card.append(h("div", { class: "block" },
-      h("div", { class: "bigrow" }, h("div", { class: "pctfig" }, has ? pct.toFixed(1) : DASH, h("small", { text: has ? " %" : "" })), right),
-      h("div", { style: "margin-top:8px" }, has ? pctBar(pct, "var(--st-running)", fmtPct(pct)) : indetBar("no percentage in the log")),
-      h("div", { class: "line ellip", title: caption, text: caption }),
+      h("div", { class: "bigrow" }, h("div", { class: "pctfig" }, sim && has ? h("small", { text: "about " }) : null,
+        has ? pct.toFixed(sim ? 0 : 1) : DASH, h("small", { text: has ? " %" : "" })), right),
+      h("div", { style: "margin-top:8px" }, has ? pctBar(pct, slow && !t ? "var(--st-pending)" : "var(--st-running)", fmtPct(pct)) : indetBar(none)),
+      h("div", { class: sim ? "line" : "line ellip", title: caption, text: caption }),
+      slow ? h("div", { class: "line warnage", text: t ? slow + (slow === 1 ? " task" : " tasks") + " expected to hit the time limit" : "expected to hit the time limit" }) : null,
       detail,
       t && pg && pg.line ? h("div", { class: "line faint ellip", title: pg.line, text: pg.line }) : null,
-      !has ? h("div", { class: "line faint", text: "no percentage in the log" }) : null));
+      !has && !sim && !simTasks.length ? h("div", { class: "line faint", text: none }) : null));
   } else {
     card.append(h("div", { class: "block" }, h("div", { class: "pctfig" }, "Pending"),
       h("div", { class: "line", text: "reason: " + txt(r.reason) })));
@@ -438,6 +562,15 @@ function runCard(r) {
   } else if (!pending) {
     card.append(h("div", { class: "memrow" }, h("div", { class: "small muted", text: "Memory" }), h("div", { class: "muted", text: "n/a" })));
   }
+  const rec = ["batch", "array", "session"].includes(r.kind)
+    ? localRun(st, r.kind === "session" ? r.session_run : r.tag, r.project) : null;
+  if (rec) {
+    const queued = r.state === "RUNNING" || r.state === "PENDING";
+    card.append(h("div", { class: "actions" }, smallButton("Output", "", () => openOutput(rec, null), "Output of " + rec.tag),
+      queued && r.kind !== "session" ? cancelControl(canceling.has(runKey(r)), () => askCancel(r, rec, null), "Cancel run", "Cancel run " + rec.tag) : null));
+  }
+  const tasks = t ? taskList(r, rec) : null;
+  if (tasks) card.append(tasks);
   return card;
 }
 function renderRuns(st) {
@@ -446,7 +579,8 @@ function renderRuns(st) {
   const runs = st.overview.runs || [];
   if (!runs.length) { box.append(h("div", { class: "muted", text: "No jobs queued or running." })); return; }
   const order = { RUNNING: 0, PENDING: 1 };
-  for (const r of runs.slice().sort((a, b) => (order[a.state] ?? 2) - (order[b.state] ?? 2))) box.append(runCard(r));
+  for (const r of runs.slice().sort((a, b) => (order[a.state] ?? 2) - (order[b.state] ?? 2))) box.append(runCard(st, r));
+  for (const l of box.querySelectorAll(".tasklist")) l.scrollTop = taskScroll.get(l.runKey) || 0;
 }
 
 // ---- downloads ----
@@ -523,13 +657,13 @@ function renderDownloads(st) {
     h("label", { class: "small muted" }, h("input", { type: "checkbox", checked: excludeLarge, onchange: e => { excludeLarge = e.target.checked; } }), " exclude large files when fetching")));
   const heads = ["Project", "Tag", "Kind", "Status", "Target", "Submitted", "Finished", "Fetched", "Size", "On cluster", ""];
   const t = h("table", { class: "fixed" });
-  t.append(h("colgroup", null, ...["95px", "", "50px", "100px", "100px", "95px", "95px", "95px", "70px", "75px", "80px"].map(w => h("col", { style: w ? "width:" + w : null }))));
+  t.append(h("colgroup", null, ...["125px", "", "85px", "100px", "100px", "95px", "95px", "95px", "70px", "75px", "145px"].map(w => h("col", { style: w ? "width:" + w : null }))));
   t.append(h("thead", null, h("tr", null, ...heads.map((x, i) => h("th", { class: i === 8 ? "num" : "", text: x })))));
   const tb = h("tbody");
   for (const r of shown) {
     const f = byKey.get(r.project + "\u0000" + r.tag), ss = splitStatus(r.status);
     const can = r.fetched === false && !(f && f.active) && !busyTags.has(r.tag) && !["RUNNING", "PENDING", "SUBMITTED"].includes(String(ss.word).toUpperCase());
-    const btn = h("button", { type: "button", text: "Fetch" });
+    const btn = h("button", { type: "button", class: "sm", text: "Fetch" });
     btn.addEventListener("click", async () => {
       btn.disabled = true;
       try { await post("/api/fetch", { project: r.project, tag: r.tag, exclude_large: excludeLarge }); } catch (e) { showBanner("fetch failed: " + e.message, "err"); }
@@ -542,7 +676,8 @@ function renderDownloads(st) {
     tb.append(h("tr", null, h("td", null, projLabel(r.project)), h("td", { class: "mono cut", title: txt(r.tag), text: txt(r.tag) }), h("td", { class: "muted", text: txt(r.kind) }),
       h("td", null, stat), h("td", { class: "cut", title: txt(r.target), text: txt(r.target) }), h("td", { class: "muted nowrap" }, fmtShort(r.submitted)),
       h("td", { class: "muted nowrap" }, fmtShort(r.finished)), h("td", { class: "muted nowrap" }, fmtShort(r.fetched_at)),
-      h("td", { class: "num", text: fmtBytes(r.bytes) }), h("td", null, onc), h("td", null, can ? btn : null)));
+      h("td", { class: "num", text: fmtBytes(r.bytes) }), h("td", null, onc),
+      h("td", null, h("div", { class: "row", style: "flex-wrap:nowrap" }, smallButton("Output", "", () => openOutput(r, null), "Output of " + r.tag), can ? btn : null))));
   }
   t.append(tb);
   card.append(h("div", { class: "tablewrap" }, t));
@@ -858,10 +993,177 @@ function historyTable(jobs) {
     h("div", { class: "tablewrap" }, t));
 }
 
+// ---- terminal output ----
+const ANSI = /\x1b(\[[0-?]*[ -\/]*[@-~]|\][^\x07\x1b]*(\x07|\x1b\\)?|[@-_])/g;
+// what a terminal shows: \r returns to the start of the line and overwrites, \b deletes
+function termText(raw) {
+  return raw.replace(ANSI, "").split("\n").map(line => {
+    if (!/[\r\b]/.test(line)) return line;
+    const buf = [];
+    let cur = 0;
+    for (const c of line) {
+      if (c === "\r") cur = 0;
+      else if (c === "\b") { if (cur > 0) buf.splice(--cur, 1); }
+      else buf[cur++] = c;
+    }
+    return buf.join("");
+  }).join("\n");
+}
+let view = null;   // the open output popup
+function isLive(v) {
+  const runs = (lastState && lastState.overview && lastState.overview.runs) || [];
+  const r = runs.find(x => x.tag === v.tag || x.session_run === v.tag);
+  if (!r) return false;
+  if (v.prepare) return true;   // the build runs while the run is still pending
+  if (r.state !== "RUNNING") return false;
+  if (v.task === null || !r.tasks) return true;
+  const k = (r.tasks.list || []).find(x => String(x.task) === String(v.task));
+  return k ? k.state === "RUNNING" : !!r.tasks.list_truncated;
+}
+function outFoot() {
+  const v = view;
+  if (!v) return;
+  const parts = [];
+  if (v.error) parts.push(v.error);
+  if (!v.follow) parts.push("paused while scrolled up; scroll to the end to follow");
+  else if (v.source === "local") parts.push("finished run, fetched copy");
+  else if (isLive(v)) parts.push("following, every 5 s" + (v.at ? "; last " + new Date(v.at).toLocaleTimeString() : ""));
+  else if (v.loaded) parts.push("not running, not followed");
+  if (v.truncated) parts.push("start cut off");
+  $("outfoot").textContent = parts.join(" · ");
+}
+function outReset() {
+  const v = view;
+  v.gen++; v.loaded = false; v.follow = true; v.error = null; v.source = null; v.truncated = false; v.hasText = false;
+  $("outtext").textContent = "loading...";
+  $("outtitle").textContent = [v.project, v.tag, v.task !== null ? "task " + v.task : null].filter(x => x !== null).join(" · ");
+  outFoot();
+}
+async function pollOutput() {
+  const v = view;
+  if (!v) return;
+  clearTimeout(v.timer);
+  if (document.hidden) return;   // taken up again by visibilitychange
+  const live = isLive(v);
+  if (!v.busy && v.follow && (!v.loaded || live || v.wasLive)) {
+    const q = new URLSearchParams({ project: v.project, tag: v.tag });
+    if (v.task !== null) q.set("task", v.task);
+    if (v.prepare) q.set("prepare", "1");
+    const gen = v.gen;
+    let res;
+    v.busy = true;
+    try { res = await api("/api/log?" + q); } catch (e) { res = { ok: false, message: e.message }; }
+    v.busy = false;
+    if (view !== v) return;
+    if (gen !== v.gen) { pollOutput(); return; }
+    // another request for this log is still running: try again
+    v.loaded = res.message !== "log request already running";
+    v.wasLive = live;
+    const pre = $("outtext");
+    if (res.ok && (v.follow || !v.hasText)) {
+      const text = termText(res.text);
+      if (pre.textContent !== text) pre.textContent = text;
+      v.hasText = true; v.error = null; v.source = res.source; v.truncated = res.truncated; v.at = Date.now();
+      if (v.follow) pre.scrollTop = pre.scrollHeight;
+    } else if (!res.ok) {
+      v.error = res.message;
+      if (!v.hasText) pre.textContent = res.message;
+    }
+    outFoot();
+  }
+  clearTimeout(v.timer);
+  v.timer = setTimeout(pollOutput, 5000);
+}
+// rec: the local record of the run; task: a task number of an array, or null for the run
+function openOutput(rec, task) {
+  const array = rec.kind === "array";
+  const pick = array && task === null;
+  view = { project: rec.project, tag: rec.tag, task: pick ? 1 : task, prepare: false, gen: 0, busy: false, timer: 0, wasLive: false };
+  const v = view, tools = clear($("outtools"));
+  if (pick) {
+    const input = h("input", { type: "number", min: 1, value: 1, "aria-label": "task number" });
+    input.addEventListener("change", () => {
+      const n = Math.max(1, Math.floor(+input.value) || 1);
+      input.value = n;
+      v.task = n;
+      outReset(); pollOutput();
+    });
+    tools.append(h("label", { class: "small muted" }, "task ", input));
+  }
+  if (rec.prepare) {
+    const tabs = [false, true].map(prepare => h("button", { type: "button", class: "sm", "aria-pressed": String(!prepare), text: prepare ? "Build log" : "Run log" }));
+    tabs.forEach((b, i) => b.addEventListener("click", () => {
+      v.prepare = i === 1;
+      tabs.forEach((x, j) => x.setAttribute("aria-pressed", String(i === j)));
+      outReset(); pollOutput();
+    }));
+    tools.append(...tabs);
+  }
+  outReset();
+  $("output").showModal();
+  $("outtext").focus();
+  pollOutput();
+}
+$("outclose").addEventListener("click", () => $("output").close());
+$("output").addEventListener("close", () => {
+  if (view) clearTimeout(view.timer);
+  view = null;
+});
+$("outtext").addEventListener("scroll", () => {
+  const pre = $("outtext"), atEnd = pre.scrollHeight - pre.scrollTop - pre.clientHeight < 8;
+  if (!view || atEnd === view.follow) return;
+  view.follow = atEnd;
+  outFoot();
+  if (atEnd) pollOutput();
+});
+document.addEventListener("visibilitychange", () => {
+  if (!view) return;
+  if (document.hidden) clearTimeout(view.timer); else pollOutput();
+});
+
+// ---- cancel ----
+let confirming = null;
+function askCancel(r, rec, k) {
+  confirming = { body: { project: rec.project, tag: rec.tag, task: k ? k.task : null, confirm: rec.tag }, key: runKey(r, k ? k.task : null) };
+  $("conftitle").textContent = k ? "Cancel task " + k.task + "?" : "Cancel this run?";
+  const rows = [["Project", rec.project], ["Tag", rec.tag]];
+  if (k) rows.push(["Task", k.task + ": " + k.args]);
+  clear($("confbody")).append(...rows.flatMap(([a, b]) => [h("dt", { text: a }), h("dd", { class: "mono", text: b })]));
+  $("conftext").textContent = k ? "Stops this task; the other tasks keep running."
+    : r.tasks ? "Stops all " + r.tasks.total + " tasks and the finalize job." : "Stops the job.";
+  $("confmsg").textContent = "";
+  $("docancel").textContent = k ? "Cancel task" : "Cancel run";
+  $("docancel").disabled = false;
+  $("confirm").showModal();
+  $("keep").focus();
+}
+let noticeTimer = 0;
+function notice(msg) {
+  clearTimeout(noticeTimer);
+  clear($("notice")).append(h("div", { class: "banner warn", text: msg }));
+  noticeTimer = setTimeout(() => clear($("notice")), 10000);
+}
+$("keep").addEventListener("click", () => $("confirm").close());
+$("docancel").addEventListener("click", async () => {
+  const c = confirming;
+  $("docancel").disabled = true;
+  try {
+    const res = await post("/api/cancel", c.body);
+    if (!res.ok) throw new Error(res.message);
+    canceling.add(c.key);
+    $("confirm").close();
+    notice(res.message);
+  } catch (e) {
+    $("confmsg").textContent = "Cancel failed: " + e.message;
+  }
+  loadState();
+});
+
 // ---- orchestration ----
 function renderAll() {
   const st = lastState;
   for (const p of (st.projects || []).map(x => x.name).sort()) pvar(p);
+  pruneCanceling(st);
   renderHeader(st); renderKpis(st); renderRuns(st); renderDownloads(st); renderCluster(st); renderHistory();
 }
 $("login").addEventListener("submit", async ev => {

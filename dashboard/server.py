@@ -31,6 +31,10 @@ CALL_TIMEOUT_S = 60
 LOGIN_TIMEOUT_S = 90
 FETCH_ACTIVE_S = 30
 FOREIGN_ALIVE_S = 600     # a fetch on another host counts as running while its progress is this fresh
+LOG_LINES = 300
+LOG_LINES_MIN, LOG_LINES_MAX = 50, 2000
+LOG_MAX_BYTES = 256 * 1024
+DIGITS = "0123456789"
 TAG_RE = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_.-"
 PLACEHOLDER = b"<!DOCTYPE html><title>hpc dashboard</title><p>dashboard/index.html is missing.\n"
 
@@ -50,6 +54,34 @@ def parse_json_line(text):
             except ValueError:
                 return None
     return None
+
+
+def is_number(text):
+    return bool(text) and all(c in DIGITS for c in text)
+
+
+def capped(data):
+    """(text, cut) of the last LOG_MAX_BYTES of a log; a line cut at the start is dropped."""
+    if len(data) <= LOG_MAX_BYTES:
+        return data.decode("utf-8", "replace"), False
+    data = data[-LOG_MAX_BYTES:]
+    return data[data.find(b"\n") + 1:].decode("utf-8", "replace"), True
+
+
+def tail_file(path, lines):
+    """(text, cut) of the last lines of a file, None if it cannot be read."""
+    try:
+        with open(path, "rb") as fh:
+            fh.seek(0, os.SEEK_END)
+            fh.seek(max(0, fh.tell() - LOG_MAX_BYTES - 1))
+            data = fh.read()
+    except OSError:
+        return None
+    parts = data.split(b"\n")
+    end = 1 if parts[-1] == b"" else 0
+    if len(parts) - end > lines:
+        data = b"\n".join(parts[-lines - end:])
+    return capped(data)
 
 
 def parse_progress(path):
@@ -166,6 +198,8 @@ class Dashboard:
         self.refresh_now = threading.Event()
         self.login_lock = threading.Lock()
         self.fetch_procs = {}
+        self.log_calls = set()
+        self.demo_log = None
         self.size_cache = {}
         self.host = None
 
@@ -180,18 +214,21 @@ class Dashboard:
     def hpc_cmd(self, project, *args):
         return ["bash", os.path.join(self.connector, "hpc.sh"), "--project", project["root"], *args]
 
-    def run_hpc(self, args, timeout=CALL_TIMEOUT_S, env=None, project=None):
+    def run_hpc(self, args, timeout=CALL_TIMEOUT_S, env=None, project=None, raw=False):
+        """(exit code, output) of hpc.sh; raw keeps the bytes, with their carriage returns."""
         proc = subprocess.Popen(self.hpc_cmd(project or self.projects[0], *args),
                                 stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                                 stderr=subprocess.STDOUT, env=env or self.hpc_env(),
-                                start_new_session=True, universal_newlines=True)
+                                start_new_session=True)
+        code = None
         try:
             out, _ = proc.communicate(timeout=timeout)
         except subprocess.TimeoutExpired:
             self.kill(proc)
             out, _ = proc.communicate()
-            return 124, (out or "") + "\ntimeout"
-        return proc.returncode, out or ""
+            code, out = 124, (out or b"") + b"\ntimeout"
+        out = out or b""
+        return proc.returncode if code is None else code, out if raw else out.decode("utf-8", "replace")
 
     @staticmethod
     def kill(proc):
@@ -340,15 +377,26 @@ class Dashboard:
                 return p
         return None
 
+    @staticmethod
+    def valid_tag(tag):
+        return bool(tag) and not tag.startswith(".") and all(c in TAG_RE for c in tag)
+
+    def local_run(self, name, tag):
+        """(project, local run folder, None) of a request, or (None, None, (status, reply))."""
+        proj = self.find_project(name)
+        if proj is None or not self.valid_tag(tag):
+            return None, None, (400, {"ok": False, "message": "unknown project or invalid tag"})
+        local_dir = os.path.join(proj["root"], "hpc_results", tag)
+        if not os.path.isdir(local_dir):
+            return None, None, (404, {"ok": False, "message": "no such local run"})
+        return proj, local_dir, None
+
     def start_fetch(self, name, tag, exclude_large):
         if self.demo is not None:
             return 400, {"ok": False, "message": "demo mode"}
-        proj = self.find_project(name)
-        if proj is None or not tag or tag.startswith(".") or any(c not in TAG_RE for c in tag):
-            return 400, {"ok": False, "message": "unknown project or invalid tag"}
-        local_dir = os.path.join(proj["root"], "hpc_results", tag)
-        if not os.path.isdir(local_dir):
-            return 404, {"ok": False, "message": "no such local run"}
+        proj, local_dir, refused = self.local_run(name, tag)
+        if refused:
+            return refused
         key = (name, tag)
         with self.lock:
             old = self.fetch_procs.get(key)
@@ -366,6 +414,83 @@ class Dashboard:
             self.fetch_procs[key] = proc
         threading.Thread(target=proc.wait, daemon=True).start()
         return 200, {"ok": True, "message": "fetch started"}
+
+    # --- logs and cancel -------------------------------------------------------------------
+
+    @staticmethod
+    def local_log(local_dir, task, lines):
+        """End of a finished run's log from its fetched files, None if it is not there."""
+        def first_line(name):
+            try:
+                with open(os.path.join(local_dir, name), encoding="utf-8", errors="replace") as fh:
+                    return fh.readline().strip()
+            except OSError:
+                return None
+
+        if first_line("STATUS") is None:
+            return None
+        jobid = first_line("jobid")
+        if jobid is None:
+            name = "run.log"
+        elif not is_number(jobid):
+            return None
+        elif os.path.isfile(os.path.join(local_dir, "finalize_jobid")):
+            name = "slurm-%s_%s.out" % (jobid, task or "1")
+        else:
+            name = "slurm-%s.out" % jobid
+        return tail_file(os.path.join(local_dir, name), lines)
+
+    def run_log(self, name, tag, task, prepare, lines):
+        if task and not is_number(task):
+            return 400, {"ok": False, "message": "invalid task"}
+        lines = lines or str(LOG_LINES)
+        if not (is_number(lines) and LOG_LINES_MIN <= int(lines) <= LOG_LINES_MAX):
+            return 400, {"ok": False, "message": "lines must be %d to %d" % (LOG_LINES_MIN, LOG_LINES_MAX)}
+        if self.demo is not None:
+            res = tail_file(self.demo_log, int(lines)) if self.demo_log and self.valid_tag(tag) else None
+            if res is None:
+                return 404, {"ok": False, "message": "no demo log"}
+            return 200, {"ok": True, "text": res[0], "truncated": res[1], "source": "demo"}
+        proj, local_dir, refused = self.local_run(name, tag)
+        if refused:
+            return refused
+        res = None if prepare else self.local_log(local_dir, task, int(lines))
+        if res is not None:
+            return 200, {"ok": True, "text": res[0], "truncated": res[1], "source": "local"}
+        key = (name, tag, task)
+        with self.lock:
+            if key in self.log_calls:
+                return 409, {"ok": False, "message": "log request already running"}
+            self.log_calls.add(key)
+        try:
+            args = ["log", tag, "--lines", lines]
+            args += ["--task", task] if task else []
+            args += ["--prepare"] if prepare else []
+            rc, out = self.run_hpc(args, project=proj, raw=True)
+        finally:
+            with self.lock:
+                self.log_calls.discard(key)
+        if rc != 0:
+            return 200, {"ok": False, "message": last_line(out.decode("utf-8", "replace")) or "log failed (exit %d)" % rc}
+        text, cut = capped(out)
+        return 200, {"ok": True, "text": text, "truncated": cut, "source": "cluster"}
+
+    def cancel(self, name, tag, task, confirm):
+        if self.demo is not None:
+            return 400, {"ok": False, "message": "demo mode"}
+        proj, _local_dir, refused = self.local_run(name, tag)
+        if refused:
+            return refused
+        if task is not None:
+            # a number or a string of digits; bool is an int in Python
+            task = str(task) if type(task) in (int, str) else ""
+            if not is_number(task):
+                return 400, {"ok": False, "message": "invalid task"}
+        if confirm != tag:
+            return 400, {"ok": False, "message": "confirmation does not match the tag"}
+        rc, out = self.run_hpc(["cancel", tag] + (["--task", task] if task is not None else []), project=proj)
+        self.refresh_now.set()
+        return 200, {"ok": rc == 0, "message": last_line(out) or "cancel failed (exit %d)" % rc}
 
     # --- local runs ------------------------------------------------------------------------
 
@@ -411,6 +536,7 @@ class Dashboard:
                              "status": status, "target": sub.get("target"),
                              "adapter": sub.get("adapter"), "submitted": tag_epoch(tag),
                              "finished": finished, "fetched_at": fetched_at,
+                             "prepare": os.path.isfile(os.path.join(d, "prepare_jobid")),
                              "bytes": cached[1], "fetched": status is not None and (prog is None or prog["state"] == "done")})
         return runs, fetches
 
@@ -557,6 +683,11 @@ class Handler(BaseHTTPRequestHandler):
             except ValueError:
                 days = 0
             return self.reply(200, dash.history_jobs(days))
+        if url.path == "/api/log":
+            q = {k: v[0] for k, v in parse_qs(url.query).items()}
+            code, res = dash.run_log(q.get("project", ""), q.get("tag", ""), q.get("task", ""),
+                                     q.get("prepare", "") not in ("", "0"), q.get("lines", ""))
+            return self.reply(code, res)
         if url.path == "/fixture" and dash.demo is not None:
             return self.reply(200, dash.demo)
         return self.reply(404, b"not found\n", "text/plain")
@@ -585,6 +716,10 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/fetch":
             code, res = dash.start_fetch(str(body.get("project", "")), str(body.get("tag", "")),
                                          bool(body.get("exclude_large")))
+            return self.reply(code, res)
+        if path == "/api/cancel":
+            code, res = dash.cancel(str(body.get("project", "")), str(body.get("tag", "")),
+                                    body.get("task"), body.get("confirm"))
             return self.reply(code, res)
         if path == "/api/refresh":
             if dash.demo is None:
@@ -623,6 +758,8 @@ def main(argv=None):
         with open(args.demo, encoding="utf-8") as fh:
             demo = json.load(fh)
     dash = Dashboard(os.path.realpath(args.connector), projects, args.data_dir, demo)
+    if demo is not None and demo.get("log"):   # path relative to the demo file
+        dash.demo_log = os.path.join(os.path.dirname(os.path.abspath(args.demo)), demo["log"])
     srv = make_server(dash, args.port)
     port = srv.server_address[1]
     url = "http://127.0.0.1:%d/?token=%s" % (port, srv.token)

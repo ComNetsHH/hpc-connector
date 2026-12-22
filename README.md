@@ -111,7 +111,7 @@ hpc/hpc.sh submit <target> [--cpus 8] [--mem-per-cpu 4000] [--time 04:00:00] [--
                            [--adapter NAME] [--wait] [--dry-run] [-- args]
 hpc/hpc.sh wait   [tag|jobid]   # if you submitted without --wait
 hpc/hpc.sh status [tag|jobid]   # without argument: your queue, with the progress of every run
-hpc/hpc.sh log    [tag|jobid] [-f]    # --prepare: the log of the build the run waited for
+hpc/hpc.sh log    [tag|jobid] [-f]    # last 50 lines (--lines N); --prepare: the build the run waited for
 hpc/hpc.sh cancel [tag|jobid] [--task N]
 ```
 
@@ -405,7 +405,7 @@ hpc/hpc.sh dashboard [--port 8765] [--no-open] [more project roots...]
 
 A local web page on `127.0.0.1` with the state of every connected project: running runs (progress
 with ETA, start time, total CPUs in use, slowest versus fastest task of an array, log age, memory
-with a curve; build jobs of ns-3 and OMNeT++ projects and toolchains as `build` with their last log
+with a curve; the tasks of an array; output and cancel per run and task; build jobs of ns-3 and OMNeT++ projects and toolchains as `build` with their last log
 line, probes as `probe`), downloads (bytes, rate, start and ETA or finish time, compression, checksum and
 cleanup phase) with a fetch button, local runs (submitted, finished and fetched times), cluster
 quota, nodes (those running your jobs are ringed) and queue, and the history of finished jobs (from
@@ -442,10 +442,18 @@ Both screenshots show `dashboard/demo.json`, fictitious data.
 - **Times.** A run's start is derived from its elapsed time (for an array, the longest-running task).
   The ETA of an array comes from the tasks' progress and the mean time of finished ones. "Finished" of
   a local run is the mtime of its `STATUS` file, "Fetched" the end of its last completed fetch.
+- **Tasks.** An array card expands to its tasks (at most 300, running ones first), each with state,
+  arguments, progress, time left and its own output and cancel buttons.
+- **Output** shows the end of a run's or task's log in a terminal-style window and, for a run that had a
+  preparation job, its build log. A running one is read again every 5 s (one `hpc.sh log` call each) while
+  the window is open, visible and scrolled to the end. A finished run that was fetched is read from
+  `hpc_results/`.
+- **Cancel** (queued or running batch and array runs with a local record, and their tasks) asks for
+  confirmation and calls `hpc.sh cancel`; the page shows "cancel requested" until the job has left the queue.
 - **CPU efficiency** is `TotalCPU / (elapsed × CPUs)` from `mem.tsv`; the overall figure weights each
   job by its reserved core-hours.
 - `python3 dashboard/server.py --demo dashboard/demo.json --connector . --project .` shows fictitious
-  data without a cluster.
+  data without a cluster; the output window shows `dashboard/demo.log`, and cancel is refused.
 
 ## Use from scripts and agents
 
@@ -514,6 +522,11 @@ of a clone that has one (see AGENTS.md), not here.
 - **`status` progress**, verified against the live queue: a 100-task ns-3 array (`\r` progress
   lines, no pattern recorded) and MATLAB batch jobs (pattern, `\b` progress lines). Sessions only in
   `tests/run.sh`.
+- **Progress of simulated time** (OMNeT++ event lines), **task lists, output window, cancel from the
+  dashboard and `log --lines`**: `status`, the server's overview and its run, task and build logs ran against
+  the live queue with OMNeT++ arrays of up to 10 tasks and several hours. The progress rule was compared with two
+  logs of finished runs cut at earlier points. The page itself ran only with the demo data, and cancel from
+  the dashboard only in tests with a fake `hpc.sh` (`hpc.sh cancel --task` ran on the cluster).
 
 - **Dashboard, memory sampler, batched fetch, compression and verified cleanup**, verified through
   ns-3 and MATLAB projects, all jobs on OS9 nodes:
@@ -546,7 +559,7 @@ Update this section as each one is verified; record the run's tag in `FACTS.loca
 | `slurm/overview.py` | JSON of runs, memory, nodes, queue, quota and job history, run on the login node by `overview` |
 | `slurm/memsample.sh` | memory sampler of a job (`mem.tsv`), sourced by the job and session scripts |
 | `dashboard/server.py`, `askpass.sh`, `index.html` | the local dashboard: server, login helper, page |
-| `dashboard/demo.json` | fictitious data for `server.py --demo` |
+| `dashboard/demo.json`, `demo.log` | fictitious data for `server.py --demo` |
 | `docs/dashboard-*.png` | screenshots of the page with the demo data |
 | `adapters/<name>/adapter.sh` | client side of an adapter: targets, settings, preparation |
 | `adapters/<name>/job.sh` | node side of an adapter: prepare and run inside the job |

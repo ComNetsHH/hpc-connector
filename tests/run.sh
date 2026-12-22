@@ -347,7 +347,17 @@ printf 'a.cc:1: error: broken\na.cc:1: error: broken\nmake: failed\n' > "$fp/bui
 out=$(fstub log --prepare 20260101-000000_p 2>&1)
 [[ $out == *"make: failed"* && $(sed '1,/errors:/d' <<< "$out" | grep -c broken) == 1 ]] \
     && pass "log --prepare: end and distinct errors of the preparation job" || fail "log --prepare" "$out"
+out=$(fstub log --prepare 20260101-000000_p --lines 1 2>&1)
+[[ $(grep -c '^a.cc' <<< "$(sed '/errors:/,$d' <<< "$out")") == 0 && $out == *"make: failed"* ]] \
+    && pass "log --prepare --lines: shortens the end of the build log" || fail "log --prepare --lines" "$out"
 rm -rf "$F/hpc_results/20260101-000000_p"
+rj=$(fetchrun 20260101-000000_l 'echo x'); echo 5 > "$F/hpc_results/20260101-000000_l/jobid"; seq 1 80 > "$rj/slurm-5.out"
+out=$(fstub log 20260101-000000_l 2>/dev/null)
+check "log: last 50 lines by default" test "$out" == "$(seq 31 80)"
+out=$(fstub log 20260101-000000_l --lines 3 2>/dev/null)
+check "log --lines: that many lines" test "$out" == "$(seq 78 80)"
+fstub log 20260101-000000_l --lines 3x > /dev/null 2>&1 && fail "log --lines refused without a number" || pass "log --lines refused without a number"
+rm -rf "$F/hpc_results/20260101-000000_l"
 # cancel: the whole array with its finalize job, or one task; scancel only records its arguments.
 printf '#!/bin/bash\necho "$*" >> "%s/scancel.log"\n' "$FB" > "$FB/scancel"; chmod +x "$FB/scancel"
 fetchrun 20260101-000000_c 'echo x' > /dev/null; c=$F/hpc_results/20260101-000000_c; echo 55 > "$c/jobid"

@@ -11,6 +11,10 @@
 {
 "name": "ns-3",
 "root": "/home/user/ns-3"
+},
+{
+"name": "cacc-omnetpp",
+"root": "/home/user/cacc-omnetpp"
 }
 ],
 "overview": {
@@ -521,6 +525,265 @@
 5542981507
 ]
 ]
+}
+},
+{
+"jobid": "6835500",
+"kind": "array",
+"project": "cacc-omnetpp",
+"tag": "20261208-110000_segments_Segments11p",
+"dir": "/work/fict1234/cacc-omnetpp/jobs/20261208-110000_segments_Segments11p",
+"state": "RUNNING",
+"elapsed_s": 3600,
+"limit_s": 14400,
+"cpus": 1,
+"req_mem_mb": 4000,
+"node": "g176,g177",
+"reason": null,
+"progress": null,
+"mem": {
+"current_bytes": 4810363369,
+"task_current_max_bytes": 1503238553,
+"peak_bytes": 1653562408,
+"tasks_sampled": 4,
+"source": "cgroup",
+"series": [
+[
+1796730600,
+901943131
+],
+[
+1796730630,
+932007902
+],
+[
+1796730660,
+962072673
+],
+[
+1796730690,
+992137444
+],
+[
+1796730720,
+1022202216
+],
+[
+1796730750,
+1052266987
+],
+[
+1796730780,
+1082331758
+],
+[
+1796730810,
+1112396529
+],
+[
+1796730840,
+1142461300
+],
+[
+1796730870,
+1172526071
+],
+[
+1796730900,
+1202590842
+],
+[
+1796730930,
+1232655613
+],
+[
+1796730960,
+1262720384
+],
+[
+1796730990,
+1292785155
+],
+[
+1796731020,
+1322849926
+],
+[
+1796731050,
+1352914697
+],
+[
+1796731080,
+1382979468
+],
+[
+1796731110,
+1413044239
+],
+[
+1796731140,
+1443109010
+],
+[
+1796731170,
+1473173781
+]
+]
+},
+"tasks": {
+"total": 8,
+"done": 2,
+"failed": 1,
+"running": 4,
+"pending": 2,
+"mean_s": 1400,
+"eta_epoch": 1796745400,
+"least_pct": 21.0,
+"most_pct": 61.0,
+"overall_pct": 40.6,
+"list": [
+{
+"task": 3,
+"state": "RUNNING",
+"elapsed_s": 3600,
+"pct": 43.0,
+"eta_s": 4320,
+"sim": {
+"t": 612.4,
+"limit": 647.1,
+"rate": 0.012,
+"pct": 94
+},
+"args": "-c Segments11p -r 2 --*.traffic.level=medium",
+"line": "** Event #165600000   t=612.4   Elapsed: 3600s (60m 00s)  94% completed  (94% total)",
+"log_age_s": 8
+},
+{
+"task": 4,
+"state": "RUNNING",
+"elapsed_s": 900,
+"pct": null,
+"eta_s": null,
+"sim": {
+"t": 520.1,
+"limit": 646.3,
+"rate": null,
+"pct": 80
+},
+"args": "-c Segments11p -r 3 --*.traffic.level=medium",
+"line": "** Event #41400000   t=520.1   Elapsed: 900s (15m 00s)  80% completed  (80% total)",
+"log_age_s": 4
+},
+{
+"task": 5,
+"state": "RUNNING",
+"elapsed_s": 3600,
+"pct": 21.0,
+"eta_s": 13500,
+"sim": {
+"t": 561.8,
+"limit": 647.2,
+"rate": 0.0063,
+"pct": 86
+},
+"args": "-c Segments11p -r 4 --*.traffic.level=dense",
+"line": "** Event #165600000   t=561.8   Elapsed: 3600s (60m 00s)  86% completed  (86% total)",
+"log_age_s": 12
+},
+{
+"task": 6,
+"state": "RUNNING",
+"elapsed_s": 3550,
+"pct": 61.0,
+"eta_s": 2270,
+"sim": {
+"t": 628.3,
+"limit": 647.0,
+"rate": 0.0082,
+"pct": 97
+},
+"args": "-c Segments11p -r 5 --*.traffic.level=dense",
+"line": "** Event #163300000   t=628.3   Elapsed: 3550s (59m 10s)  97% completed  (97% total)",
+"log_age_s": 6
+},
+{
+"task": 1,
+"state": "COMPLETED",
+"elapsed_s": 2710,
+"pct": 100.0,
+"eta_s": null,
+"sim": null,
+"args": "-c Segments11p -r 0 --*.traffic.level=sparse",
+"line": null,
+"log_age_s": null
+},
+{
+"task": 2,
+"state": "FAILED",
+"elapsed_s": 95,
+"pct": null,
+"eta_s": null,
+"sim": null,
+"args": "-c Segments11p -r 1 --*.traffic.level=sparse",
+"line": null,
+"log_age_s": null
+},
+{
+"task": 7,
+"state": "PENDING",
+"elapsed_s": null,
+"pct": null,
+"eta_s": null,
+"sim": null,
+"args": "-c Segments11p -r 6 --*.traffic.level=dense",
+"line": null,
+"log_age_s": null
+},
+{
+"task": 8,
+"state": "PENDING",
+"elapsed_s": null,
+"pct": null,
+"eta_s": null,
+"sim": null,
+"args": "-c Segments11p -r 7 --*.traffic.level=dense",
+"line": null,
+"log_age_s": null
+}
+],
+"list_truncated": false
+}
+},
+{
+"jobid": "6835510",
+"kind": "batch",
+"project": "cacc-omnetpp",
+"tag": "20261208-100000_highway_HighwayVeins",
+"dir": "/work/fict1234/cacc-omnetpp/jobs/20261208-100000_highway_HighwayVeins",
+"state": "RUNNING",
+"elapsed_s": 6480,
+"limit_s": 7200,
+"cpus": 1,
+"req_mem_mb": 4000,
+"node": "g176",
+"reason": null,
+"progress": {
+"line": "** Event #297620000   t=641.2   Elapsed: 6470s (107m 50s)  96% completed  (96% total)",
+"pct": 85.0,
+"log_age_s": 10,
+"eta_s": 1140,
+"sim": {
+"t": 641.2,
+"limit": 667.3,
+"rate": 0.023,
+"pct": 96
+}
+},
+"mem": {
+"current_bytes": 943718400,
+"peak_bytes": 1048576000,
+"source": "cgroup",
+"series": []
 }
 },
 {
@@ -2749,6 +3012,90 @@
 "fetched": true,
 "finished": 1795928400,
 "fetched_at": 1795930260
+},
+{
+"project": "cacc-omnetpp",
+"tag": "20261208-110000_segments_Segments11p",
+"kind": "array",
+"status": null,
+"target": "simulations/segments/omnetpp.ini",
+"adapter": "omnetpp",
+"submitted": 1796727500,
+"bytes": null,
+"fetched": false,
+"finished": null,
+"fetched_at": null,
+"prepare": true
+},
+{
+"project": "cacc-omnetpp",
+"tag": "20261208-100000_highway_HighwayVeins",
+"kind": "batch",
+"status": null,
+"target": "simulations/highway/omnetpp.ini",
+"adapter": "omnetpp",
+"submitted": 1796724600,
+"bytes": null,
+"fetched": false,
+"finished": null,
+"fetched_at": null,
+"prepare": false
+},
+{
+"project": "cacc-sim",
+"tag": "20261208-091203_MatlabProbe",
+"kind": "batch",
+"status": null,
+"target": "MatlabProbe",
+"adapter": "matlab",
+"submitted": 1796727400,
+"bytes": null,
+"fetched": false,
+"finished": null,
+"fetched_at": null,
+"prepare": false
+},
+{
+"project": "cacc-sim",
+"tag": "20261208-101500_SweepA",
+"kind": "session-run",
+"status": null,
+"target": "SweepA",
+"adapter": "matlab",
+"submitted": 1796729200,
+"bytes": null,
+"fetched": false,
+"finished": null,
+"fetched_at": null,
+"prepare": false
+},
+{
+"project": "ns-3",
+"tag": "20261208-114500_wifi-coexistence",
+"kind": "batch",
+"status": null,
+"target": "wifi-coexistence",
+"adapter": "ns3",
+"submitted": 1796730600,
+"bytes": null,
+"fetched": false,
+"finished": null,
+"fetched_at": null,
+"prepare": true
+},
+{
+"project": "ns-3",
+"tag": "20261208-115500_sweep-short",
+"kind": "array",
+"status": null,
+"target": "sweep-short",
+"adapter": "ns3",
+"submitted": 1796730900,
+"bytes": null,
+"fetched": false,
+"finished": null,
+"fetched_at": null,
+"prepare": false
 }
 ]
 },
@@ -7136,5 +7483,6 @@
 "exit_code": "0:0"
 }
 ]
-}
+},
+"log": "demo.log"
 }

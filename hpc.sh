@@ -378,8 +378,9 @@ Any run
   clean  [--days N] [--dry-run]         Delete large files older than N days on the cluster
                                         (default $HPC_KEEP_LARGE_DAYS) and check the \$WORK quota
   overview [--history SINCE]  JSON of runs, nodes, queue and quota (SINCE: epoch, history of finished jobs)
-  log    [tag|jobid] [-f] [--task N]    Last 50 lines of the run log, -f to follow;
-                             --prepare: end and errors of the build the run waited for
+  log    [tag|jobid] [-f] [--task N] [--lines N]
+                           Last N lines of the run log (default 50), -f to follow;
+                             --prepare: end (default 40 lines) and errors of the build the run waited for
   list   [--hours N|--all]  Recent runs with live state and whether they were fetched
   probe  [--cpus N --mem-per-cpu MB --time HH:MM:SS]
                            Tiny job: queue wait for these resources and the adapter's tool versions
@@ -909,13 +910,13 @@ cmd_clean() {
     housekeeping full "$days" "$dry"
 }
 
-# show_prepare_log <tag>: end of the log of the preparation job (build, environment). The job writes it
+# show_prepare_log <tag> [lines]: end of the log of the preparation job (build, environment). The job writes it
 # into the folder it prepares, <root>/<kind>/<key>/build-<jobid>.out, which `fetch` does not copy.
 show_prepare_log() {
     [[ -f $LOCAL_ROOT/$1/prepare_jobid ]] || die "$1 had no preparation job"
-    remote_script "$(<"$LOCAL_ROOT/$1/remote_dir")" "$(<"$LOCAL_ROOT/$1/prepare_jobid")" <<'EOF'
+    remote_script "$(<"$LOCAL_ROOT/$1/remote_dir")" "$(<"$LOCAL_ROOT/$1/prepare_jobid")" "${2:-40}" <<'EOF'
 for f in "${1%/jobs/*}"/*/*/build-"$2".out; do
-    [[ -f $f ]] && { echo "[hpc] $f"; tail -n 40 "$f"; echo "[hpc] errors:"; grep -E 'error:|undefined reference' "$f" | awk '!seen[$0]++' | head -n 60; exit; }
+    [[ -f $f ]] && { echo "[hpc] $f"; tail -n "$3" "$f"; echo "[hpc] errors:"; grep -E 'error:|undefined reference' "$f" | awk '!seen[$0]++' | head -n 60; exit; }
 done
 echo "[hpc] no log of preparation job $2 found"
 EOF
@@ -1010,12 +1011,18 @@ cmd_overview() {
 }
 
 cmd_log() {
-    local tag='' follow='' task='' prepare=''
+    local tag='' follow='' task='' prepare='' lines=''
     while (($#)); do
-        case $1 in -f) follow=-f; shift ;; --prepare) prepare=1; shift ;; --task) task=$2; shift 2 ;; *) tag=$1; shift ;; esac
+        case $1 in
+            -f) follow=-f; shift ;;
+            --prepare) prepare=1; shift ;;
+            --task) task=$2; shift 2 ;;
+            --lines) [[ ${2:-} =~ ^[0-9]+$ ]] || die "--lines needs a number"; lines=$2; shift 2 ;;
+            *) tag=$1; shift ;;
+        esac
     done
     tag=$(resolve_tag "$tag")
-    if [[ -n $prepare ]]; then require_connection; show_prepare_log "$tag"; return; fi
+    if [[ -n $prepare ]]; then require_connection; show_prepare_log "$tag" "$lines"; return; fi
     local jobdir logfile=run.log jobid
     jobdir=$(<"$LOCAL_ROOT/$tag/remote_dir")
     if [[ -f $LOCAL_ROOT/$tag/jobid ]]; then
@@ -1024,7 +1031,7 @@ cmd_log() {
         else logfile=slurm-$jobid.out; fi
     fi
     require_connection
-    remote "tail -n 50 $follow $(q "$jobdir/$logfile")"
+    remote "tail -n ${lines:-50} $follow $(q "$jobdir/$logfile")"
 }
 
 cmd_cancel() {
