@@ -12,6 +12,8 @@
 # program overwrites in place (\r in C++, \b runs in MATLAB) count; HPC_PROGRESS_PATTERN of the run's
 # request.env (extended regex) picks the last matching segment instead. Its first "<number>%" is the
 # task's completed fraction. A job folder not made by hpc-connector is listed by state only.
+# A log with OMNeT++ event lines (t=, Elapsed:, "% completed") is read differently: that percentage is
+# simulated time, so the share of the run time and the time left come from the recent simulation rate.
 set -uo pipefail
 user=$1 only=${2:-}
 now=$(date +%s)
@@ -35,6 +37,59 @@ progress_line() {
     [[ -n $hit ]] || hit=$(tail -n 1 <<< "$seg")
     sed 's/[[:space:]]*$//' <<< "$hit" | cut -c1-200
 }
+# sim_of <log>: "<share of the run time|->|<seconds left|->|<text>" of a log with OMNeT++ event lines,
+# nothing for other logs.
+sim_of() {
+    [[ -f $1 ]] || return 0
+    local age=$((now - $(stat -c %Y "$1")))
+    ((age > 0)) || age=0
+    # as in overview.py, the line cut by the start of the tail is dropped
+    if (($(stat -c %s "$1") > 16384)); then tail -c 16384 "$1" | sed 1d; else cat "$1"; fi \
+        | tr '\r\b' '\n\n' | awk -v age="$age" '
+        function f(x) { return sprintf(x < 100 ? "%.3g" : "%.0f", x) }
+        {
+            if (!match($0, /(^|[ \t])t=[0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?/)) next
+            s = substr($0, RSTART, RLENGTH); sub(/.*t=/, "", s); t = s + 0
+            if (!match($0, /Elapsed: [0-9]+(\.[0-9]+)?([eE][-+]?[0-9]+)?s/)) next
+            e = substr($0, RSTART + 9, RLENGTH - 10) + 0
+            if (!match($0, /[0-9]+% completed/)) next
+            p = substr($0, RSTART, RLENGTH) + 0
+            if (n && (t < T[n] || e < E[n])) n = 0   # a further run in the same log
+            ++n; T[n] = t; E[n] = e; P[n] = p
+        }
+        END {
+            if (!n) exit
+            t = T[n]; e = E[n]; p = P[n]
+            # The percentage is truncated: each sample puts the simulated end into (100t/(p+1), 100t/p].
+            for (i = 1; i <= n; i++) if (P[i] > 0) {
+                a = 100 * T[i] / (P[i] + 1); b = 100 * T[i] / P[i]
+                if (!known || a > lo) lo = a
+                if (!known || b < hi) hi = b
+                known = 1
+            }
+            if (p >= 100) { limit = t; known = 1 } else if (known) limit = (lo + hi) / 2
+            # simulated seconds per wall second over the second half of the elapsed time, past the warm-up
+            for (i = 1; i < n && E[i] < e / 2; i++);
+            if (i < n && e > E[i] && t > T[i]) rate = (t - T[i]) / (e - E[i])
+            if (p >= 100) left = 0
+            else if (known && rate) { left = (limit - t) / rate - age; if (left < 0) left = 0 }
+            else {
+                printf "-|-|no estimate yet (simulated %s%s s)\n", f(t), known ? " of about " f(limit) : ""
+                exit
+            }
+            share = e + age + left > 0 ? 100 * (e + age) / (e + age + left) : 99
+            if (share > 99) share = 99
+            s = int(left)
+            printf "%.1f|%d|about %.0f %% of the run time, %d:%02d:%02d left (simulated %s of %s s%s)\n",
+                share, s, share, s / 3600, s % 3600 / 60, s % 60, f(t), f(limit), rate ? ", " f(rate) " s/s" : ""
+        }'
+}
+# status_line <log> <pattern>: what is shown for one log
+status_line() {
+    local sim
+    sim=$(sim_of "$1")
+    if [[ -n $sim ]]; then echo "${sim##*|}"; else progress_line "$1" "$2"; fi
+}
 log_age() { [[ -f $1 ]] && echo " (log $(hms $((now - $(stat -c %Y "$1")))) old)"; }
 pct_of() { grep -o -E '[0-9]+(\.[0-9]+)?%' <<< "$1" | head -n 1 | tr -d %; }
 pattern_of() { [[ -f $1/request.env ]] && (source "$1/request.env" 2>/dev/null; echo "${HPC_PROGRESS_PATTERN:-}"); }
@@ -54,14 +109,25 @@ array_report() {
     done
     ((nfin > 0)) && mean=$((sum / nfin))
     # Running tasks: elapsed, fraction from the progress line, projected remaining time.
-    local task state el line pct rem remsum=0 nrem=0 maxrem=0 projsum=0 nproj=0 lo='' hi='' lo_line='' hi_line=''
+    local task state el log sim line pct rem remsum=0 nrem=0 maxrem=0 projsum=0 nproj=0 lo='' hi='' lo_line='' hi_line=''
+    local none_task='' none_line=''
     while IFS='|' read -r _ task state el _ _; do
         case $state in PENDING) ((++pend)); continue ;; RUNNING) ((++run)) ;; *) continue ;; esac
         el=$(secs "$el")
-        line=$(progress_line "$dir/slurm-${aid}_$task.out" "$pat")
-        pct=$(pct_of "$line"); rem=''
-        if [[ -n $pct ]] && awk -v p="$pct" 'BEGIN { exit !(p >= 1) }'; then
-            rem=$(awk -v e="$el" -v p="$pct" 'BEGIN { printf "%d", e * (100 - p) / p }')
+        log=$dir/slurm-${aid}_$task.out
+        sim=$(sim_of "$log"); rem=''
+        if [[ -n $sim ]]; then
+            IFS='|' read -r pct rem line <<< "$sim"
+            [[ $rem == - ]] && rem=''
+            [[ $pct == - ]] && { pct=''; [[ -n $none_task ]] || { none_task=$task; none_line=$line; }; }
+        else
+            line=$(progress_line "$log" "$pat")
+            pct=$(pct_of "$line")
+            if [[ -n $pct ]] && awk -v p="$pct" 'BEGIN { exit !(p >= 1) }'; then
+                rem=$(awk -v e="$el" -v p="$pct" 'BEGIN { printf "%d", e * (100 - p) / p }')
+            fi
+        fi
+        if [[ -n $rem ]]; then
             ((projsum += el + rem, ++nproj))
         elif ((mean > 0)); then
             rem=$((mean > el ? mean - el : 0))
@@ -78,6 +144,8 @@ array_report() {
     if [[ -n $lo ]]; then
         echo "  least advanced: task ${lo#* }: $lo_line"
         [[ $hi != "$lo" ]] && echo "  most advanced:  task ${hi#* }: $hi_line"
+    elif [[ -n $none_task ]]; then
+        echo "  least advanced: task $none_task: $none_line"
     elif ((run > 0)); then
         echo "  no progress line in the logs of the running tasks"
     fi
@@ -102,7 +170,7 @@ session_report() {
     for req in "$dir"/running/*.req; do
         [[ -f $req ]] || { echo "  idle (no run executing)"; continue; }
         jd=$(sed -n 's/^jobdir=//p' "$req")
-        echo "  run $(basename "$jd"): $(progress_line "$jd/run.log" "$(pattern_of "$jd")")$(log_age "$jd/run.log")"
+        echo "  run $(basename "$jd"): $(status_line "$jd/run.log" "$(pattern_of "$jd")")$(log_age "$jd/run.log")"
     done
 }
 
@@ -129,7 +197,7 @@ while IFS='|' read -r aid task state el lim dir; do
         echo "$(label "$dir")  array done, finalize job $aid $state"
     elif [[ -f $dir/request.env ]]; then
         echo "$(label "$dir")  job $aid, $state $el of $lim"
-        [[ $state == RUNNING ]] && echo "  $(progress_line "$dir/slurm-$aid.out" "$(pattern_of "$dir")")$(log_age "$dir/slurm-$aid.out")"
+        [[ $state == RUNNING ]] && echo "  $(status_line "$dir/slurm-$aid.out" "$(pattern_of "$dir")")$(log_age "$dir/slurm-$aid.out")"
     else
         echo "$dir  job $aid, $state (not an hpc-connector run)"
     fi

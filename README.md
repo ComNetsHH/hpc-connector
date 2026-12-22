@@ -141,6 +141,18 @@ the mean task time, spread over the tasks running now, and never before the slow
 ends. For a warm session: the progress line of the run it executes. `status <tag>` shows that run
 only. Runs of every project in your queue are shown, each with its own pattern.
 
+**Simulated time.** OMNeT++ event lines (`t=...  Elapsed: ...s  85% completed`) are recognized in any
+log, without a setting. Their percentage is simulated time, which says little about the run time when
+parts of the simulation run at different speeds (a warm-up of road traffic passes in seconds). `status`
+and the dashboard instead estimate the share of the run time: the simulated end follows from the
+truncated percentages of the samples in the last 16 kB of the log, the rate from those samples in the
+second half of the elapsed time, and the time left is (end - t) / rate, less the age of the log. They
+show `about 43 % of the run time, 1:12:00 left (simulated 612 of 647 s, 0.012 s/s)`, or `no estimate
+yet` while there are not two such samples, typically during and shortly after the warm-up. The estimate
+assumes that the recent rate holds; it is too optimistic for a simulation that slows down, and rough
+right after a change of speed. The dashboard's overall bar of such an array weights the tasks by their
+run time.
+
 ## Arrays
 
 ```bash

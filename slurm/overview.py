@@ -15,6 +15,12 @@ import time
 NOW = int(time.time())
 SEGMENT = re.compile(r'[\n\r\b]')
 PCT = re.compile(r'[0-9]+(?:\.[0-9]+)?%')
+# OMNeT++ event line: '** Event #9  t=607.8  Elapsed: 40.0s (0m 40s)  91% completed'
+NUM = r'[0-9]+(?:\.[0-9]+)?(?:[eE][-+]?[0-9]+)?'
+SIM_T = re.compile(r'(?:^|[ \t])t=(%s)' % NUM)
+SIM_ELAPSED = re.compile(r'Elapsed: (%s)s' % NUM)
+SIM_PCT = re.compile(r'([0-9]+)% completed')
+MAX_TASKS = 300
 
 
 def run(cmd):
@@ -96,8 +102,47 @@ def tail_bytes(path, n):
         return None
 
 
+def sim_of(segments, age):
+    """(share of the run time in percent, seconds left, sim dict) of a log with OMNeT++ event lines,
+    None for other logs. Their percentage is simulated time, which says little about the run time when
+    parts of the simulation run at different speeds: the time left follows from the recent rate."""
+    samples = []
+    for s in segments:
+        m = (SIM_T.search(s), SIM_ELAPSED.search(s), SIM_PCT.search(s))
+        if not all(m):
+            continue
+        t, el, p = float(m[0].group(1)), float(m[1].group(1)), int(m[2].group(1))
+        if samples and (t < samples[-1][0] or el < samples[-1][1]):
+            samples = []   # a further run in the same log
+        samples.append((t, el, p))
+    if not samples:
+        return None
+    t, elapsed, p = samples[-1]
+    # The percentage is truncated: each sample puts the simulated end into (100t/(p+1), 100t/p].
+    limit = t if p >= 100 else None
+    bounds = [(100 * x[0] / (x[2] + 1), 100 * x[0] / x[2]) for x in samples if x[2] > 0]
+    if limit is None and bounds:
+        limit = (max(b[0] for b in bounds) + min(b[1] for b in bounds)) / 2
+    # simulated seconds per wall second over the second half of the elapsed time, past the warm-up
+    recent = [x for x in samples if x[1] >= elapsed / 2]
+    rate = None
+    if len(recent) >= 2 and elapsed > recent[0][1] and t > recent[0][0]:
+        rate = (t - recent[0][0]) / (elapsed - recent[0][1])
+    left = share = None
+    if p >= 100:
+        left = 0.0
+    elif limit is not None and rate is not None:
+        left = max((limit - t) / rate - age, 0.0)
+    if left is not None:
+        total = elapsed + age + left
+        share = min(100 * (elapsed + age) / total, 99.0) if total > 0 else 99.0
+    return share, left, {'t': t, 'limit': limit, 'rate': rate, 'pct': p}
+
+
 def progress_of(log, pattern):
-    """{'line', 'pct', 'log_age_s'} of a log, None without the log. Same rules as progress.sh."""
+    """{'line', 'pct', 'log_age_s', 'eta_s', 'sim'} of a log, None without the log. Same rules as
+    progress.sh. With OMNeT++ event lines, pct and eta_s are estimates of the run time (None while
+    there is none) and sim holds the simulated time; else eta_s and sim are None."""
     text = tail_bytes(log, 16384)
     if text is None:
         return None
@@ -119,7 +164,14 @@ def progress_of(log, pattern):
         age = max(0, NOW - int(os.stat(log).st_mtime))
     except OSError:
         age = None
-    return {'line': line, 'pct': float(m.group(0)[:-1]) if m else None, 'log_age_s': age}
+    res = {'line': line, 'pct': float(m.group(0)[:-1]) if m else None, 'log_age_s': age,
+           'eta_s': None, 'sim': None}
+    sim = sim_of(seg, age or 0)
+    if sim:
+        share, left, res['sim'] = sim
+        res['pct'] = None if share is None else round(share, 1)
+        res['eta_s'] = None if left is None else int(left)
+    return res
 
 
 def read_mem(path):
@@ -226,32 +278,40 @@ def build_of(d, aid):
 def array_info(d, aid, rows, pattern):
     """Task counts, mean time, ETA and spread of a run folder with tasks.txt; rows = squeue rows
     (array id, task, state, elapsed, ...) of its tasks. Returns (tasks dict, mem dict)."""
-    total = 0
+    args = []
     try:
         with open(os.path.join(d, 'tasks.txt'), encoding='utf-8', errors='replace') as fh:
-            total = sum(1 for l in fh if l.strip())
+            args = [l.strip() for l in fh if l.strip()]
     except OSError:
         pass
+    total = len(args)
     done = failed = 0
     dur = []
+    ended = {}   # task: (state, seconds it took or None)
     for rc in glob.glob(os.path.join(d, 'out', 'task-*', 'rc')):
         done += 1
+        state = 'COMPLETED'
         try:
             with open(rc) as fh:
                 if fh.read().strip() != '0':
                     failed += 1
+                    state = 'FAILED'
         except OSError:
             pass
         se = started_ended(os.path.join(os.path.dirname(rc), 'job.json'))
         if se:
             dur.append(se[1] - se[0])
+        ended[os.path.basename(os.path.dirname(rc))[len('task-'):]] = (state, int(se[1] - se[0]) if se else None)
+    live = {}   # task: the fields of a queued task that the list shows
     mean = int(sum(dur) / len(dur)) if dur else 0
     run_n = pend = 0
+    elsum = nsim = 0
     remsum = nrem = maxrem = projsum = nproj = 0
     lo = hi = None
     mems = []
     for r in rows:
         task, state = r[1], r[2]
+        live[task] = {'state': 'PENDING' if state == 'PENDING' else 'RUNNING', 'elapsed_s': secs(r[3])}
         if state == 'PENDING':
             pend += 1
             continue
@@ -259,11 +319,18 @@ def array_info(d, aid, rows, pattern):
             continue
         run_n += 1
         el = secs(r[3]) or 0
+        elsum += el
         pr = progress_of(os.path.join(d, 'slurm-%s_%s.out' % (aid, task)), pattern)
         pct = pr['pct'] if pr else None
         rem = None
-        if pct is not None and pct >= 1:
+        if pr and pr['sim']:
+            rem = pr['eta_s']
+            nsim += 1
+        elif pct is not None and pct >= 1:
             rem = int(el * (100 - pct) / pct)
+        if pr:
+            live[task].update(pct=pct, eta_s=rem, sim=pr['sim'], line=pr['line'], log_age_s=pr['log_age_s'])
+        if rem is not None:
             projsum += el + rem
             nproj += 1
         elif mean > 0:
@@ -289,7 +356,26 @@ def array_info(d, aid, rows, pattern):
              'mean_s': mean if dur else None, 'eta_epoch': NOW + eta if eta is not None else None,
              'least_pct': lo, 'most_pct': hi,
              # whole array: finished tasks count 100 %, running ones their percentage, the rest 0
+             # (with simulated time, see below)
              'overall_pct': round((done * 100.0 + sum(x[0] for x in mems if x[0] >= 0)) / total, 1) if total else None}
+    # With run-time estimates the tasks are weighted by their time: one long task may be most of the work.
+    if nsim and eta is not None:
+        spent, left = sum(dur) + elsum, remsum + pend * per
+        if spent + left > 0:
+            tasks['overall_pct'] = round(min(100.0 * spent / (spent + left), 99.0), 1)
+    listed = []
+    for n in range(1, total + 1):
+        item = {'task': n, 'state': 'UNKNOWN', 'args': args[n - 1][:200], 'elapsed_s': None, 'pct': None,
+                'eta_s': None, 'sim': None, 'line': None, 'log_age_s': None}
+        if str(n) in live:
+            item.update(live[str(n)])
+        elif str(n) in ended:
+            item['state'], item['elapsed_s'] = ended[str(n)]
+            item['pct'] = 100.0 if item['state'] == 'COMPLETED' else None
+        listed.append(item)
+    listed.sort(key=lambda x: (x['state'] != 'RUNNING', x['task']))
+    tasks['list'] = listed[:MAX_TASKS]
+    tasks['list_truncated'] = len(listed) > MAX_TASKS
     have = [x for x in mems if x[2]]
     if have:
         best = max(have, key=lambda x: x[0])[2]

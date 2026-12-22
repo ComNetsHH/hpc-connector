@@ -551,6 +551,105 @@ check "overview: history with max_rss from the .batch step" ovtest 'len(d["jobs"
 check "overview: history keeps unknown fields null" ovtest 'd["jobs"][1]["jobid"]=="51_2" and d["jobs"][1]["end"] is None and d["jobs"][1]["max_rss_bytes"] is None and d["jobs"][1]["project"] is None'
 check "overview.py compiles" python3 -c 'import sys; compile(open(sys.argv[1]).read(), sys.argv[1], "exec")' "$CONN/slurm/overview.py"
 check "hpc.sh syntax" bash -n "$CONN/hpc.sh"
+# --- progress of logs with simulated time (OMNeT++), overview.py and progress.sh ----------
+SP=$T/sim/proj; SB=$SP/jobs/20260101-000020_est; SN=$SP/jobs/20260101-000021_noest
+SE=$SP/jobs/20260101-000022_end; SR=$SP/jobs/20260101-000023_two; SA=$SP/jobs/20260101-000024_arr
+SL=$SP/jobs/20260101-000025_long; SM=$SP/jobs/20260101-000026_many; SBIN=$T/simbin
+mkdir -p "$SB" "$SN" "$SE" "$SR" "$SA/out/task-1" "$SA/out/task-5" "$SM" "$SBIN"
+for d in "$SB" "$SN" "$SE" "$SR" "$SA" "$SL" "$SM"; do mkdir -p "$d"; printf 'HPC_PROGRESS_PATTERN=\n' > "$d/request.env"; done
+event() {   # event <t> <elapsed s> <percent>: the lines OMNeT++ prints with each status
+    printf '** Event #9   t=%s   Elapsed: %ss (0m 00s)  %s%% completed  (%s%% total)\n     Speed:     ev/sec=1   simsec/sec=1\n' "$1" "$2" "$3" "$3"
+}
+# warm-up: 520 of 647 simulated seconds in 1700 s, then 0.01 s/s
+simlog() {
+    local i t
+    event 0 1.7e-05 0; event 520 1700 80
+    for ((i = 1; i <= ${1:-8}; i++)); do t=$((520 + 10 * i)); event "$t" $((1700 + 1000 * i)) $((100 * t / 647)); done
+    echo "Warning: noise"
+}
+simlog > "$SB/slurm-60.out"
+{ event 0 1.7e-05 0; event 520.05 17 80; } > "$SN/slurm-61.out"
+{ simlog; event 647 14400 100; } > "$SE/slurm-62.out"
+{ simlog; event 0 1.5e-05 0; event 100 10 15; event 200 20 30; } > "$SR/slurm-63.out"
+printf 'x\ny z\n%0250d\nw\nv\nu\n' 0 > "$SA/tasks.txt"
+echo 0 > "$SA/out/task-1/rc"; echo 1 > "$SA/out/task-5/rc"
+printf '{\n  "started": "2026-01-01T00:00:00+00:00",\n  "ended": "2026-01-01T01:00:00+00:00",\n}\n' > "$SA/out/task-1/job.json"
+event 1 1 1 > "$SA/slurm-64_1.out"
+simlog > "$SA/slurm-64_2.out"
+cp "$SN/slurm-61.out" "$SA/slurm-64_3.out"
+{ for ((i = 0; i < 150; i++)); do event $((100 + i)) $((10 * i + 10)) $(((100 + i) / 10)); done; } > "$SL/slurm-65.out"
+seq 1 305 > "$SM/tasks.txt"
+for f in "$SB"/*.out "$SN"/*.out "$SE"/*.out "$SR"/*.out "$SA"/*.out "$SL"/*.out; do touch -d '+1 hour' "$f"; done   # log age 0
+cat > "$SBIN/squeue" <<EOF
+#!/bin/bash
+[[ "\$*" == *tres-alloc* ]] && exit 0
+rows() {
+echo '60|N/A|RUNNING|2:41:40|8:00:00|$SB'
+echo '61|N/A|RUNNING|0:17|8:00:00|$SN'
+echo '62|N/A|RUNNING|4:00:00|8:00:00|$SE'
+echo '63|N/A|RUNNING|0:20|8:00:00|$SR'
+echo '64|2|RUNNING|2:41:40|8:00:00|$SA'
+echo '64|3|RUNNING|0:17|8:00:00|$SA'
+echo '64|4|PENDING|0:00|8:00:00|$SA'
+echo '65|N/A|RUNNING|0:25:00|8:00:00|$SL'
+echo '66|N/A|PENDING|0:00|8:00:00|$SM'
+}
+if [[ "\$*" == *%C* ]]; then rows | sed 's/$/|1|1000M|g100|None/'; else rows; fi
+EOF
+chmod +x "$SBIN/squeue"
+ov=$(PATH=$SBIN:$PATH python3 "$CONN/slurm/overview.py" u)
+out=$(PATH=$SBIN:$PATH bash "$CONN/slurm/progress.sh" u)
+check "sim overview: simulated end, rate and time left from the recent samples" ovtest \
+    'abs(run("60")["progress"]["sim"]["limit"]-647)<1 and run("60")["progress"]["sim"]["rate"]==0.01 and run("60")["progress"]["sim"]["pct"]==92 and abs(run("60")["progress"]["eta_s"]-4700)<100'
+check "sim overview: share of the run time, not the simulated percentage" ovtest \
+    'abs(run("60")["progress"]["pct"]-100.0*9700/(9700+run("60")["progress"]["eta_s"]))<0.1'
+check "sim overview: no estimate from the warm-up alone" ovtest \
+    'run("61")["progress"]["pct"] is None and run("61")["progress"]["eta_s"] is None and run("61")["progress"]["sim"]["rate"] is None and abs(run("61")["progress"]["sim"]["limit"]-646)<0.5'
+check "sim overview: at 100 % nothing left, capped at 99 while running" ovtest \
+    'run("62")["progress"]["eta_s"]==0 and run("62")["progress"]["pct"]==99 and run("62")["progress"]["sim"]["limit"]==647'
+check "sim overview: a further run in the log starts over" ovtest \
+    'abs(run("63")["progress"]["sim"]["limit"]-656)<1 and run("63")["progress"]["sim"]["rate"]==10'
+check "sim overview: other logs have null sim and eta_s" bash -c "python3 -c 'import json,sys
+d=json.loads(sys.argv[1].strip().splitlines()[-1]); p=d[\"runs\"][0][\"progress\"]
+sys.exit(0 if p[\"sim\"] is None and p[\"eta_s\"] is None and p[\"pct\"]==45.2 else 1)' \"\$1\"" _ "$(ovrun)"
+# the text progress.sh prints, rebuilt from the overview's numbers: both scripts agree
+agree() {
+    python3 -c 'import json,sys
+d=json.loads(sys.argv[1].strip().splitlines()[-1])
+p=next(r for r in d["runs"] if r["jobid"]==sys.argv[2])["progress"]
+s=p["sim"]; f=lambda x: "%.3g"%x if x<100 else "%.0f"%x
+if p["eta_s"] is None:
+    want="no estimate yet (simulated %s%s s)"%(f(s["t"]), " of about "+f(s["limit"]) if s["limit"] else "")
+else:
+    e=p["eta_s"]
+    want="%d:%02d:%02d left (simulated %s of %s s%s)"%(e//3600, e%3600//60, e%60, f(s["t"]), f(s["limit"]), ", %s s/s"%f(s["rate"]) if s["rate"] else "")
+    share=float(sys.argv[3].split("about ")[1].split(" %")[0])
+    sys.exit(0 if want in sys.argv[3] and abs(share-p["pct"])<=0.51 else 1)
+sys.exit(0 if want in sys.argv[3] else 1)' "$ov" "$1" "$(grep -A1 "job $1," <<< "$out" | tail -n 1)"
+}
+for j in 60 61 62 63 65; do check "sim progress: progress.sh agrees with overview.py (job $j)" agree "$j"; done
+check "sim progress: estimate line" grep -q "about 68 % of the run time, 1:17:.. left (simulated 600 of 647 s, 0.01 s/s)" <<< "$out"
+check "sim progress: no estimate line" grep -q "no estimate yet (simulated 520 of about 646 s)" <<< "$out"
+check "sim progress: least advanced task by the share of the run time" grep -q "least advanced: task 2: about 68 %" <<< "$out"
+check "sim progress: rough finish from the same time left" grep -qE "rough finish: .*\(in 1:3[0-9]:[0-9]{2};" <<< "$out"
+check "sim overview: array tasks, running ones first" ovtest \
+    '[(t["task"], t["state"]) for t in run("64")["tasks"]["list"]]==[(2,"RUNNING"),(3,"RUNNING"),(1,"COMPLETED"),(4,"PENDING"),(5,"FAILED"),(6,"UNKNOWN")] and run("64")["tasks"]["list_truncated"] is False'
+check "sim overview: task arguments, progress and elapsed time" ovtest \
+    '[t["args"] for t in run("64")["tasks"]["list"]][:2]==["y z","0"*200] and run("64")["tasks"]["list"][0]["eta_s"]==run("60")["progress"]["eta_s"] and run("64")["tasks"]["list"][0]["elapsed_s"]==9700 and run("64")["tasks"]["list"][1]["pct"] is None and run("64")["tasks"]["list"][2]["elapsed_s"]==3600'
+check "sim overview: logs of finished tasks are not read" ovtest \
+    'run("64")["tasks"]["list"][2]["line"] is None and run("64")["tasks"]["list"][2]["sim"] is None'
+check "sim overview: the array's least and most advanced use the share" ovtest \
+    'run("64")["tasks"]["least_pct"]==run("64")["tasks"]["most_pct"]==run("60")["progress"]["pct"]'
+check "sim overview: the array's overall progress weights the tasks by run time" ovtest \
+    '51 < run("64")["tasks"]["overall_pct"] < 55'
+check "sim overview: at most 300 tasks listed" ovtest \
+    'len(run("66")["tasks"]["list"])==300 and run("66")["tasks"]["list_truncated"] is True and run("66")["tasks"]["total"]==305'
+touch -d '10 minutes ago' "$SB/slurm-60.out"
+ov=$(PATH=$SBIN:$PATH python3 "$CONN/slurm/overview.py" u)
+out=$(PATH=$SBIN:$PATH bash "$CONN/slurm/progress.sh" u "$SB")
+check "sim overview: the log's age counts as run time" ovtest 'abs(run("60")["progress"]["eta_s"]-4100)<100'
+check "sim progress: agrees with overview.py on an old log" bash -c "grep -qE 'about 7[0-9] % of the run time, 1:0[789]:[0-9]{2} left' <<< \"\$1\"" _ "$out"
+
 # --- 6. dashboard server ----------------------------------------------------------------
 while read -r name res; do
     [[ $res == ok ]] && pass "dashboard: $name" || fail "dashboard: $name"
