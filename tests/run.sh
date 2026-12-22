@@ -348,6 +348,17 @@ out=$(fstub log --prepare 20260101-000000_p 2>&1)
 [[ $out == *"make: failed"* && $(sed '1,/errors:/d' <<< "$out" | grep -c broken) == 1 ]] \
     && pass "log --prepare: end and distinct errors of the preparation job" || fail "log --prepare" "$out"
 rm -rf "$F/hpc_results/20260101-000000_p"
+# cancel: the whole array with its finalize job, or one task; scancel only records its arguments.
+printf '#!/bin/bash\necho "$*" >> "%s/scancel.log"\n' "$FB" > "$FB/scancel"; chmod +x "$FB/scancel"
+fetchrun 20260101-000000_c 'echo x' > /dev/null; c=$F/hpc_results/20260101-000000_c; echo 55 > "$c/jobid"
+fstub cancel 20260101-000000_c --task 3 > /dev/null 2>&1 && fail "cancel --task refused for a run that is no array" || pass "cancel --task refused for a run that is no array"
+echo 56 > "$c/finalize_jobid"
+fstub cancel 20260101-000000_c --task 3x > /dev/null 2>&1 && fail "cancel --task refused without a number" || pass "cancel --task refused without a number"
+check "cancel: nothing sent for a refused call" test ! -e "$FB/scancel.log"
+fstub cancel 20260101-000000_c --task 3 > /dev/null 2>&1; fstub cancel 20260101-000000_c > /dev/null 2>&1
+check "cancel --task cancels one task, cancel the array and its finalize job" \
+    bash -c "[[ \$(cat '$FB/scancel.log') == \$'55_3\n55 56' ]]"
+rm -rf "$c"
 rj=$(fetchrun 20260101-000001_z 'yes compressible | head -c 3000000')
 out=$(fstub fetch 20260101-000001_z 2>&1)
 p=$F/hpc_results/20260101-000001_z/.fetch_progress

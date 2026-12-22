@@ -112,7 +112,7 @@ hpc/hpc.sh submit <target> [--cpus 8] [--mem-per-cpu 4000] [--time 04:00:00] [--
 hpc/hpc.sh wait   [tag|jobid]   # if you submitted without --wait
 hpc/hpc.sh status [tag|jobid]   # without argument: your queue, with the progress of every run
 hpc/hpc.sh log    [tag|jobid] [-f]    # --prepare: the log of the build the run waited for
-hpc/hpc.sh cancel [tag|jobid]
+hpc/hpc.sh cancel [tag|jobid] [--task N]
 ```
 
 What a target is depends on the adapter (see [Adapters](#adapters)); by default the adapter follows

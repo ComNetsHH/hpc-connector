@@ -361,7 +361,7 @@ Batch jobs: one SLURM job per run (or one array of jobs)
         --dry-run            Build snapshot and provenance locally only, submit nothing
   wait   [tag|jobid]       Poll until the run ends, fetch, exit 0 only on success
   status [tag|jobid]       Job state (without argument: your whole queue)
-  cancel [tag|jobid]       scancel a batch job (and its array)
+  cancel [tag|jobid] [--task N]  scancel a batch job (and its array), or one task of it
 
 Warm session (adapters that support it: matlab)
   session start [--cpus N --mem-per-cpu MB --time HH:MM:SS --idle MIN]
@@ -1028,9 +1028,18 @@ cmd_log() {
 }
 
 cmd_cancel() {
-    local tag jobid
-    tag=$(resolve_tag "${1:-}")
+    local tag='' jobid task=''
+    while (($#)); do
+        case $1 in --task) [[ ${2:-} =~ ^[0-9]+$ ]] || die "--task needs a number"; task=$2; shift 2 ;; *) tag=$1; shift ;; esac
+    done
+    tag=$(resolve_tag "$tag")
     jobid=$(jobid_of "$tag")
+    if [[ -n $task ]]; then
+        [[ -f $LOCAL_ROOT/$tag/finalize_jobid ]] || die "$tag is not an array"
+        require_connection
+        remote "scancel ${jobid}_$task" && log "canceled task $task of $jobid ($tag); the other tasks keep running"
+        return
+    fi
     require_connection
     local ids=$jobid
     [[ -f $LOCAL_ROOT/$tag/finalize_jobid ]] && ids+=" $(<"$LOCAL_ROOT/$tag/finalize_jobid")"
