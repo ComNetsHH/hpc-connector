@@ -1,3 +1,22 @@
+# hpc-connector: runs a project's code on the TUHH HPC cluster (SLURM)
+# and copies the results back
+# Copyright (C) 2026  Institute of Communication Networks (ComNets),
+#                     Hamburg University of Technology (TUHH)
+#           (C) 2026  Daniel Plöger
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
 # Duplicates the run grouping and progress semantics of progress.sh; keep both in step.
 # JSON overview of the user's runs, the nodes, the queue and the quota, read on the login node:
 #   python3 - <user> [--history <since_epoch>] < overview.py     (hpc.sh overview pipes it over SSH)
